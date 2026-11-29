@@ -4,6 +4,8 @@
 - Rain is intentionally removed at user request. Old rain IDs remain save-compatible but normalize to cloudy; the optional storm-shelter ambient event no longer starts naturally. Weather-related story names/lore are unchanged.
 - Startup HP now fills after final RPG stats. In-session damage/equipment behavior remains unchanged. Grass distance fade is root-anchored and haze is reduced/capped; coarse terrain/foliage art remains prototype and still needs broad human visual QA. [Verified behavior](world-presentation-verification/README.md).
 
+- Flower clusters now fade around their own roots and include stems; the quest HUD is a compact two-line summary with full journal access. [Follow-up evidence](flowers-tracker-verification/README.md). As with grass, this does not replace the coarse terrain/prototype flora with final production art.
+
 ## Waterline Archive interface
 - Functional title/pause/settings/save flows are tested; see [menu report](menu-completion-report.md). A two-image title cross-dissolve is not shipped: the existing camera uses a masked fade-through.
 - No soundtrack, unlockable gallery art or historical residents-met ledger; UI labels these gaps. Existing camera has no shake and automatic target acquisition was not added to combat.

@@ -1,5 +1,11 @@
 # AR0XIA — Development Changelog
 
+## Unreleased — grounded flowers and compact quest tracker
+
+- Fix flower distance fade moving instance translations away from the terrain. Fade around per-instance roots and add visible rooted, non-emissive green stems instead of disconnected blossom heads.
+- Replace the large quest HUD with a two-line compact title/objective and inline bearing/distance. Clicking opens full journal details; long objectives no longer enlarge the overlay, and waypoint clearing remains available.
+- Verify 26 suites / 212 tests, production build, flower rendering/quality changes, quest journal/waypoint interactions and 49px-high desktop/portrait tracker layouts. [Evidence](docs/flowers-tracker-verification/README.md).
+
 ## Unreleased — startup health and world visibility fixes
 
 - Start fresh/restored journeys at full final RPG max health, rather than retaining the base combat body’s 120 HP after max HP increases to 240+. In-session stat changes still do not heal.
