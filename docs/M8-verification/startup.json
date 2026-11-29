@@ -1,0 +1,42 @@
+{
+  "rendererFailure": {
+    "lifecycle": "error",
+    "retryButtonClicked": true,
+    "expectedFailureErrors": [
+      "[AR0XIA:EngineApp.bootAndStart] Cannot read properties of null (reading 'getSupportedExtensions')",
+      "[AR0XIA] Fatal startup failure: TypeError: Cannot read properties of null (reading 'getSupportedExtensions')\n    at new WebGLExtensions (http://127.0.0.1:5173/node_modules/.vite/deps/three_webgpu.js?v=bfc01df2:19712:40)\n    at WebGLBackend.init (http://127.0.0.1:5173/node_modules/.vite/deps/three_webgpu.js?v=bfc01df2:20221:23)\n    at http://127.0.0.1:5173/node_modules/.vite/deps/three_webgpu.js?v=bfc01df2:12319:23\n    at new Promise (<anonymous>)\n    at WebGPURenderer.init (http://127.0.0.1:5173/node_modules/.vite/deps/three_webgpu.js?v=bfc01df2:12316:25)\n    at RendererService.createAndInitRenderer (http://127.0.0.1:5173/src/rendering/RendererService.ts:268:22)\n    at RendererService.init (http://127.0.0.1:5173/src/rendering/RendererService.ts:89:34)\n    at EngineApp.bootAndStart (http://127.0.0.1:5173/src/core/EngineApp.ts?t=1795915354896:342:34)\n    at bootstrap (http://127.0.0.1:5173/src/main.ts?t=1795915354896:33:13)\n    at http://127.0.0.1:5173/src/main.ts?t=1795915354896:35:6",
+      "[AR0XIA:unhandledrejection] Cannot read properties of null (reading 'getSupportedExtensions')",
+      "TypeError: Cannot read properties of null (reading 'getSupportedExtensions')"
+    ]
+  },
+  "recovered": {
+    "lifecycle": "running",
+    "errors": [],
+    "bootProgress": [
+      45,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      80,
+      88,
+      100
+    ]
+  },
+  "missingCharacterAsset": {
+    "running": "paused",
+    "usingFallback": true,
+    "errorBannerVisible": true,
+    "expectedErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "[AR0XIA:EnvironmentAssetPipeline] Failed to load asset \"char:gltf:wayfarer-prototype\" from \"./assets/models/ar0xia-wayfarer-prototype.glb\" (HTTP 404)."
+    ]
+  }
+}

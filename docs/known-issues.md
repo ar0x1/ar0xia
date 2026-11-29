@@ -1,0 +1,33 @@
+# Current known issues and production gates (M9)
+
+## Measured performance / architecture
+- Software-browser on-foot streaming saw a 17.5ms maximum mount batch; between-cell 3ms checks do not preempt expensive cells. Split terrain/prop jobs or workers and measure on target hardware before promising 60FPS.
+- Cold saved-position safety rings can take ~200–240ms; they are built during initialization. Map bearings are not fast travel.
+- Original basin shell remains resident. New cells and encounters truly unload; do not describe the entire map as fully sector-streamed.
+- No shipped floating-origin rebase, worker/CDLOD terrain pipeline or sophisticated horizon impostor/fade system. Coordinates stay under 1km for this finite expansion. Some distant cell/foliage appearances may still be perceptible in clear sightlines; human perimeter/art QA remains necessary.
+- Eight-cycle resource baselines are stable, but small JS heap drift remains. Not an hours-long soak or proof against all leaks. No physical VRAM/GPU-timestamp capture.
+- Three/Rapier payload remains large. No new runtime dependency or external texture download was added in M9.
+
+## Content / art
+- Both additions are playable prototypes, not final production-complete major regions. Routes, settlements and quest encounters are authored; remote perimeter content is sparse.
+- Architecture, plants and attachments are original simple runtime kits. Source enemy/civilian/wildlife rigs and clips are shared prototypes. Bespoke costumes, boss/enemy clips, production material detail and animation-contact polish still need real asset production.
+- Five building shells per new settlement; no house interiors or fake door interactions. Small Hushroot/Lowtide shelters are walk-in cut-and-cover rooms, not full portal-streamed caves/dungeons.
+- Coastal water/cascade are lightweight prototype surfaces, not an ocean, swimming, boats, fluid simulation or advanced shoreline renderer.
+- Sluice/key/ring interactions are functional but simple single-action exploration, not a complex puzzle campaign. Lore does not imply a simulated global water network.
+- Regional ambience is original procedural synthesis/mix adaptation, not final recorded/licensed stems, soundtrack or voice acting. Headless automation does not certify listening quality.
+- Ordinary enemy combat HP resets when a region reactivates; boss defeat and one-time rewards persist. No persistent regional economy/crafting/multiplayer system.
+
+## Verification limits
+- Chromium WebGL2 SwiftShader actual rendered tests pass. Hardware WebGPU, PC hardware targets, browser matrix, real mobile input/thermal/performance and long human traversal/soak remain unverified.
+- PC keyboard/mouse is primary. No native Android port or touch combat scheme. 'Mobile preparation' must not be marketed as mobile release readiness.
+- Automated content tours position via navigation ports; boundary crossings are actual W/D movement. Boss/elite attacks use real keyboard input/damage, with repeated encounter positioning. This is not an uninterrupted human-completed campaign run.
+- Production hosting/security headers/network and legal clearance for release require deployment review. Existing dependency/transcoder licenses still apply.
+
+## Fixed during M9 QA
+- Invalid quest reward item blocked coastal turn-in: corrected to registered unique equipment, covered by definition validation and actual turn-in.
+- Enemies fell through unloaded terrain: collision-residency dormancy and regression evidence added.
+- Pending model load could allocate after unload/shutdown: source-before-instance allocation and immediate ownership/cancellation, deferred-source unit test and actual pending-shutdown browser check added.
+- Expanded positions were clamped/rejected as basin-only: schema-2 migration/world-bound validation; extension reload and historical saves verified.
+- Terrain edge normals/subdivision contacts: shared world derivatives and hidden skirts; exact shared-edge tests and grounded pass traversal.
+
+**Next phase requires explicit approval. Do not treat remaining gates as already verified.**

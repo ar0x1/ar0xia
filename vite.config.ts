@@ -1,0 +1,35 @@
+import { defineConfig } from "vite";
+
+export default defineConfig(({ mode }) => ({
+  base: "./",
+  server: {
+    host: "0.0.0.0",
+    port: 5173,
+    strictPort: true,
+    allowedHosts: true,
+  },
+  preview: {
+    host: "0.0.0.0",
+    port: 4173,
+    strictPort: true,
+    allowedHosts: true,
+  },
+  build: {
+    target: "es2022",
+    sourcemap: mode === "profile",
+    chunkSizeWarningLimit: 5000,
+    rollupOptions: {
+      output: {
+        manualChunks(id: string): string | undefined {
+          if (id.includes("node_modules/@dimforge/rapier")) {
+            return "vendor-rapier";
+          }
+          if (id.includes("node_modules/three")) {
+            return "vendor-three";
+          }
+          return undefined;
+        },
+      },
+    },
+  },
+}));
