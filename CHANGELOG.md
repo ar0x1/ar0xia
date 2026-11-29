@@ -1,5 +1,13 @@
 # AR0XIA — Development Changelog
 
+## Unreleased — startup health and world visibility fixes
+
+- Start fresh/restored journeys at full final RPG max health, rather than retaining the base combat body’s 120 HP after max HP increases to 240+. In-session stat changes still do not heal.
+- Remove rain from automatic weather, legacy restored storms, presentation and ambience. Keep legacy IDs compatible with existing save validators; normalize them to dry cloudy weather.
+- Fix instanced grass distance-fade scaling its ground translation; preserve roots through compaction and anchor regional cone-grass bottoms to their random height.
+- Reduce base/weather haze and valley mist, with a hard haze-density cap.
+- Verify 26 suites / 211 tests, production build and focused browser startup/reload/damage/weather/grass checks. [Evidence and screenshots](docs/world-presentation-verification/README.md).
+
 ## Unreleased — direct-to-menu loading
 
 - Remove the ready/press-any-key screen: completing loading now opens the main menu automatically. Normal menu interaction still unlocks audio without blocking navigation.

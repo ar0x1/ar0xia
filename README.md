@@ -23,6 +23,10 @@ An original stylized anime open-world action RPG built for the modern web (**PC-
 
 ---
 
+## Current gameplay fixes
+
+Journeys now start at full level/equipment-adjusted health. Rain is removed (old storm saves load as dry cloudy weather), distance-faded grass stays anchored to its ground roots, and fog/mist are substantially lighter. [Verification and screenshots](docs/world-presentation-verification/README.md): typecheck, **26 suites / 211 tests**, production build and focused browser checks pass. Historical milestone rain screenshots below describe earlier builds.
+
 ## Waterline Archive — Main Menu, Pause & Settings
 
 After loading, the game opens directly at the live-world **main menu**, with no press-any-key screen. Continue/New Journey, current/backup saves, a six-tab Settings page, discovery/defeat Codex and credits share an original gold/nacre interface. **Esc** opens the compact pause hub; existing RPG panels and canonical gameplay keys remain intact. Menus freeze gameplay ticks while rendering continues; the world clock runs only in the Title-origin flow, not Pause.
