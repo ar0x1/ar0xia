@@ -1,3 +1,4 @@
+import { SwordCarryPose } from "./SwordCarryPose";
 import { disposeInstanceHierarchy } from "../assets/EnvironmentAssetPipeline";
 import * as THREE from "three/webgpu";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -39,6 +40,8 @@ export class CharacterVisualRig {
   private boneCount = 0;
   private usingFallbackPrototype = false;
   private disposed = false;
+  private swordCarry: SwordCarryPose | null = null;
+  private swordCarryEnabled = false;
 
   public constructor(
     private readonly assetManager: AssetManager,
@@ -196,6 +199,19 @@ export class CharacterVisualRig {
     parent.add(this.rootGroup);
   }
 
+  /** Optional equipped-weapon art fit; only affects Sasha's right arm. */
+  public setSwordCarry(enabled: boolean, grip?: THREE.Object3D): void {
+    this.swordCarryEnabled = enabled;
+    if (this.swordCarry || !grip) return;
+    const upper = this.findBoneByName("J_Bip_R_UpperArm");
+    const lower = this.findBoneByName("J_Bip_R_LowerArm");
+    const hand = this.findBoneByName("J_Bip_R_Hand");
+    if (upper && lower && hand)
+      this.swordCarry = new SwordCarryPose(
+        this.rootGroup, upper, lower, hand, grip,
+      );
+  }
+
   public syncTransformAndAnimation(
     x: number,
     y: number,
@@ -215,13 +231,17 @@ export class CharacterVisualRig {
       this.groundRingMesh.visible = grounded;
     }
 
+    this.swordCarry?.restore();
     this.animationController?.syncAndStep(state, planarSpeedMps, dtSec);
+    this.swordCarry?.apply(state, dtSec, this.swordCarryEnabled);
   }
 
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
 
+    this.swordCarry?.restore();
+    this.swordCarry = null;
     this.animationController?.dispose();
     this.animationController = null;
 

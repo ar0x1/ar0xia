@@ -900,6 +900,9 @@ export class EngineApp {
       bladeSocket,
       bladeMaterial,
     );
+    this.characterVisualRig.setSwordCarry(
+      true, this.weaponAttachment.socketGroup,
+    );
 
     this.targetingSystem = new TargetingSystem(
       this.characterController.entityId,
@@ -1051,6 +1054,9 @@ export class EngineApp {
         });
         if (this.weaponAttachment) {
           this.weaponAttachment.socketGroup.visible = !!weaponId;
+          this.characterVisualRig?.setSwordCarry(
+            !!weaponId, this.weaponAttachment.socketGroup,
+          );
           this.weaponAttachment.socketGroup.scale.setScalar(
             weaponId === "needle" ? 1.08 : 1,
           );
