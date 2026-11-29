@@ -694,12 +694,15 @@ body {
 .rpg-button:focus-visible,.rpg-layer select:focus-visible { outline:2px solid #f0d7a2; outline-offset:4px; }
 .rpg-button.primary { background:#e4cc98; color:#162d33; border-color:#e4cc98; font-weight:600; }
 .rpg-button.subtle { border:0; background:none; color:#b7c5bd; font-size:11px; }
-.rpg-tracker { position:absolute; top:120px; left:34px; max-width:300px; padding:4px 14px 7px; border-left:2px solid #e4cc98aa; text-shadow:0 2px 6px #081e24; background:linear-gradient(90deg,#112b3270,transparent); }
+.rpg-tracker { position:absolute; top:94px; left:32px; width:min(280px,calc(100vw - 48px)); display:flex; align-items:stretch; border-left:1px solid #e4cc9870; border-radius:0 4px 4px 0; text-shadow:0 1px 3px #081e24; background:#10252bd9; }
 .rpg-eyebrow { color:var(--rpg-gold); font-size:10px; letter-spacing:2.5px; text-transform:uppercase; }
-.rpg-tracker h2 { font:400 20px/1.25 Georgia,serif; margin:8px 0; }
-.rpg-tracker p { font-size:12px; line-height:1.6; margin:5px 0; color:#e2e9dd; }
-.rpg-bearing { color:#e4cc98; font-size:11px; }
-.rpg-tracker .rpg-button { display:block; padding:3px 0; background:none; border:0; font-size:10px; }
+/* Two quiet lines; the whole summary opens the complete quest journal. */
+.rpg-tracker .rpg-tracker-summary { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:3px 8px; min-width:0; min-height:48px; flex:1; padding:7px 10px; border:0; background:none; letter-spacing:0; }
+.rpg-tracker-title { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:600 12px/17px system-ui,sans-serif; color:#f0dfbd; }
+.rpg-tracker-objective { grid-column:1/-1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:400 11px/15px system-ui,sans-serif; color:#e2e9dd; }
+.rpg-bearing { align-self:center; color:#d4dace; font:400 10px/14px system-ui,sans-serif; white-space:nowrap; }
+.rpg-tracker .rpg-tracker-clear { flex:0 0 44px; min-height:48px; padding:0; border:0; background:none; text-align:center; font-size:16px; }
+.rpg-tracker .rpg-button:hover { background:#e4cc9810; }
 .rpg-modal { pointer-events:auto; position:absolute; inset:70px 8% 42px; padding:28px 36px 18px; background:linear-gradient(120deg,#10262df5,#152e35ee); border:1px solid #d7d2af42; box-shadow:0 24px 100px #020e17a0,inset 0 0 90px #b9e2c405; backdrop-filter:blur(18px); display:flex; flex-direction:column; }
 .rpg-modal::before { content:''; position:absolute; top:-1px; left:36px; width:100px; height:2px; background:#e4cc98; }
 .rpg-modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
@@ -753,7 +756,7 @@ body {
 .rpg-dialogue-text { font-size:16px; line-height:1.85; margin:14px 0 22px; max-width:1000px; }
 .rpg-dialogue-choices { display:flex; flex-wrap:wrap; gap:10px; }
 .rpg-dialogue-choices .rpg-button { background:#aec8ac0a; border-color:#c4ceac45; }
-@media(max-width:800px) { .rpg-modal{inset:28px 3% 16px;padding:18px;} .rpg-nav .rpg-button{padding:8px;font-size:11px} .rpg-two-column,.rpg-character{grid-template-columns:1fr;gap:18px}.rpg-tracker{max-width:245px;left:18px}.rpg-hud{left:18px;right:18px;gap:10px}.rpg-region{display:none}.rpg-dialogue-panel{padding:20px}.rpg-dialogue-text{font-size:14px}.rpg-layer.is-dialogue .rpg-modal{inset:auto 3% 20px}.rpg-modal .rpg-footer{font-size:9px}.rpg-map{max-height:310px}.rpg-menu-intro h1{font-size:34px}.rpg-level{display:none} }
+@media(max-width:800px) { .rpg-modal{inset:28px 3% 16px;padding:18px;} .rpg-nav .rpg-button{padding:8px;font-size:11px} .rpg-two-column,.rpg-character{grid-template-columns:1fr;gap:18px}.rpg-tracker{width:min(260px,calc(100vw - 36px));left:18px;top:84px}.rpg-hud{left:18px;right:18px;gap:10px}.rpg-region{display:none}.rpg-dialogue-panel{padding:20px}.rpg-dialogue-text{font-size:14px}.rpg-layer.is-dialogue .rpg-modal{inset:auto 3% 20px}.rpg-modal .rpg-footer{font-size:9px}.rpg-map{max-height:310px}.rpg-menu-intro h1{font-size:34px}.rpg-level{display:none} }
 @media(prefers-reduced-motion:reduce) { .rpg-button{transition:none} }
 .ar0-rpg-active:has(.rpg-layer.is-open) .ar0-combat-hud-layer,
 .ar0-rpg-active:has(.rpg-layer.is-open) .ar0-world-dev,
