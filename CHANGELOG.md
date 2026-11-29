@@ -1,5 +1,12 @@
 # AR0XIA — Development Changelog
 
+## Unreleased — textured Sasha playable avatar
+
+- Replace the playable Wayfarer visual with the user-selected Sasha FBX, converted offline to a self-contained GLB with all three uploaded color textures and a normalized right-hand katana socket. Preserve source files/hashes and record separate model/texture rights uncertainty.
+- Repair duplicate FBX bone chains, normalize/index/merge 14 source surfaces into 4, and bake 17 Quaternius CC0 animation clips/aliases onto the actual rig, including movement, jumps, rolls and sword attacks. The four sword aliases are timing variants of one source motion; combat/physics/save data are unchanged.
+- Smooth gait phase/rate transitions and loop endpoints; crossfade cleared attack/reaction overrides out so their clamped poses no longer compete with locomotion. Use bounded target-stride speed scaling.
+- Pass typecheck, 28 suites / 222 tests, production build, actual decoded-texture checks, keyboard movement/combat/equip and cleanup checks. [Sources, caveats and actual screenshots](docs/sasha-verification/README.md).
+
 ## Unreleased — Azure Dragon Katana visual
 
 - Import the user-supplied Azure Dragon Katana GLB from ar0x1/ar0x-assets, preserving exact bytes and original PBR materials. Fit its upper grip/orientation/scale to the existing HandR socket.

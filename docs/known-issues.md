@@ -6,6 +6,11 @@
 
 - Flower clusters now fade around their own roots and include stems; the quest HUD is a compact two-line summary with full journal access. [Follow-up evidence](flowers-tracker-verification/README.md). As with grass, this does not replace the coarse terrain/prototype flora with final production art.
 
+## Imported Sasha character
+- Main avatar now uses the user-selected Sasha FBX and three uploaded textures, converted offline with Quaternius CC0 animations. Character/texture rights remain unverified; CC0 animation terms do not grant model/texture rights. [Sources and actual checks](sasha-verification/README.md).
+- 140 joints / 4 skinned surfaces / ~7.4MiB runtime GLB; three 2048² maps add an estimated ~64MiB including mips. Hardware/GPU/mobile profiling remains open.
+- Smooth transitions, loop seams, bounded stride-speed scaling and sampled contact checks are implemented; no terrain-aware foot IK, two-hand weapon IK, hair physics or all-pose contact certification. Four sword aliases reuse one retargeted motion with different timings, not a bespoke four-move animation set.
+
 ## Imported katana visual
 - Azure Dragon Katana is user-supplied, not original project-generated art. Source root/GLB metadata did not declare a license at import; confirm distribution rights before release. Source/hash are recorded with the GLB.
 - Original 147 source meshes/material appearance are retained; no draw-call/hardware FPS optimization claim. Existing character/attack animations remain prototype and need broad hand-contact/art review. [Actual checks](katana-verification/README.md).

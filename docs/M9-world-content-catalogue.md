@@ -99,3 +99,8 @@ Previously discovered/collected content reconciles on acceptance; no need to los
 ## Post-M9 user-supplied weapon replacement
 
 The original M9 inventory/provenance above is historical. The main playable sword now uses a separately vendored **Azure Dragon Katana** from `ar0x1/ar0x-assets`, imported at the user’s request. Its 536,460-byte GLB is unchanged, with original PBR materials, a local art-space HandR correction and existing sword combat data. Exact source commit, SHA-256, licensing uncertainty, performance caveats and verification are recorded in [the katana report](katana-verification/README.md) and `public/assets/models/azure-dragon-katana.source.json`. This asset is not claimed to be project-generated M9 art.
+
+
+## Post-M9 user-supplied playable avatar
+
+The main avatar now uses **Sasha**, from the user-selected `ar0x1/ar0x-assets/3D models/Sasha.fbx` and three uploaded PNGs. Source files are preserved, while an offline-repaired, normalized GLB embeds the textures and 17 retargeted clip aliases from **Quaternius Universal Animation Library Standard (CC0)**. This imported character/texture art is **not** claimed to be original M9/generated art, and its distribution rights remain unverified. CC0 covers the animation source only. See [source hashes, preparation, actual movement/texture evidence and limits](sasha-verification/README.md). Gameplay content/save schemas remain unchanged.
