@@ -1,3 +1,4 @@
+import { importedSceneryResponse } from '../assets/ImportedSceneryFixture';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { AssetManager } from '../../src/assets/AssetManager';
@@ -76,6 +77,7 @@ describe('AnimeEnvironmentScene & M1 VerificationEnvironment Integration', () =>
       'fetch',
       vi.fn(async (input: string | URL | Request) => {
         const url = String(input);
+        const scenery = importedSceneryResponse(url); if (scenery) return scenery;
         const buf = url.includes('helios-aether-spire')
           ? spireBuffer
           : url.includes('windchime-cottage')
@@ -142,8 +144,9 @@ describe('AnimeEnvironmentScene & M1 VerificationEnvironment Integration', () =>
         grass: veg.activeGrassInstances,
         trees: veg.activeTreeInstances,
       };
-      // Total opaque/transparent draw objects across the entire 576m × 576m 7-zone region must remain compact (< 45 draw calls, <10% of M0's 450 region budget!)
-      expect(budget.meshDrawCalls + budget.instancedMeshDrawCalls).toBeLessThan(45);
+      // Authored multi-variant replacement: 51 static basin batches in this fixture,
+      // bounded below 60 (the historical procedural layer used fewer variants).
+      expect(budget.meshDrawCalls + budget.instancedMeshDrawCalls).toBeLessThan(60);
     }
 
     expect(presetMetrics.low.totalEffectiveTriangles).toBeLessThan(

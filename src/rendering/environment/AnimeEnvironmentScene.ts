@@ -1,3 +1,5 @@
+import { ImportedSceneryKit } from "../../world/ImportedSceneryKit";
+import type RAPIER from "@dimforge/rapier3d-simd-compat";
 import * as THREE from "three/webgpu";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -17,10 +19,7 @@ import type { World } from "../../core/ecs/World";
 import type { PhysicsWorld } from "../../physics/PhysicsWorld";
 import { EnvironmentAudioPrep } from "../../world/EnvironmentAudioPrep";
 import { REGION_01_CONFIG } from "../../world/RegionConfig";
-import {
-  RegionFloraSystem,
-  type RegionFloraStats,
-} from "../../world/RegionFloraSystem";
+import type { RegionFloraStats } from "../../world/RegionFloraSystem";
 import { RegionLandmarksSystem } from "../../world/RegionLandmarksSystem";
 import { LightingAndAtmosphereSystem } from "../LightingAndAtmosphereSystem";
 import { MaterialLibrary } from "../MaterialLibrary";
@@ -113,7 +112,10 @@ export class AnimeEnvironmentScene {
   private readonly rootGroup = new THREE.Group();
   private readonly gridOverlayGroup = new THREE.Group();
   private readonly vegetationSystem: VegetationSystem;
-  private readonly regionFloraSystem: RegionFloraSystem;
+  public readonly sceneryKit = new ImportedSceneryKit();
+  private sceneryRoot: THREE.Group | null = null;
+  private sceneryPhysics: PhysicsWorld | null = null;
+  private sceneryColliders: RAPIER.Collider[] = [];
   private readonly regionLandmarksSystem: RegionLandmarksSystem;
   private readonly movementTestCourse: MovementTestCourse;
 
@@ -121,8 +123,6 @@ export class AnimeEnvironmentScene {
   private terrainMesh: THREE.Mesh | null = null;
   private terrainMaterial: THREE.MeshStandardNodeMaterial | null = null;
   private terrainGeoHandle: AssetHandle<THREE.BufferGeometry> | null = null;
-  private rockInstancedMesh: THREE.InstancedMesh | null = null;
-  private maxRocksAllocated = 0;
 
   private readonly handles: AssetHandle<unknown>[] = [];
   private readonly spawnedEntities: EntityId[] = [];
@@ -153,7 +153,6 @@ export class AnimeEnvironmentScene {
     );
     this.materialLibrary = new MaterialLibrary(assetManager, assetPipeline);
     this.vegetationSystem = new VegetationSystem(assetManager);
-    this.regionFloraSystem = new RegionFloraSystem(assetManager);
     this.regionLandmarksSystem = new RegionLandmarksSystem(
       world,
       assetManager,
@@ -192,39 +191,17 @@ export class AnimeEnvironmentScene {
     // 2. Silverveil River & Mirrorpool Lake continuous water surface (z = -152m .. +288m)
     this.buildRiverWaterFeature();
 
-    // 3. Instanced boulders & central riverside stepping stones (+ colliders)
-    this.buildInstancedRockFormations(
-      240,
-      this.currentPreset.rockInstanceCount,
-      physicsWorld,
+    // Imported authored scenery replaces the old tree/flower/rock layers, including
+    // their colliders. Keep the cheap, root-anchored meadow blade ground cover.
+    await this.sceneryKit.init(this.assetPipeline);
+    this.sceneryPhysics = physicsWorld;
+    this.sceneryRoot = this.sceneryKit.mount(
+      this.rootGroup, this.heightfield, [-288, -288, 288, 288],
+      physicsWorld, this.sceneryColliders, this.currentPreset.id,
     );
-
-    // 4. Multi-species Art-Directed Vegetation (Grass, Broadleafs, Pines, Blossoms, Flowers, Shrubs, Ferns, Logs)
+    this.sceneryKit.mountFord(this.sceneryRoot, this.heightfield, physicsWorld, this.sceneryColliders);
     this.vegetationSystem.init(
-      this.rootGroup,
-      this.heightfield,
-      this.currentPreset,
-      28000,
-      265,
-      244,
-      physicsWorld
-        ? (tx, ty, tz, scale) => {
-            physicsWorld.addStaticCylinder(
-              tx,
-              ty + 1.6 * scale,
-              tz,
-              1.7 * scale,
-              0.32 * scale,
-              false,
-            );
-          }
-        : undefined,
-    );
-    this.regionFloraSystem.init(
-      this.rootGroup,
-      this.heightfield,
-      this.currentPreset,
-      physicsWorld,
+      this.rootGroup, this.heightfield, this.currentPreset, 28000, 0, 244,
     );
 
     // 5. Ancient Sanctuary .glb Arches + M4 Regional Landmarks (Waterfall, Bridge, Spire .glb, Hamlet .glb, Summit)
@@ -287,15 +264,8 @@ export class AnimeEnvironmentScene {
     this.assetPipeline.setDefaultAnisotropy(preset.anisotropy);
     this.lightingSystem.applyGraphicsPreset(preset);
     this.vegetationSystem.applyGraphicsPreset(preset);
-    this.regionFloraSystem.applyGraphicsPreset(preset);
+    if (this.sceneryRoot) this.sceneryKit.applyQuality(this.sceneryRoot, preset.id);
     this.waterController?.setWaveDetail(preset.waterWaveDetail);
-
-    if (this.rockInstancedMesh) {
-      this.rockInstancedMesh.count = Math.min(
-        this.maxRocksAllocated,
-        preset.rockInstanceCount,
-      );
-    }
 
     if (prevSegments !== preset.terrainSegments) {
       this.rebuildTerrainGeometry(preset.terrainSegments);
@@ -315,18 +285,35 @@ export class AnimeEnvironmentScene {
 
   public getVegetationStats(): VegetationStats {
     const base = this.vegetationSystem.getStats();
-    const regional = this.regionFloraSystem.getStats();
+    let trees = 0;
+    let flowers = 0;
+    this.sceneryRoot?.traverse(n => {
+      if (!(n instanceof THREE.InstancedMesh)) return;
+      if (n.userData.kind === 'tree') trees += n.count;
+      if (n.userData.kind === 'flower') flowers += n.count;
+    });
     return {
-      activeGrassInstances: base.activeGrassInstances + regional.wildflowers,
+      activeGrassInstances: base.activeGrassInstances + flowers,
       submittedGrassInstances: base.submittedGrassInstances,
       grassSourceBytes: base.grassSourceBytes,
       activeTreeInstances:
-        base.activeTreeInstances + regional.pineTrees + regional.blossomTrees,
+        base.activeTreeInstances + trees,
     };
   }
 
   public getRegionFloraBreakdown(): RegionFloraStats {
-    return this.regionFloraSystem.getStats();
+    // Keep the diagnostics shape stable without constructing the retired layer.
+    const stats = {pineTrees: 0, blossomTrees: 0, bushes: 0, wildflowers: 0, ferns: 0, fallenLogs: 0};
+    this.sceneryRoot?.traverse(n => {
+      if (!(n instanceof THREE.InstancedMesh)) return;
+      if (n.name === 'ImportedScenery_coniferA' || n.name === 'ImportedScenery_coniferB') stats.pineTrees += n.count;
+      if (n.name === 'ImportedScenery_blossom' || n.name === 'ImportedScenery_autumn') stats.blossomTrees += n.count;
+      if (n.userData.kind === 'bush') stats.bushes += n.count;
+      if (n.userData.kind === 'flower') stats.wildflowers += n.count;
+      if (n.name === 'ImportedScenery_grassClump') stats.ferns += n.count;
+      if (n.name === 'ImportedScenery_log') stats.fallenLogs += n.count;
+    });
+    return stats;
   }
 
   public dispose(): void {
@@ -338,8 +325,13 @@ export class AnimeEnvironmentScene {
     }
     this.spawnedEntities.length = 0;
 
-    this.rockInstancedMesh?.dispose();
-    this.rockInstancedMesh = null;
+    this.sceneryRoot?.traverse(n => { if (n instanceof THREE.InstancedMesh) n.dispose(); });
+    this.sceneryRoot?.removeFromParent();
+    this.sceneryRoot = null;
+    for (const collider of this.sceneryColliders) this.sceneryPhysics?.removeStaticCollider(collider);
+    this.sceneryColliders.length = 0;
+    this.sceneryPhysics = null;
+    this.sceneryKit.dispose();
 
     this.terrainGeoHandle?.release();
     this.terrainGeoHandle = null;
@@ -349,7 +341,6 @@ export class AnimeEnvironmentScene {
     this.waterController = null;
 
     this.regionLandmarksSystem.dispose();
-    this.regionFloraSystem.dispose();
     this.movementTestCourse.dispose();
     this.vegetationSystem.dispose();
     this.materialLibrary.dispose();
@@ -573,169 +564,6 @@ export class AnimeEnvironmentScene {
     riverMesh.receiveShadow = true;
     riverMesh.renderOrder = 2;
     this.rootGroup.add(riverMesh);
-  }
-
-  private buildInstancedRockFormations(
-    capacity: number,
-    initialActiveCount: number,
-    physicsWorld: PhysicsWorld | null,
-  ): void {
-    const baseRockGeo = new THREE.DodecahedronGeometry(1.0, 1);
-    const pos = baseRockGeo.getAttribute("position");
-    const v = new THREE.Vector3();
-    for (let i = 0; i < pos.count; i += 1) {
-      v.fromBufferAttribute(pos, i);
-      const warp =
-        1.0 +
-        Math.sin(v.x * 3.1 + v.y * 2.2) * 0.16 +
-        Math.cos(v.z * 2.7 - v.x * 1.9) * 0.12;
-      pos.setXYZ(i, v.x * warp * 1.15, v.y * warp * 0.78, v.z * warp);
-    }
-    baseRockGeo.computeVertexNormals();
-
-    this.handles.push(
-      this.assetManager.registerImmediate(
-        "m2:geo:stylized-boulder",
-        "geometry",
-        baseRockGeo,
-        {
-          bytes: 8192,
-          dispose: (g) => g.dispose(),
-        },
-      ),
-    );
-
-    const rockMat = this.materialLibrary.createStylizedRockMaterial();
-    const matrices: THREE.Matrix4[] = [];
-    const dummy = new THREE.Object3D();
-
-    // 1. Hand-placed central riverside stepping stones across the shallow ford near z = +4.5m
-    const fordZ = 4.5;
-    const fordCenterX = this.heightfield.RiverCenterX(fordZ);
-    for (let s = -3; s <= 3; s += 1) {
-      const sx = fordCenterX + s * 1.95;
-      const sz = fordZ + Math.sin(s * 1.3) * 0.65;
-      const sy = TerrainHeightfield.WATER_LEVEL_Y - 0.06;
-      dummy.position.set(sx, sy, sz);
-      dummy.rotation.set(0, s * 0.7, 0);
-      dummy.scale.set(0.95, 0.36, 0.85);
-      dummy.updateMatrix();
-      matrices.push(dummy.matrix.clone());
-
-      physicsWorld?.addStaticCylinder(sx, sy, sz, 0.34, 0.92, false);
-    }
-
-    // 2. Deterministic riverbank boulders & hillside rock outcrops across the 576m basin
-    let seed = 445566;
-    const rand = (): number => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 0xffffffff;
-    };
-
-    for (let i = 0; i < capacity * 4 && matrices.length < capacity; i += 1) {
-      const isRiverBankRock = i % 3 === 0;
-      let x: number;
-      let z: number;
-
-      if (isRiverBankRock) {
-        z = -146 + rand() * 380;
-        const side = rand() > 0.5 ? 1 : -1;
-        const edgeOffset =
-          this.heightfield.riverHalfWidth(z) + 0.6 + rand() * 3.5;
-        x = this.heightfield.RiverCenterX(z) + side * edgeOffset;
-      } else {
-        x = (rand() - 0.5) * 460;
-        z = (rand() - 0.5) * 460;
-      }
-
-      // Keep exploration roads, landmark courtyards, and village plaza unobstructed
-      if (this.heightfield.samplePathInfo(x, z).distanceM < 4.5) continue;
-      if (
-        Math.hypot(
-          x - TerrainHeightfield.SANCTUARY_POS.x,
-          z - TerrainHeightfield.SANCTUARY_POS.z,
-        ) < 8.5
-      ) {
-        continue;
-      }
-      if (
-        Math.hypot(
-          x - TerrainHeightfield.UPPER_RUINS_POS.x,
-          z - TerrainHeightfield.UPPER_RUINS_POS.z,
-        ) < 12.0
-      ) {
-        continue;
-      }
-      if (
-        Math.hypot(
-          x - TerrainHeightfield.HAMLET_PLAZA_POS.x,
-          z - TerrainHeightfield.HAMLET_PLAZA_POS.z,
-        ) < 26.0
-      ) {
-        continue;
-      }
-      if (
-        Math.hypot(
-          x - TerrainHeightfield.HELIOS_SPIRE_POS.x,
-          z - TerrainHeightfield.HELIOS_SPIRE_POS.z,
-        ) < 20.0
-      ) {
-        continue;
-      }
-      if (
-        Math.hypot(
-          x - TerrainHeightfield.PROVING_RING_POS.x,
-          z - TerrainHeightfield.PROVING_RING_POS.z,
-        ) < 16.5
-      ) {
-        continue;
-      }
-      if (x >= 13.5 && x <= 37.5 && z >= -10.5 && z <= 22.0) continue;
-
-      const y = this.heightfield.sampleHeight(x, z);
-      if (!isRiverBankRock && y < TerrainHeightfield.WATER_LEVEL_Y + 0.25)
-        continue;
-
-      const scaleBase = isRiverBankRock
-        ? 0.55 + rand() * 1.2
-        : 0.85 + rand() * 2.5;
-      const ry = y - scaleBase * 0.22;
-      dummy.position.set(x, ry, z);
-      dummy.rotation.set(
-        (rand() - 0.5) * 0.4,
-        rand() * Math.PI * 2,
-        (rand() - 0.5) * 0.4,
-      );
-      dummy.scale.set(
-        scaleBase * (0.85 + rand() * 0.45),
-        scaleBase * (0.65 + rand() * 0.55),
-        scaleBase * (0.85 + rand() * 0.45),
-      );
-      dummy.updateMatrix();
-      matrices.push(dummy.matrix.clone());
-
-      physicsWorld?.addStaticBall(x, ry, z, scaleBase * 0.78, scaleBase > 1.35);
-    }
-
-    this.maxRocksAllocated = matrices.length;
-    const rocks = new THREE.InstancedMesh(
-      baseRockGeo,
-      rockMat,
-      this.maxRocksAllocated,
-    );
-    rocks.name = "InstancedStylizedRocks";
-    rocks.castShadow = true;
-    rocks.receiveShadow = true;
-
-    for (let i = 0; i < this.maxRocksAllocated; i += 1) {
-      rocks.setMatrixAt(i, matrices[i]!);
-    }
-    rocks.instanceMatrix.needsUpdate = true;
-    rocks.computeBoundingSphere();
-    rocks.count = Math.min(this.maxRocksAllocated, initialActiveCount);
-
-    this.rockInstancedMesh = rocks;
-    this.rootGroup.add(rocks);
   }
 
   private async buildAncientSanctuaryStructures(

@@ -44,6 +44,10 @@ export const ENVIRONMENT_ASSET_MANIFEST = {
       id: "env:gltf:windchime-cottage",
       url: "./assets/models/windchime-cottage.glb",
     },
+    sceneryKit: {
+      id: "env:gltf:imported-scenery-kit",
+      url: "./assets/models/scenery-kit.glb",
+    },
     sasha: {
       id: "char:gltf:sasha",
       url: "./assets/models/sasha.glb",

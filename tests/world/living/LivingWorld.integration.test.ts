@@ -1,3 +1,4 @@
+import { importedSceneryResponse } from '../../assets/ImportedSceneryFixture';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { AssetManager } from '../../../src/assets/AssetManager';
@@ -53,6 +54,7 @@ describe('M6 real world / living assets / physics / streaming integration', () =
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {
+        const scenery = importedSceneryResponse(String(url)); if (scenery) return scenery;
         const name = String(url).split('/').pop()!.replace('.glb', '');
         const buffer = buffers.get(name);
         if (!buffer) return new Response('missing', { status: 404 });
@@ -252,7 +254,7 @@ describe('M6 real world / living assets / physics / streaming integration', () =
       'fetch',
       vi.fn(
         async (url: string) =>
-          new Response(
+          importedSceneryResponse(String(url)) ?? new Response(
             buffers
               .get(String(url).split('/').pop()!.replace('.glb', ''))!
               .slice(0),

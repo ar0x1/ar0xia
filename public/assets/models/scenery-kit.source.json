@@ -1,0 +1,174 @@
+{
+  "sourceUrl": "https://github.com/ar0x1/ar0x-assets/blob/main/3D%20models/tree.fbx",
+  "sourceGitBlob": "9446b1456cb19bb0651dbbf358d82356fce821ba",
+  "sourceFile": "assets/source/scenery/tree.fbx",
+  "sourceSha256": "fbdb5ee9e3963dbb81864441a960f8381a6471e56eb4f5a4053b5a2d10b5aef0",
+  "runtimeFile": "public/assets/models/scenery-kit.glb",
+  "runtimeBytes": 5972952,
+  "runtimeSha256": "a54bd8f51e8cecea295ea12e9f10d52c00881fc4f26b9d0a5f46a5f6c18a440c",
+  "models": [
+    {
+      "id": "broadleafA",
+      "sourceMesh": "LowPoly_Tree_009",
+      "height": 8,
+      "vertices": 19854,
+      "triangles": 7020
+    },
+    {
+      "id": "broadleafB",
+      "sourceMesh": "LowPoly_Tree_013",
+      "height": 9,
+      "vertices": 11024,
+      "triangles": 3976
+    },
+    {
+      "id": "coniferA",
+      "sourceMesh": "LowPoly_Tree_027",
+      "height": 10,
+      "vertices": 7436,
+      "triangles": 3082
+    },
+    {
+      "id": "coniferB",
+      "sourceMesh": "LowPoly_Tree_035",
+      "height": 9,
+      "vertices": 2724,
+      "triangles": 1546
+    },
+    {
+      "id": "coastal",
+      "sourceMesh": "LowPoly_Tree_003",
+      "height": 7,
+      "vertices": 2562,
+      "triangles": 1104
+    },
+    {
+      "id": "blossom",
+      "sourceMesh": "LowPoly_Tree_033",
+      "height": 8,
+      "vertices": 26369,
+      "triangles": 9690
+    },
+    {
+      "id": "autumn",
+      "sourceMesh": "LowPoly_Tree_004",
+      "height": 8,
+      "vertices": 11024,
+      "triangles": 3976
+    },
+    {
+      "id": "deadwood",
+      "sourceMesh": "LowPoly_Tree_023",
+      "height": 4,
+      "vertices": 1446,
+      "triangles": 612
+    },
+    {
+      "id": "log",
+      "sourceMesh": "LowPoly_Tree_048",
+      "height": 0.8,
+      "vertices": 608,
+      "triangles": 268
+    },
+    {
+      "id": "bushA",
+      "sourceMesh": "bush",
+      "height": 1,
+      "vertices": 6274,
+      "triangles": 2270
+    },
+    {
+      "id": "bushB",
+      "sourceMesh": "bush002",
+      "height": 0.7,
+      "vertices": 1523,
+      "triangles": 523
+    },
+    {
+      "id": "rockA",
+      "sourceMesh": "rock",
+      "height": 0.8,
+      "vertices": 1344,
+      "triangles": 484
+    },
+    {
+      "id": "rockB",
+      "sourceMesh": "rock002",
+      "height": 1.4,
+      "vertices": 468,
+      "triangles": 184
+    },
+    {
+      "id": "rockC",
+      "sourceMesh": "rock001",
+      "height": 0.4,
+      "vertices": 1554,
+      "triangles": 568
+    },
+    {
+      "id": "purpleFlower",
+      "sourceMesh": "tulip002",
+      "height": 0.45,
+      "vertices": 1980,
+      "triangles": 970
+    },
+    {
+      "id": "whiteFlower",
+      "sourceMesh": "tulip001",
+      "height": 0.4,
+      "vertices": 1980,
+      "triangles": 970
+    },
+    {
+      "id": "yellowFlower",
+      "sourceMesh": "tulip003",
+      "height": 0.5,
+      "vertices": 1980,
+      "triangles": 970
+    },
+    {
+      "id": "redFlower",
+      "sourceMesh": "tulip004",
+      "height": 0.4,
+      "vertices": 1980,
+      "triangles": 970
+    },
+    {
+      "id": "meadowFlower",
+      "sourceMesh": "flower",
+      "height": 0.35,
+      "vertices": 28249,
+      "triangles": 12285
+    },
+    {
+      "id": "mushroom",
+      "sourceMesh": "mushroom001",
+      "height": 0.2,
+      "vertices": 6536,
+      "triangles": 2500
+    },
+    {
+      "id": "reeds",
+      "sourceMesh": "reeds",
+      "height": 1.2,
+      "vertices": 6748,
+      "triangles": 3374
+    },
+    {
+      "id": "grassClump",
+      "sourceMesh": "grass002",
+      "height": 0.4,
+      "vertices": 258,
+      "triangles": 114
+    },
+    {
+      "id": "cactus",
+      "sourceMesh": "cactus003",
+      "height": 1.5,
+      "vertices": 3576,
+      "triangles": 1876
+    }
+  ],
+  "excluded": "Plan and Plane007 require unavailable external image files (Bobs/Foot/List maps). Empty meshes, gallery floor grass008 and unused variants are not exported. All selected variants are solid-colored source geometry; authored material colors are baked to linear vertex colors, not replacement art.",
+  "license": "User-selected FBX. No model license verified; confirm distribution rights before public/commercial release."
+}

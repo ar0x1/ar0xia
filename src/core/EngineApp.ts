@@ -1082,6 +1082,7 @@ export class EngineApp {
           .map((e) => e.id) ?? [],
     });
     this.regionalWorld = new RegionalWorldSystem({
+      sceneryKit: this.environmentScene.sceneryKit,
       scene: this.rendererService.scene,
       assets: this.assetManager,
       physics: this.physicsWorld,

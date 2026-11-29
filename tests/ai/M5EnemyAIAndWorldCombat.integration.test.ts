@@ -1,3 +1,4 @@
+import { importedSceneryResponse } from '../assets/ImportedSceneryFixture';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { EnemySystem } from '../../src/ai/enemy/EnemySystem';
@@ -81,6 +82,7 @@ describe('M5 Original Rigged Enemy AI (All 9 States), Targeting, Weapon Socket &
       'fetch',
       vi.fn(async (input: string | URL | Request) => {
         const url = String(input);
+        const scenery = importedSceneryResponse(url); if (scenery) return scenery;
         const buf = url.includes('wayfarer')
           ? wayfarerGlb
           : url.includes('blade')
@@ -393,6 +395,7 @@ describe('M5 Original Rigged Enemy AI (All 9 States), Targeting, Weapon Socket &
       'fetch',
       vi.fn(async (input: string | URL | Request) => {
         const url = String(input);
+        const scenery = importedSceneryResponse(url); if (scenery) return scenery;
         const buf = url.includes('helios')
           ? spireGlb
           : url.includes('cottage')

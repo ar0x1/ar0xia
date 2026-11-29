@@ -88,7 +88,7 @@ export class VegetationSystem {
       initialPreset.grassInstanceCount,
       scatterRadiusM,
     );
-    this.buildInstancedTrees(
+    if (maxTreeCapacity > 0) this.buildInstancedTrees(
       sampler,
       maxTreeCapacity,
       initialPreset.treeInstanceCount,

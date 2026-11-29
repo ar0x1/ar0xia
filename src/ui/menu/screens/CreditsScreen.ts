@@ -30,6 +30,8 @@ export function CreditsScreen(c: ScreenContext): Screen {
       "",
       "Retargeted motion · Quaternius\nUniversal Animation Library Standard · CC0 1.0",
     ),
+    node("h2", "", "Imported biome scenery"),
+    node("p", "", "Trees, shrubs, rocks and flowers · user-selected tree.fbx\nar0x1/ar0x-assets on GitHub\nModel distribution rights not independently verified."),
     node("h2", "", "Imported weapon visual"),
     node(
       "p",
