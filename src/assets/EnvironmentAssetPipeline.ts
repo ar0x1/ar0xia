@@ -44,6 +44,10 @@ export const ENVIRONMENT_ASSET_MANIFEST = {
       id: "env:gltf:windchime-cottage",
       url: "./assets/models/windchime-cottage.glb",
     },
+    sasha: {
+      id: "char:gltf:sasha",
+      url: "./assets/models/sasha.glb",
+    },
     wayfarerPrototype: {
       id: "char:gltf:wayfarer-prototype",
       url: "./assets/models/ar0xia-wayfarer-prototype.glb",

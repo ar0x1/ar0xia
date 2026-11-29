@@ -19,6 +19,17 @@ export function CreditsScreen(c: ScreenContext): Screen {
       "",
       "Procedural world kits, Wayfarer, residents,\nHollow Aether Constructs and wildlife.\nSynthesized soundscapes and interface tones.\nSee the world content catalogue for provenance.",
     ),
+    node("h2", "", "Playable character & animation"),
+    node(
+      "p",
+      "",
+      "Sasha · user-supplied FBX and textures\nar0x1/ar0x-assets on GitHub",
+    ),
+    node(
+      "p",
+      "",
+      "Retargeted motion · Quaternius\nUniversal Animation Library Standard · CC0 1.0",
+    ),
     node("h2", "", "Imported weapon visual"),
     node(
       "p",

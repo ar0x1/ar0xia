@@ -1,0 +1,170 @@
+{
+  "name": "Sasha",
+  "sourceCommit": "a3350068c528d425d87868474fd990917de1c5b9",
+  "sourceGitBlobSha1": "89ce0d0b5ba35a6c02da565349446db780544f24",
+  "inputs": [
+    {
+      "localFile": "assets/source/sasha/Sasha.fbx",
+      "bytes": 4963596,
+      "sha256": "ef00dc93cc85e8697250fb79975f71d814c6ec98d270a5d11d2719fed994c1bb",
+      "origin": "https://github.com/ar0x1/ar0x-assets/blob/a3350068c528d425d87868474fd990917de1c5b9/3D%20models/Sasha.fbx"
+    },
+    {
+      "localFile": "assets/source/sasha/Body_Base_color_alpha.png",
+      "bytes": 1828194,
+      "sha256": "745844aacc86159cea04525cb047c3681ff70beb673ae360dd464278cb912691",
+      "origin": "User upload"
+    },
+    {
+      "localFile": "assets/source/sasha/Face-Base-color.png",
+      "bytes": 1007441,
+      "sha256": "5e1c737f897da153dd1e707e00a5845bf1e4074699e4cd372f220af3e2cd0d94",
+      "origin": "User upload"
+    },
+    {
+      "localFile": "assets/source/sasha/Jacket_Base_color.png",
+      "bytes": 830615,
+      "sha256": "6adaa523083d411e4acd2c2ee3c4a21b59b98b60263135861883df0f966e1c65",
+      "origin": "User upload"
+    }
+  ],
+  "runtime": {
+    "file": "public/assets/models/sasha.glb",
+    "bytes": 7756340,
+    "sha256": "9a08b65230e1bdd1d57b6317cfa59f4843c94129caddd2bd404c0afb151170ec"
+  },
+  "animationSource": {
+    "author": "Quaternius",
+    "pack": "Universal Animation Library Standard",
+    "homepage": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "license": "CC0-1.0",
+    "licenseFile": "assets/source/sasha/ANIMATIONS-CC0.txt",
+    "mirror": "https://github.com/opencodepers/FPS/blob/1ce9abfb8d44463e3ce70b8577839e001aaa9ddb/game-ready/quaternius_mannequin.glb",
+    "gitBlobSha1": "6368d3202b91c3c5b2f2a7afd935f2e3e5aff989",
+    "sha256": "edaea2b693bee711d48de108326cb199ff02ec2b28e26d7561c81a45a9ce9499"
+  },
+  "conversion": {
+    "height": 1.72,
+    "locomotionReferenceMps": {
+      "walk": 1.024266821892651,
+      "run": 2.599831105028402,
+      "sprint": 3.2837720629142457
+    },
+    "scale": 0.010962790010661999,
+    "bones": 140,
+    "sourceMeshes": 14,
+    "meshes": 4,
+    "materials": [
+      "Body",
+      "Face",
+      "Outline",
+      "Jacket"
+    ],
+    "animations": [
+      {
+        "name": "Idle",
+        "source": "Sword_Idle",
+        "duration": 1.6666666269302368,
+        "tracks": 53
+      },
+      {
+        "name": "Walk",
+        "source": "Walk_Loop",
+        "duration": 1.3333333730697632,
+        "tracks": 53
+      },
+      {
+        "name": "Run",
+        "source": "Jog_Fwd_Loop",
+        "duration": 0.9166666865348816,
+        "tracks": 53
+      },
+      {
+        "name": "Sprint",
+        "source": "Sprint_Loop",
+        "duration": 0.6666666865348816,
+        "tracks": 53
+      },
+      {
+        "name": "JumpStart",
+        "source": "Jump_Start",
+        "duration": 0.22,
+        "tracks": 53
+      },
+      {
+        "name": "Airborne",
+        "source": "Jump_Loop",
+        "duration": 2.5,
+        "tracks": 53
+      },
+      {
+        "name": "Land",
+        "source": "Jump_Land",
+        "duration": 0.18,
+        "tracks": 53
+      },
+      {
+        "name": "Dodge",
+        "source": "Roll",
+        "duration": 0.5,
+        "tracks": 53
+      },
+      {
+        "name": "Attack1",
+        "source": "Sword_Attack",
+        "duration": 0.4752,
+        "tracks": 53
+      },
+      {
+        "name": "Attack2",
+        "source": "Sword_Attack",
+        "duration": 0.4968000000000001,
+        "tracks": 53
+      },
+      {
+        "name": "Attack3",
+        "source": "Sword_Attack",
+        "duration": 0.6448,
+        "tracks": 53
+      },
+      {
+        "name": "HeavyAttack",
+        "source": "Sword_Attack",
+        "duration": 0.78,
+        "tracks": 53
+      },
+      {
+        "name": "HitReact",
+        "source": "Hit_Chest",
+        "duration": 0.38,
+        "tracks": 53
+      },
+      {
+        "name": "Defeat",
+        "source": "Death01",
+        "duration": 2.375,
+        "tracks": 53
+      },
+      {
+        "name": "Interact",
+        "source": "Interact",
+        "duration": 2,
+        "tracks": 53
+      },
+      {
+        "name": "Skill",
+        "source": "Spell_Simple_Shoot",
+        "duration": 0.5,
+        "tracks": 53
+      },
+      {
+        "name": "Swim",
+        "source": "Swim_Fwd_Loop",
+        "duration": 1.3333333730697632,
+        "tracks": 53
+      }
+    ]
+  },
+  "modifications": "Offline FBX to GLB; rebuild a canonical skeleton from inverse bind matrices, normalize height to 1.72m, merge/index surfaces by material, cap embedded color textures at 2048px preserving alpha, bake world-space retargeted in-place animation clips at 60Hz (with exact loop seams and measured target-rig gait-speed metadata), add a normalized right-hand katana socket. Source FBX and uploaded PNG bytes preserved separately. Four sword attack clips are timing variants of the same source motion, not four unique authored attacks.",
+  "license": "Sasha FBX and textures supplied by the user. No model/texture license declaration was found. Confirm model/texture distribution rights before public/commercial release. CC0 applies only to the separately sourced animations."
+}
