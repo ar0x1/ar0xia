@@ -124,7 +124,8 @@ describe('M5 Original Rigged Enemy AI (All 9 States), Targeting, Weapon Socket &
     physics.stepManual(1 / 60);
 
     const rig = new CharacterVisualRig(assetManager, assetPipeline, matLib);
-    await rig.init(scene);
+    // This historical integration deliberately exercises the original M5 rig.
+    await rig.init(scene, { assetId: "char:gltf:wayfarer-prototype", assetUrl: "./assets/models/ar0xia-wayfarer-prototype.glb" });
     expect(rig.isUsingFallbackPrototype).toBe(false);
     // Verify M5 combat clips exist on Wayfarer rig
     expect(rig.animationController?.hasNamedClip('Attack1')).toBe(true);
