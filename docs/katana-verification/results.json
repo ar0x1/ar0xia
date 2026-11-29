@@ -1,0 +1,56 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader; not a hardware benchmark",
+  "errors": [],
+  "checks": [
+    "Vendored GLB loads locally with HTTP 200; no procedural fallback",
+    "Katana mounted to HandR with all 147 source meshes and 11 original PBR materials",
+    "Real J/K keyboard light/heavy attacks use the unchanged sword move IDs",
+    "Unequip/re-equip preserves the katana attachment and updates visibility"
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4173/assets/models/azure-dragon-katana.glb",
+      "status": 200
+    }
+  ],
+  "passed": true,
+  "visual": {
+    "model": "EquippedWeapon_wpn:azure-dragon-katana",
+    "socket": "HandR",
+    "meshes": 147,
+    "materials": [
+      "01_Moonsteel_Blue_Titanium",
+      "02_Frosted_Sharp_Edge",
+      "12_Cyan_Crystal_Facets",
+      "06_Ice_Silver",
+      "05_Sapphire_Etching",
+      "03_Deep_Ocean_Enamel",
+      "04_Cobalt_Blue_Metal",
+      "11_Azure_Sapphire_Crystal",
+      "08_Blue_Black_Ray_Skin",
+      "09_Ice_Blue_Silk_Wrap",
+      "10_Indigo_Wrap"
+    ],
+    "fallback": false,
+    "scale": 0.85,
+    "weaponName": "Azure Dragon Katana"
+  },
+  "hud": {
+    "label": "Azure Dragon Katana",
+    "gap": 76.390625
+  },
+  "attacks": [
+    "sword-light-1",
+    "sword-heavy-cleave"
+  ],
+  "visibility": {
+    "unequipped": false,
+    "reequipped": true,
+    "parent": "HandR",
+    "name": "Azure Dragon Katana"
+  },
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}
