@@ -221,7 +221,7 @@ export class CombatHud {
       return;
     }
     this.playerPanel.hidden = false;
-    const weaponLabel = `Wayfarer · ${playerTelemetry.equippedWeaponName}`;
+    const weaponLabel = playerTelemetry.equippedWeaponName;
     if (this.weaponLabel.textContent !== weaponLabel)
       this.weaponLabel.textContent = weaponLabel;
 

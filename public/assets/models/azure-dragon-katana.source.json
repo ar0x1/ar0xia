@@ -1,0 +1,11 @@
+{
+  "name": "Azure Dragon Katana",
+  "localFile": "azure-dragon-katana.glb",
+  "sourceUrl": "https://github.com/ar0x1/ar0x-assets/blob/main/3D%20models/azure_dragon_katana.glb",
+  "sourceCommit": "2c633da33f822a30732bb2472f26f25cccba0acf",
+  "gitBlobSha1": "edc9f3d46c105cd01f0e28f5943a4cfd326b5460",
+  "sha256": "1c814a6581c1ccc8b9506a5bdb94bf172959b66afbf115a564483ca26513879c",
+  "bytes": 536460,
+  "modifications": "GLB bytes unchanged; filename normalized locally. Right-hand grip, orientation and scale are configured in WeaponTypes.ts.",
+  "license": "No license declaration found in the source repository root or GLB metadata at import. User supplied the asset for this integration; confirm distribution rights before release."
+}

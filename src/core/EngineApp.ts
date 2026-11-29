@@ -47,7 +47,7 @@ import { HitDetectionService } from "../gameplay/combat/HitDetectionService";
 import { PlayerCombatSystem } from "../gameplay/combat/PlayerCombatSystem";
 import { TargetingSystem } from "../gameplay/combat/TargetingSystem";
 import {
-  AETHER_ASTRAL_BLADE_WEAPON,
+  AZURE_DRAGON_KATANA_WEAPON,
   WeaponVisualAttachment,
 } from "../gameplay/combat/WeaponTypes";
 import {
@@ -888,7 +888,7 @@ export class EngineApp {
     );
     const bladeSocket =
       this.characterVisualRig.findBoneByName(
-        AETHER_ASTRAL_BLADE_WEAPON.attachBoneName,
+        AZURE_DRAGON_KATANA_WEAPON.attachBoneName,
       ) ?? this.characterVisualRig.rootGroup;
     const bladeMaterial =
       this.environmentScene.materialLibrary.createAnimeCharacterMaterial(
@@ -896,7 +896,7 @@ export class EngineApp {
         { vertexColors: true, rimColorHex: 0x67e8f9 },
       );
     await this.weaponAttachment.equipToSocket(
-      AETHER_ASTRAL_BLADE_WEAPON,
+      AZURE_DRAGON_KATANA_WEAPON,
       bladeSocket,
       bladeMaterial,
     );
@@ -1044,7 +1044,7 @@ export class EngineApp {
           });
         }
         this.playerCombatSystem?.setWeapon({
-          ...AETHER_ASTRAL_BLADE_WEAPON,
+          ...AZURE_DRAGON_KATANA_WEAPON,
           id: weaponId ?? "unarmed",
           displayName: weaponId ? ITEMS[weaponId]!.name : "Unarmed",
           baseAttackPower: stats.attack,

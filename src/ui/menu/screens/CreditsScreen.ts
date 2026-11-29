@@ -19,6 +19,12 @@ export function CreditsScreen(c: ScreenContext): Screen {
       "",
       "Procedural world kits, Wayfarer, residents,\nHollow Aether Constructs and wildlife.\nSynthesized soundscapes and interface tones.\nSee the world content catalogue for provenance.",
     ),
+    node("h2", "", "Imported weapon visual"),
+    node(
+      "p",
+      "",
+      "Azure Dragon Katana · user-supplied GLB\nar0x1/ar0x-assets on GitHub",
+    ),
     node("h2", "", "For every road still waiting."),
     node("p", "", "Thank you for returning to the light."),
   );

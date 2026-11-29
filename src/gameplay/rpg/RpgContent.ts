@@ -83,11 +83,11 @@ export const ITEMS: Readonly<Record<string, ItemDefinition>> =
         },
         {
           id: "blade",
-          name: "Wayfarer blade",
+          name: "Azure Dragon Katana",
           category: "equipment",
           icon: "†",
           description:
-            "Your reliable starting shortsword. Fits the existing right-hand weapon socket.",
+            "A blue-and-silver katana fitted to your right-hand grip. Uses the existing sword moves and starting attack bonus.",
           stack: 1,
           slot: "weapon",
           stats: { attack: 6 },
