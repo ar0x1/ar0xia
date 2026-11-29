@@ -1,5 +1,11 @@
 # AR0XIA — Development Changelog
 
+## Unreleased — direct-to-menu loading
+
+- Remove the ready/press-any-key screen: completing loading now opens the main menu automatically. Normal menu interaction still unlocks audio without blocking navigation.
+- Preserve session-resume handling and storage warnings; update browser harnesses to enter through the direct title flow.
+- Verify fresh load and reload with no input before Title, all six Settings tabs, Codex/Credits, Saves, New Journey and Pause Settings. Typecheck, 25 suites / 207 tests and production build pass. [Evidence](docs/menu-verification/direct-title/README.md).
+
 ## Unreleased — menu cleanup and navigation fix
 
 - Remove the title checkpoint card, right-side story/location labels, top archive/live-world strip and footer build/prototype/navigation hints at user request. Keep the main logo/actions and Support link; checkpoint data remains available under Load / Saves.

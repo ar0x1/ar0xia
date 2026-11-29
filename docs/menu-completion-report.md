@@ -4,6 +4,8 @@
 
 > **Latest follow-up:** the user subsequently requested a simpler title and reported failed dynamic screen downloads. The title overlays/footer hints described below were removed, and Settings/Codex/Credits now ship with the main menu bundle instead of lazy chunks. The sections below retain the initial handoff measurements; [current screenshots and verification](menu-verification/navigation-fix/README.md) supersede those presentation/loading details.
 
+> **Direct-to-menu follow-up:** the ready/press-any-key screen has also been removed at user request. Loading now opens Title automatically; audio unlocks on ordinary menu interaction. [Current verification](menu-verification/direct-title/README.md).
+
 ## 1. What was built
 
 - Original gold/nacre/teal title presentation over the **actual rendered world**, custom inline SVG wordmark/ring, original procedural chimes, safe system typography, grain/motes/scrims and reduced-motion/Low fallbacks.
@@ -103,7 +105,7 @@ npm run typecheck
 npm run test
 npm run build
 npm run preview -- --strictPort
-# Open the port-4173 live preview. Press a key/click at the ready gate.
+# Open the port-4173 live preview. Loading opens the main menu automatically.
 ```
 
 Browser scripts use optional tooling **outside the project runtime**, consistent with prior verifiers:

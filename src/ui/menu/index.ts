@@ -157,21 +157,9 @@ export class MenuSystem {
       this.announce("Storage unavailable • this journey is session-only");
     }
     if (this.disposed) return;
-    this.acquire();
-    this.root.hidden = false;
-    document.body.classList.add("menu-open");
-    this.ports.title(true);
-    this.content.append(
-      node("small", "menu-kicker", "THE WORLD IS READY"),
-      node("h1", "menu-gate-title", "A season waits\nto be sent."),
-      Button("Press any key to begin", () => this.go("Title"), "menu-gate"),
-      node(
-        "p",
-        "menu-gate-note",
-        "Sound awakens with your first gesture. Headphones recommended.",
-      ),
-    );
-    this.content.querySelector("button")?.focus();
+    // Boot is internal: loading completes directly into the main menu.
+    // WebAudio remains gesture-unlocked by normal menu input handlers.
+    this.go("Title");
     try {
       const error = sessionStorage.getItem("ar0xia-menu-error");
       if (error) {
@@ -180,11 +168,10 @@ export class MenuSystem {
       }
       if (sessionStorage.getItem("ar0xia-menu-resume") === "1") {
         sessionStorage.removeItem("ar0xia-menu-resume");
-        this.go("Title");
         await this.start();
       }
     } catch {
-      /* Gate remains usable if session storage is denied. */
+      /* The main menu remains usable if session storage is denied. */
     }
   }
   private apply(s: MenuSettings): void {
@@ -495,7 +482,6 @@ export class MenuSystem {
   private pointerDown = (): void => {
     this.setDevice(false);
     this.audio.unlock();
-    if (this.state === "Boot") this.go("Title");
   };
   private hover = (e: PointerEvent): void => {
     if ((e.target as HTMLElement).closest("button")) this.audio.play("hover");
@@ -530,16 +516,15 @@ export class MenuSystem {
       e.stopImmediatePropagation();
   };
   private key = (e: KeyboardEvent): void => {
-    if (this.disposed || this.state === "Playing" || this.root.hidden) return;
+    if (
+      this.disposed ||
+      this.state === "Boot" ||
+      this.state === "Playing" ||
+      this.root.hidden
+    ) return;
     this.audio.unlock();
     this.setDevice(false);
     if (this.root.querySelector(".menu-modal-scrim")) return;
-    if (this.state === "Boot") {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      this.go("Title");
-      return;
-    }
     const target = e.target;
     if (
       e.code === "Escape" ||
@@ -646,10 +631,7 @@ export class MenuSystem {
             : pad.buttons[12]?.pressed || (pad.axes[1] ?? 0) < -0.6
               ? -1
               : 0;
-        if (this.state === "Boot" && pad.buttons.some((b) => b.pressed)) {
-          this.audio.unlock();
-          this.go("Title");
-        } else if (this.state !== "Playing") {
+        if (this.state !== "Boot" && this.state !== "Playing") {
           if (direction) {
             const nodes = this.focusables(),
               i = nodes.indexOf(document.activeElement as HTMLElement);

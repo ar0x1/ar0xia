@@ -1,4 +1,4 @@
-/** Older gameplay harnesses must now enter through the real title gate; no autoplay flag. */
+/** Gameplay harnesses enter from the real main menu; no autoplay flag. */
 exports.enterJourney = async function (page) {
   await page.waitForFunction(
     () => {
@@ -7,15 +7,13 @@ exports.enterJourney = async function (page) {
         a &&
         (a.menu?.state === "Playing" ||
           (!a.menu && a.state === "running") ||
-          document.querySelector(".menu-gate"))
+          document.querySelector(".menu-title"))
       );
     },
     {},
     { timeout: 90000 },
   );
-  if (await page.locator(".menu-gate").count()) {
-    await page.keyboard.press("Enter");
-    await page.waitForSelector(".menu-title");
+  if (await page.locator(".menu-title").count()) {
     await page
       .locator(".menu-title .menu-main-nav button:not(:disabled)")
       .first()

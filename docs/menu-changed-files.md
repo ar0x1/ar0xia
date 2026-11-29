@@ -141,3 +141,15 @@ The later requested cleanup revises `src/ui/menu/index.ts`, `src/ui/menu/screens
 - `docs/menu-verification/navigation-fix/layout/layout-results.json`
 - `docs/menu-verification/navigation-fix/layout/00-ready-gate.png`
 - `docs/menu-verification/navigation-fix/layout/16-title-final-720.png`
+
+
+## Direct-to-menu follow-up artifacts
+
+The later removal of the ready screen updates `src/ui/menu/index.ts`, `src/ui/menu/menu.css`, lifecycle comments in `src/core/EngineApp.ts`, and title entry in `scripts/menu-test-entry.cjs`, `scripts/verify-menu-browser.cjs`, `scripts/verify-menu-data.cjs`, `scripts/verify-menu-layout.cjs` and `scripts/verify-menu-navigation.cjs`. README, changelog, architecture and handoff now identify the automatic Boot → Title flow. Added evidence:
+
+- `docs/menu-verification/direct-title/README.md`
+- `docs/menu-verification/direct-title/results.json`
+- `docs/menu-verification/direct-title/title-clean.png`
+- `docs/menu-verification/direct-title/settings-working.png`
+- `docs/menu-verification/direct-title/codex-working.png`
+- `docs/menu-verification/direct-title/credits-working.png`

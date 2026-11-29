@@ -664,19 +664,6 @@
 .holding {
   box-shadow: inset 0 -3px var(--menu-gold);
 }
-.menu-gate-title {
-  margin-top: 15% !important;
-  font-style: italic;
-  white-space: pre-line;
-}
-.menu-gate {
-  border-top: 1px solid var(--menu-line);
-  border-bottom: 1px solid var(--menu-line);
-  margin: 30px 0 12px;
-}
-.menu-gate-note {
-  font-size: 0.8em;
-}
 .menu-vista-fade {
   position: absolute;
   inset: 0;
@@ -987,9 +974,6 @@ html[data-menu-quality="medium"] .menu-glass {
   }
   .menu-dialog-actions {
     flex-wrap: wrap;
-  }
-  .menu-gate-title {
-    margin-top: 20vh !important;
   }
 }
 html[data-reduce-motion="true"] .waterline-menu *,

@@ -35,14 +35,8 @@ const out = process.env.MENU_VERIFICATION_DIR || "docs/menu-verification";
       process.env.MENU_URL ||
         "http://127.0.0.1:4173/?backend=webgl2&preset=low&debug=0",
     );
-    await page.waitForSelector(".menu-gate", { timeout: 90000 });
-    await page.screenshot({
-      path: path.join(out, "00-ready-gate.png"),
-      animations: "disabled",
-      timeout: 90000,
-    });
-    await page.keyboard.press("Enter");
-    await page.waitForSelector(".menu-title");
+    await page.waitForSelector(".menu-title", { timeout: 90000 });
+    assert.equal(await page.locator(".menu-gate").count(), 0);
     await page.screenshot({
       path: path.join(out, "16-title-final-720.png"),
       animations: "disabled",

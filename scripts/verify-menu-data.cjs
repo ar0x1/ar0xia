@@ -72,8 +72,7 @@ const out = process.env.MENU_VERIFICATION_DIR || "docs/menu-verification";
       process.env.MENU_URL ||
         "http://127.0.0.1:4173/?backend=webgl2&preset=low&debug=0",
     );
-    await page.waitForSelector(".menu-gate", { timeout: 90000 });
-    await page.keyboard.press("Enter");
+    await page.waitForSelector(".menu-title", { timeout: 90000 });
     await wait("Title");
     await menuitem("Settings").click();
     await wait("Settings");

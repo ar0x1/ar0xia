@@ -25,7 +25,7 @@ An original stylized anime open-world action RPG built for the modern web (**PC-
 
 ## Waterline Archive — Main Menu, Pause & Settings
 
-The game now opens at a live-world **press-any-key title gate**. Continue/New Journey, current/backup saves, a six-tab Settings page, discovery/defeat Codex and credits share an original gold/nacre interface. **Esc** opens the compact pause hub; existing RPG panels and canonical gameplay keys remain intact. Menus freeze gameplay ticks while rendering continues; the world clock runs only in the Title-origin flow, not Pause.
+After loading, the game opens directly at the live-world **main menu**, with no press-any-key screen. Continue/New Journey, current/backup saves, a six-tab Settings page, discovery/defeat Codex and credits share an original gold/nacre interface. **Esc** opens the compact pause hub; existing RPG panels and canonical gameplay keys remain intact. Menus freeze gameplay ticks while rendering continues; the world clock runs only in the Title-origin flow, not Pause.
 
 Real preferences use a migrated/versioned IndexedDB store. Graphics changes preview with ten-second rollback; checkpoint export/import, thumbnails, backup load, keep-backup New Journey and typed journey reset are functional. **Prototype/limits:** no soundtrack or gallery artwork/residents-met history is invented; vista transitions are single-camera fade-through; hardware frame cost, full accessibility and physical controller certification remain open.
 
@@ -33,7 +33,7 @@ Real preferences use a migrated/versioned IndexedDB store. Graphics changes prev
 
 | Menu controls | Action |
 | --- | --- |
-| Any key / click at ready gate | Enter Title; unlock browser audio |
+| First normal menu click / key interaction | Unlock browser audio; no separate ready screen |
 | Esc | Pause / close one layer / return |
 | ↑ ↓ or W S | Move menu selection |
 | Enter / Space | Confirm; native controls retain their standard behavior |

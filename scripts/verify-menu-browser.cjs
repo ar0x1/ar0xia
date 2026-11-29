@@ -95,8 +95,7 @@ fs.mkdirSync(out, { recursive: true });
     };
     const boot = async (url) => {
       await page.goto(url);
-      await page.waitForSelector(".menu-gate", { timeout: 90000 });
-      await page.keyboard.press("Enter");
+      await page.waitForSelector(".menu-title", { timeout: 90000 });
       await wait("Title");
       await page.waitForSelector(".menu-title");
     };

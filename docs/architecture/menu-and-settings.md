@@ -21,7 +21,7 @@ main: load/migrate SettingsStore → resolveEngineConfig → EngineApp
 
 ## State and ownership
 
-Legal edges are exported as `MENU_TRANSITIONS`. Boot → Title → Loading → Playing; Title can open Saves, Settings, Codex, Credits and NewGameConfirm. Playing ⇄ Paused; Paused can open Settings/Saves or return to Title. Subscreens remember their Title/Paused origin. Illegal transitions throw in development and warn without mutation in production. Typed `menu:opened`, `menu:closed`, `menu:action`, `settings:changed` events are available.
+Legal edges are exported as `MENU_TRANSITIONS`. Boot → Title automatically after loading (no key/click gate) → Loading → Playing; Title can open Saves, Settings, Codex, Credits and NewGameConfirm. Playing ⇄ Paused; Paused can open Settings/Saves or return to Title. Subscreens remember their Title/Paused origin. Illegal transitions throw in development and warn without mutation in production. Typed `menu:opened`, `menu:closed`, `menu:action`, `settings:changed` events are available.
 
 Opening a menu pushes exactly one `ui` context, clears held/pending input, releases pointer lock, remembers focus and pauses simulation. A root capture handler consumes menu navigation before the immediate RPG shortcut listener or physical input adapter. Modals handle one Escape and trap focus; ordinary menu navigation never also reaches gameplay. Native form controls keep their native default actions. On release the context is popped, input is cleared and focus restored. A viewport-capture hint is provided; pointer lock is only requested through the existing viewport gesture path.
 
@@ -61,7 +61,7 @@ Historical slots without metadata show missing clock/playtime honestly. Level de
 
 Current/backup RPG, world and sidecar are separate databases: **there is no cross-database atomic transaction**. Existing within-database atomic rotation is preserved. An explicit manual save first flushes RPG/world, then stores matching presentation metadata. A browser/process crash during those stages can leave an older world or omitted thumbnail. Checksums are corruption detection, not authentication.
 
-Loading a selected slot/importing/starting a new journey uses a full engine teardown and reload, rather than attempting to reset defeated enemies/physics/streamed cells in-place. Old autosaves are flushed and detached **before** storage replacement. JSON is validated before destructive teardown; 4 MB input limit, existing RPG/living validators, no imported executable HTML. New Journey optionally preserves current as backup, then seeds a valid fresh current RPG/world checkpoint, preventing historical fallback from accidentally restoring the discarded journey. A one-shot sessionStorage intent resumes gameplay after that reload; if unavailable, the accessible title gate remains usable. Preferences are retained by journey wipe, as the confirmation explicitly states.
+Loading a selected slot/importing/starting a new journey uses a full engine teardown and reload, rather than attempting to reset defeated enemies/physics/streamed cells in-place. Old autosaves are flushed and detached **before** storage replacement. JSON is validated before destructive teardown; 4 MB input limit, existing RPG/living validators, no imported executable HTML. New Journey optionally preserves current as backup, then seeds a valid fresh current RPG/world checkpoint, preventing historical fallback from accidentally restoring the discarded journey. A one-shot sessionStorage intent resumes gameplay after that reload; if unavailable, the main menu remains usable. Preferences are retained by journey wipe, as the confirmation explicitly states.
 
 ## Backdrop, visuals and sound
 
@@ -87,3 +87,8 @@ See [completion report](../menu-completion-report.md), [evidence](../menu-verifi
 ## Menu cleanup / screen download reliability follow-up
 
 Settings, Codex and Credits are now statically imported with the menu entry, not lazy-loaded as separate hashed files. This trades a small increase in initial app payload for reliable core navigation when a running preview is rebuilt and its old chunks disappear. An already-loaded older build still needs one reload. The title now contains only the main brand/navigation; the requested top status strip, footer build/key hints, checkpoint card and side story/coordinates were removed. Saves and metadata remain in Load / Saves. See [follow-up evidence](../menu-verification/navigation-fix/README.md).
+
+
+## Direct-to-menu boot follow-up
+
+`MenuSystem.ready()` now transitions Boot → Title automatically once initial checkpoint inspection finishes. The intermediate ready/press-any-key screen and its CSS/input branches were removed at user request. Audio remains unlocked only by a normal pointer/key interaction; displaying the menu does not require an AudioContext or autoplay permission. Session resume intents and storage-error announcements are retained. Browser harnesses wait for the real title without injecting a keypress. [Verification](../menu-verification/direct-title/README.md).

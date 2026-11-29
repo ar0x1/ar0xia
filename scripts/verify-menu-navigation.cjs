@@ -27,9 +27,10 @@ fs.mkdirSync(out, { recursive: true });
     const url = process.env.MENU_URL || "http://127.0.0.1:4173/?backend=webgl2&preset=low&debug=0";
     const boot = async () => {
       await page.goto(url, { timeout: 90000 });
-      await page.waitForSelector(".menu-gate", { timeout: 90000 });
-      await page.keyboard.press("Enter");
-      await page.waitForSelector(".menu-title", { timeout: 30000 });
+      await page.waitForSelector(".menu-title", { timeout: 90000 });
+      assert.equal(await page.locator(".menu-gate, .menu-gate-title, .menu-gate-note").count(), 0);
+      assert.equal(await page.evaluate(() => window.__AR0XIA_RUNTIME__?.app.menu?.state), "Title");
+      results.checks.push("Loading reaches Title without any keypress or click; no ready gate exists");
     };
     const title = () => page.waitForSelector(".menu-title", { timeout: 30000 });
     const open = async (name, selector) => {

@@ -1326,7 +1326,7 @@ export class EngineApp {
           `Checkpoint replacement failed: ${String(error)}. The best available local checkpoint was restored.`,
         );
       } catch {
-        /* Storage may be denied too; the title gate still recovers. */
+        /* Storage may be denied too; the main menu still recovers. */
       }
       location.reload();
       return;
@@ -1336,7 +1336,7 @@ export class EngineApp {
     try {
       sessionStorage.setItem("ar0xia-menu-resume", "1");
     } catch {
-      /* Reload returns to the accessible title gate if session storage is denied. */
+      /* Reload returns to the main menu if session storage is denied. */
     }
     location.reload();
   }
