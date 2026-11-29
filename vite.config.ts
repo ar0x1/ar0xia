@@ -1,12 +1,20 @@
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { defineConfig } from "vite";
 
+const buildHash = (() => {
+  try {
+    return execFileSync("git", ["rev-parse", "--short", "HEAD"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    return "local";
+  }
+})();
 export default defineConfig(({ mode }) => ({
   base: "./",
   define: {
-    "import.meta.env.VITE_BUILD_HASH": JSON.stringify(
-      execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim(),
-    ),
+    "import.meta.env.VITE_BUILD_HASH": JSON.stringify(buildHash),
   },
   server: {
     host: "0.0.0.0",

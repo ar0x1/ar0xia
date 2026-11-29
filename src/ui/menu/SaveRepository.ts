@@ -24,7 +24,7 @@ export interface MenuCheckpoint {
 export function formatSaveCard(
   rpg: RpgState,
   living: LivingSnapshot | null,
-  seconds: number,
+  seconds: number | null,
 ): string {
   const pos = rpg.position ?? { x: 20, z: 12 },
     region = regionAt(pos.x, pos.z)?.name ?? "Aurelia Resonance Basin";
@@ -34,7 +34,8 @@ export function formatSaveCard(
   const time = living
     ? `${String(Math.floor((living.elapsedDays % 1) * 24)).padStart(2, "0")}:${String(Math.floor((living.elapsedDays * 1440) % 60)).padStart(2, "0")} · ${living.weather.target}`
     : "Clock not recorded";
-  return `${region} · Wayfarer Lv. ${level}\n${Math.floor(seconds / 3600)}h ${Math.floor(seconds / 60) % 60}m played · ${time}\n${rpg.pinned ? (QUEST_BY_ID[rpg.pinned]?.title ?? "Unpinned journey") : "The Unsent Season"}`;
+  const questId = rpg.pinned ?? Object.keys(rpg.quests).at(-1);
+  return `${region} · Wayfarer Lv. ${level}\n${seconds === null ? "Playtime not recorded" : `${Math.floor(seconds / 3600)}h ${Math.floor(seconds / 60) % 60}m played`} · ${time}\n${questId ? (QUEST_BY_ID[questId]?.title ?? "Unpinned journey") : "The Unsent Season"}`;
 }
 function checkpoint(raw: unknown): MenuCheckpoint | null {
   if (!raw || typeof raw !== "object") return null;

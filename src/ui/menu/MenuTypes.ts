@@ -32,7 +32,7 @@ export interface ScreenContext {
   go(state: MenuState): void;
   back(): void;
   start(slot?: SaveSlot): Promise<void>;
-  save(): Promise<void>;
+  save(): Promise<boolean>;
   announce(text: string): void;
   risky(patch: Partial<MenuSettings>): void;
 }

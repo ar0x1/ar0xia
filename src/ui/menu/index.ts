@@ -45,11 +45,18 @@ export class MenuSystem {
   private revertValue: MenuSettings | null = null;
   private gamepadNext = 0;
   private gamepadHeld = false;
-  private menuTime = 0;
+  private announcementTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastFade = -1;
+  private resumeHint = node(
+    "div",
+    "menu-resume-hint",
+    "Click the viewport to capture the camera · keyboard movement is available",
+  );
   private samples = new Float32Array(256);
   private sampleIndex = 0;
   private openMs = 0;
   private openCount = 0;
+  private pauseOpenMs = 0;
   public constructor(
     host: HTMLElement,
     private bus: EventBus<EngineEventMap>,
@@ -101,13 +108,21 @@ export class MenuSystem {
       this.footer,
       this.status,
     );
-    host.append(this.root);
+    this.resumeHint.hidden = true;
+    this.resumeHint.setAttribute("role", "status");
+    host.append(this.root, this.resumeHint);
     window.addEventListener("keydown", this.key, true);
     window.addEventListener("keyup", this.keyUp, true);
     this.root.addEventListener("pointermove", this.pointer);
     this.root.addEventListener("pointerdown", this.pointerDown);
+    this.root.addEventListener("pointerover", this.hover);
     this.root.addEventListener("focusin", this.focus);
     this.root.addEventListener("click", this.click);
+    this.off.push(
+      bus.on("input:pointer-lock-changed", (e) => {
+        if (e.locked) this.resumeHint.hidden = true;
+      }),
+    );
     this.off.push(
       settings.subscribe((s) => {
         this.apply(s);
@@ -167,6 +182,20 @@ export class MenuSystem {
       ),
     );
     this.content.querySelector("button")?.focus();
+    try {
+      const error = sessionStorage.getItem("ar0xia-menu-error");
+      if (error) {
+        sessionStorage.removeItem("ar0xia-menu-error");
+        this.announce(error);
+      }
+      if (sessionStorage.getItem("ar0xia-menu-resume") === "1") {
+        sessionStorage.removeItem("ar0xia-menu-resume");
+        this.go("Title");
+        await this.start();
+      }
+    } catch {
+      /* Gate remains usable if session storage is denied. */
+    }
   }
   private apply(s: MenuSettings): void {
     const doc = document.documentElement;
@@ -215,12 +244,14 @@ export class MenuSystem {
       document.body.classList.remove("menu-open");
       this.root.inert = true;
       this.release();
+      this.resumeHint.hidden = false;
       this.ports.title(false);
       this.ports.resume();
       this.revision++;
       return;
     }
     this.acquire();
+    this.resumeHint.hidden = true;
     this.root.inert = false;
     this.root.hidden = false;
     document.body.classList.add("menu-open");
@@ -311,6 +342,8 @@ export class MenuSystem {
     this.screen = screen;
     this.content.replaceChildren(screen.root);
     this.openMs = Math.max(this.openMs, performance.now() - start);
+    if (state === "Paused")
+      this.pauseOpenMs = Math.max(this.pauseOpenMs, performance.now() - start);
     this.openCount++;
     if (!this.root.querySelector(".menu-modal-scrim")) this.focusFirst();
   }
@@ -352,7 +385,7 @@ export class MenuSystem {
     this.root.classList.remove("menu-departure");
     if (this.state === "Loading") this.go("Playing");
   }
-  public async save(): Promise<void> {
+  public async save(): Promise<boolean> {
     try {
       await this.ports.save();
       const thumbnail = await new Promise<Blob | null>((resolve) => {
@@ -382,14 +415,20 @@ export class MenuSystem {
       const existing = await this.saves.load("current");
       this.checkpoint.living = existing.living;
       await this.saves.capture(this.checkpoint);
-      this.announce("Journey saved • current checkpoint and backup updated");
+      this.announce("Journey saved • local checkpoint updated");
+      return true;
     } catch (e) {
       this.announce(`Save failed: ${String(e)}`);
-      throw e;
+      return false;
     }
   }
   public announce(text: string): void {
+    if (this.announcementTimer) clearTimeout(this.announcementTimer);
     this.status.textContent = text;
+    this.announcementTimer = setTimeout(() => {
+      this.status.textContent = "";
+      this.announcementTimer = null;
+    }, 6500);
   }
   private risky(patch: Partial<MenuSettings>): void {
     if (!this.revertValue)
@@ -413,6 +452,23 @@ export class MenuSystem {
             const old = this.revertValue;
             this.revertValue = null;
             this.settings.set(old);
+            const quality = this.root.querySelector<HTMLSelectElement>(
+              '[aria-label="Quality preset"]',
+            );
+            if (quality) quality.value = old.preset;
+            const scale = this.root.querySelector<HTMLInputElement>(
+              '[aria-label="Internal resolution"]',
+            );
+            if (scale) {
+              scale.value = String(old.resolutionScale);
+              scale.setAttribute(
+                "aria-valuetext",
+                `${Math.round(old.resolutionScale * 100)}%`,
+              );
+              const output = scale.parentElement?.querySelector("output");
+              if (output)
+                output.value = `${Math.round(old.resolutionScale * 100)}%`;
+            }
             this.announce("Graphics changes reverted");
           }
         },
@@ -450,16 +506,28 @@ export class MenuSystem {
     this.setDevice(false);
   };
   private pointerDown = (): void => {
+    this.setDevice(false);
     this.audio.unlock();
     if (this.state === "Boot") this.go("Title");
   };
+  private hover = (e: PointerEvent): void => {
+    if ((e.target as HTMLElement).closest("button")) this.audio.play("hover");
+  };
   private focus = (e: FocusEvent): void => {
-    if (e.target instanceof HTMLButtonElement) this.audio.play("hover");
+    if (e.target instanceof HTMLButtonElement) {
+      this.audio.play("hover");
+      const nav = e.target.closest('[role="menu"]');
+      if (nav)
+        for (const button of nav.querySelectorAll<HTMLButtonElement>("button"))
+          button.tabIndex = button === e.target ? 0 : -1;
+    }
   };
   private click = (e: MouseEvent): void => {
     if ((e.target as HTMLElement).closest("button")) {
       this.audio.unlock();
-      this.audio.play("confirm");
+      this.audio.play(
+        (e.target as HTMLElement).closest('[role="tab"]') ? "tab" : "confirm",
+      );
     }
   };
   private setDevice(gamepad: boolean): void {
@@ -497,25 +565,19 @@ export class MenuSystem {
       this.back();
       return;
     }
-    // Suppress the engine's immediate interface shortcuts, but leave native form controls intact.
+    if (e.code === "Tab") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const nodes = this.focusables(),
+        i = nodes.indexOf(document.activeElement as HTMLElement);
+      nodes[(i + (e.shiftKey ? -1 : 1) + nodes.length) % nodes.length]?.focus();
+      return;
+    }
+    // Native sliders/selects keep their arrow/Space semantics, but never reach gameplay.
     if (
       target instanceof HTMLInputElement ||
       target instanceof HTMLSelectElement
     ) {
-      e.stopPropagation();
-      return;
-    }
-    if (e.code === "Tab") {
-      const nodes = this.focusables(),
-        first = nodes[0],
-        last = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last?.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first?.focus();
-      }
       e.stopPropagation();
       return;
     }
@@ -545,7 +607,11 @@ export class MenuSystem {
     if (["ArrowUp", "ArrowDown", "KeyW", "KeyS"].includes(e.code)) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      const nodes = this.focusables(),
+      const nav =
+        target instanceof HTMLElement ? target.closest('[role="menu"]') : null;
+      const nodes = nav
+          ? [...nav.querySelectorAll<HTMLElement>("button:not(:disabled)")]
+          : this.focusables(),
         i = nodes.indexOf(document.activeElement as HTMLElement),
         dir = ["ArrowUp", "KeyW"].includes(e.code) ? -1 : 1;
       nodes[(i + dir + nodes.length) % nodes.length]?.focus();
@@ -562,7 +628,9 @@ export class MenuSystem {
   };
   private focusables(): HTMLElement[] {
     return [
-      ...this.root.querySelectorAll<HTMLElement>(
+      ...(
+        this.root.querySelector(".menu-modal-scrim:last-of-type") ?? this.root
+      ).querySelectorAll<HTMLElement>(
         "button:not(:disabled),a[href],input,select",
       ),
     ].filter((n) => n.getClientRects().length > 0 && !n.closest("[hidden]"));
@@ -577,9 +645,11 @@ export class MenuSystem {
           dt,
           this.settings.value.preset === "low" || this.reduced(),
         );
-        this.flash.style.opacity = String(this.backdrop.fade);
+        if (this.lastFade !== this.backdrop.fade) {
+          this.lastFade = this.backdrop.fade;
+          this.flash.style.opacity = String(this.backdrop.fade);
+        }
       }
-      this.menuTime += dt;
     }
     if (now >= this.gamepadNext) {
       this.gamepadNext = now + 120;
@@ -606,11 +676,61 @@ export class MenuSystem {
             pad.buttons[1]?.pressed ||
             pad.buttons[4]?.pressed ||
             pad.buttons[5]?.pressed;
+          const horizontal =
+            pad.buttons[15]?.pressed || (pad.axes[0] ?? 0) > 0.6
+              ? 1
+              : pad.buttons[14]?.pressed || (pad.axes[0] ?? 0) < -0.6
+                ? -1
+                : 0;
+          if (horizontal) {
+            const active = document.activeElement;
+            if (active instanceof HTMLInputElement && active.type === "range") {
+              if (horizontal > 0) active.stepUp();
+              else active.stepDown();
+              active.dispatchEvent(new Event("input", { bubbles: true }));
+            } else if (active instanceof HTMLSelectElement) {
+              active.selectedIndex = Math.max(
+                0,
+                Math.min(
+                  active.options.length - 1,
+                  active.selectedIndex + horizontal,
+                ),
+              );
+              active.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            this.setDevice(true);
+          }
           if (!this.gamepadHeld) {
-            if (pad.buttons[0]?.pressed)
-              (document.activeElement as HTMLElement)?.click();
-            if (pad.buttons[1]?.pressed) this.back();
-            if (pad.buttons[4]?.pressed || pad.buttons[5]?.pressed) {
+            if (pad.buttons[0]?.pressed) {
+              const active = document.activeElement;
+              if (this.state === "Credits")
+                active?.dispatchEvent(
+                  new KeyboardEvent("keydown", {
+                    code: "Enter",
+                    key: "Enter",
+                    bubbles: true,
+                    cancelable: true,
+                  }),
+                );
+              else (active as HTMLElement | null)?.click();
+            }
+            if (pad.buttons[1]?.pressed) {
+              const dialog = this.root.querySelector(".menu-modal-scrim");
+              if (dialog)
+                document.activeElement?.dispatchEvent(
+                  new KeyboardEvent("keydown", {
+                    code: "Escape",
+                    key: "Escape",
+                    bubbles: true,
+                    cancelable: true,
+                  }),
+                );
+              else this.back();
+            }
+            if (
+              (pad.buttons[4]?.pressed || pad.buttons[5]?.pressed) &&
+              !this.root.querySelector(".menu-modal-scrim")
+            ) {
               const tabs = [
                   ...this.root.querySelectorAll<HTMLButtonElement>(
                     '[role="tab"]',
@@ -619,17 +739,32 @@ export class MenuSystem {
                 i = tabs.findIndex(
                   (t) => t.getAttribute("aria-selected") === "true",
                 );
-              tabs[
-                (i + (pad.buttons[4]?.pressed ? -1 : 1) + tabs.length) %
-                  tabs.length
-              ]?.click();
+              const tab =
+                tabs[
+                  (i + (pad.buttons[4]?.pressed ? -1 : 1) + tabs.length) %
+                    tabs.length
+                ];
+              tab?.click();
+              tab?.focus();
             }
             if (pressed) this.setDevice(true);
           }
+          if (
+            this.gamepadHeld &&
+            !pad.buttons[0]?.pressed &&
+            this.state === "Credits"
+          )
+            document.activeElement?.dispatchEvent(
+              new KeyboardEvent("keyup", {
+                code: "Enter",
+                key: "Enter",
+                bubbles: true,
+              }),
+            );
           this.gamepadHeld = !!pressed;
-        } else if (pad.buttons[9]?.pressed && !this.gamepadHeld) {
-          this.pause();
-          this.gamepadHeld = true;
+        } else {
+          if (pad.buttons[9]?.pressed && !this.gamepadHeld) this.pause();
+          this.gamepadHeld = !!pad.buttons[9]?.pressed;
         }
       }
     }
@@ -642,6 +777,7 @@ export class MenuSystem {
       ownsInput: this.ownsInput,
       openCount: this.openCount,
       maxOpenMs: this.openMs,
+      maxPauseOpenMs: this.pauseOpenMs,
       updateSamplesMs: Array.from(this.samples),
       playSeconds: this.playSeconds,
     };
@@ -662,6 +798,10 @@ export class MenuSystem {
     for (const fn of this.off) fn();
     this.off = [];
     this.release();
+    if (this.announcementTimer) clearTimeout(this.announcementTimer);
+    this.announcementTimer = null;
+    this.resumeHint.remove();
+    this.root.removeEventListener("pointerover", this.hover);
     this.screen?.dispose();
     this.backdrop.dispose();
     this.audio.dispose();

@@ -196,6 +196,7 @@ describe("save-card formatter", () => {
     expect(card).toContain("Lv. 4");
     expect(card).toContain("1h 1m");
     expect(card).toContain("Clock not recorded");
+    expect(formatSaveCard(s, null, null)).toContain("Playtime not recorded");
   });
   it("rejects invalid imports before writing or stopping the app", () => {
     const repo = new SaveRepository();
@@ -236,5 +237,29 @@ describe("simulation-only pause", () => {
     loop.simulationPaused = false;
     loop.advanceByMs(17);
     expect(loop.getMetricsSnapshot().fixedTicksTotal).toBe(ticks + 1);
+  });
+});
+describe("title persistence gate", () => {
+  it("does not manufacture a current checkpoint before Playing", async () => {
+    const { RpgPersistence } = await import(
+      "../src/gameplay/rpg/RpgPersistence"
+    );
+    const backend = new MemoryWorldSave(),
+      p = new RpgPersistence(backend, freshRpgState, () => {});
+    p.setSavingEnabled(false);
+    p.schedule();
+    await p.flush();
+    expect(backend.data).toBeUndefined();
+    p.setSavingEnabled(true);
+    await p.flush();
+    expect(backend.data).toBeDefined();
+    await p.dispose();
+  });
+  it("normalizes duplicate imported bindings rather than installing conflicts", () => {
+    const s = validateSettings({
+      version: 2,
+      bindings: { ...DEFAULT_KEY_BINDINGS, jump: ["KeyF"] },
+    });
+    expect(s.bindings).toEqual(DEFAULT_KEY_BINDINGS);
   });
 });

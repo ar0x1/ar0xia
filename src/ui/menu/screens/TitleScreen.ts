@@ -51,5 +51,11 @@ export function TitleScreen(c: ScreenContext): Screen {
     ),
   );
   root.append(brand, nav, aside, lower);
+  nav.setAttribute("role", "menu");
+  nav.querySelectorAll<HTMLButtonElement>("button").forEach((b, i) => {
+    b.style.setProperty("--order", String(i));
+    b.setAttribute("role", "menuitem");
+    b.tabIndex = i === 0 ? 0 : -1;
+  });
   return { root, dispose: card.dispose };
 }

@@ -1260,6 +1260,10 @@ export class EngineApp {
           if (!runtime.persistence.status.includes("saved"))
             throw new Error(runtime.persistence.status);
           await this.livingWorld?.save();
+          if (this.livingWorld?.persistence.status === "save-error")
+            throw new Error(
+              "World checkpoint failed • progress is still in memory",
+            );
         },
         load: async (value) => {
           await this.restartForMenu(async (repo) => {
@@ -1313,8 +1317,26 @@ export class EngineApp {
     const repo = new SaveRepository();
     try {
       await operation(repo);
+    } catch (error) {
+      // A storage error after teardown must not leave a permanently blank disposed app.
+      try {
+        sessionStorage.removeItem("ar0xia-menu-resume");
+        sessionStorage.setItem(
+          "ar0xia-menu-error",
+          `Checkpoint replacement failed: ${String(error)}. The best available local checkpoint was restored.`,
+        );
+      } catch {
+        /* Storage may be denied too; the title gate still recovers. */
+      }
+      location.reload();
+      return;
     } finally {
       repo.dispose();
+    }
+    try {
+      sessionStorage.setItem("ar0xia-menu-resume", "1");
+    } catch {
+      /* Reload returns to the accessible title gate if session storage is denied. */
     }
     location.reload();
   }

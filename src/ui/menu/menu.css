@@ -150,7 +150,7 @@
   color: var(--menu-muted);
 }
 .menu-screen > section {
-  animation: menu-arrive 0.18s var(--menu-ease) both;
+  animation: menu-arrive 0.16s var(--menu-ease) both;
 }
 .menu-kicker {
   font-size: 0.68em;
@@ -1018,4 +1018,170 @@ html[data-reduce-motion="true"] .menu-credits-roll {
   .menu-credits-roll {
     transform: none;
   }
+}
+
+/* Keep page chrome in view; only authored content scrolls. */
+:root {
+  font-size: calc(16px * var(--ui-scale));
+}
+.waterline-menu {
+  font-size: 0.875rem;
+}
+.menu-page {
+  height: calc(100% - 20px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.menu-page > h1,
+.menu-page > .menu-kicker,
+.menu-page > .menu-tabs,
+.menu-page > .menu-button,
+.menu-page > p {
+  flex-shrink: 0;
+}
+.menu-settings-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #a0b4a0 transparent;
+}
+.menu-codex-grid,
+.menu-save-grid {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  padding: 5px;
+}
+.menu-pause {
+  width: min(100%, 560px);
+}
+.menu-pause .menu-main-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: none;
+  gap: 2px 12px;
+}
+.menu-pause .menu-main-nav > .continue,
+.menu-pause .menu-main-nav > .menu-button:last-child {
+  grid-column: 1/3;
+}
+.menu-pause .menu-button {
+  min-height: 44px !important;
+}
+.menu-pause-quest {
+  margin-top: 15px;
+  padding-top: 12px;
+}
+.menu-pause-quest {
+  font-size: 0.78em;
+}
+.menu-resume-hint {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: #0c202ade;
+  color: #e9d9b6;
+  border: 1px solid #d9d0b940;
+  padding: 8px 16px;
+  font-size: 11px;
+  z-index: 38;
+  text-align: center;
+  max-width: 80vw;
+}
+.menu-resume-hint[hidden] {
+  display: none;
+}
+body.menu-open .menu-resume-hint {
+  display: none;
+}
+.menu-credits-roll {
+  overflow: visible;
+}
+.ar0-boot-lore {
+  font:
+    italic 13px/1.7 Georgia,
+    serif;
+  color: #c2cbbd;
+  text-align: center;
+  max-width: 70vw;
+  margin-top: 28px;
+}
+@media (max-width: 600px) {
+  .menu-page {
+    padding: 20px 16px;
+  }
+  .menu-pause {
+    padding: 20px 16px;
+  }
+  .menu-pause .menu-button {
+    padding-left: 8px;
+    padding-right: 8px;
+    gap: 8px;
+    font-size: 0.88em;
+  }
+  .menu-pause .menu-button-mark {
+    width: 12px;
+  }
+  .menu-page > .menu-button:last-child {
+    margin-top: 12px;
+  }
+  .menu-title-lower .menu-save-card img {
+    float: none;
+    display: block;
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    margin-bottom: 12px;
+  }
+  .menu-title-lower .menu-save-card {
+    width: 100%;
+  }
+  .menu-announcement {
+    bottom: 100px;
+    font-size: 0.8em;
+  }
+}
+/* Small text keeps an opaque-enough scrim even against a white sky. */
+.menu-title-aside {
+  background: linear-gradient(90deg, #0d1c25c7, #0d1c25db);
+  border-right: 1px solid #e8ce9940;
+}
+.menu-live-label,
+.menu-coordinate {
+  background: #08151fdb;
+  padding: 6px 10px;
+}
+@media (max-height: 650px) {
+  .menu-settings > h1,
+  .menu-page > h1 {
+    font-size: 2.2em;
+    margin: 0.15em 0 0.4em;
+  }
+  .menu-page {
+    padding-top: 20px;
+  }
+  .menu-tabs button {
+    padding: 8px 12px;
+  }
+  .menu-settings-content {
+    min-height: 100px;
+  }
+}
+
+.menu-title .menu-main-nav > .menu-button {
+  animation: menu-arrive 0.16s var(--menu-ease) both;
+  animation-delay: calc(var(--order, 0) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-title .menu-main-nav > .menu-button {
+    animation: none !important;
+  }
+}
+html[data-reduce-motion="true"] .menu-title .menu-main-nav > .menu-button {
+  animation: none !important;
 }

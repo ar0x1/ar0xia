@@ -14,10 +14,19 @@ export function SettingsScreen(c: ScreenContext): Screen {
   const root = node("section", "menu-page menu-settings menu-glass"),
     content = node("div", "menu-settings-content");
   content.id = "menu-settings-panel";
+  content.tabIndex = 0;
   content.setAttribute("role", "tabpanel");
   const pct = (n: number) => `${Math.round(n * 100)}%`,
     set = (patch: Partial<MenuSettings>) => c.settings.set(patch);
   let disposed = false;
+  const off = c.settings.subscribe((s) => {
+    for (const row of content.querySelectorAll<HTMLElement>(".menu-keybind")) {
+      const action = row.dataset.action as BindingAction;
+      row
+        .querySelector(".menu-button-label")
+        ?.replaceChildren(s.bindings[action].join(" / "));
+    }
+  });
   const render = (tab: string) => {
     const s = c.settings.value;
     content.replaceChildren();
@@ -293,6 +302,7 @@ export function SettingsScreen(c: ScreenContext): Screen {
     root,
     dispose: () => {
       disposed = true;
+      off();
     },
   };
 }

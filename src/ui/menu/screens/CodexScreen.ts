@@ -1,3 +1,11 @@
+import {
+  DEFAULT_REGION_01_ENEMY_SPAWNS,
+  HOLLOW_AETHER_CONSTRUCT_ARCHETYPE,
+} from "../../../ai/enemy/EnemyTypes";
+import {
+  REGIONAL_ARCHETYPES,
+  REGIONAL_ENEMIES,
+} from "../../../ai/enemy/RegionalEnemies";
 import { Button, node } from "../components/Button";
 import { EXPLORATION_LANDMARKS } from "../../../world/RegionConfig";
 import type { Screen, ScreenContext } from "../MenuTypes";
@@ -24,6 +32,36 @@ export function CodexScreen(c: ScreenContext): Screen {
         "p",
         "",
         seen ? l.loreText : "Follow the roads. Listen for a resonance.",
+      ),
+    );
+    grid.append(card);
+  }
+  const placements = [
+    ...DEFAULT_REGION_01_ENEMY_SPAWNS,
+    ...Object.values(REGIONAL_ENEMIES).flat(),
+  ];
+  for (const archetype of [
+    HOLLOW_AETHER_CONSTRUCT_ARCHETYPE,
+    ...REGIONAL_ARCHETYPES,
+  ]) {
+    const defeated =
+      placements.some(
+        (p) =>
+          p.archetype.id === archetype.id &&
+          s.claimed.includes(`enemy:${p.spawnId}`),
+      ) ||
+      (archetype.encounterRole === "boss" &&
+        s.claimed.includes("boss:nacre-warden"));
+    const card = node("article", "menu-codex-card");
+    card.append(
+      node("small", "menu-kicker", "FIELD BESTIARY"),
+      node("h2", "", defeated ? archetype.displayName : "Unrecorded construct"),
+      node(
+        "p",
+        "",
+        defeated
+          ? `${archetype.maxHealth} vitality · ${archetype.maxPoise} poise\nDefeat recorded · prototype field silhouette`
+          : "Defeat an encounter to recover its field record.",
       ),
     );
     grid.append(card);

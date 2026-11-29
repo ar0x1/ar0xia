@@ -30,12 +30,19 @@ export function PauseScreen(c: ScreenContext): Screen {
     }),
     Button("Load / Saves", () => c.go("Saves")),
     Button("Quit to Title", () => {
-      void c.save().then(() => c.go("Title"));
+      void c.save().then((saved) => {
+        if (saved) c.go("Title");
+      });
     }),
   );
   root.append(
     nav,
     node("p", "menu-pause-quest", `TRACKED JOURNEY\n${s.quest}`),
   );
+  nav.setAttribute("role", "menu");
+  nav.querySelectorAll<HTMLButtonElement>("button").forEach((b, i) => {
+    b.setAttribute("role", "menuitem");
+    b.tabIndex = i === 0 ? 0 : -1;
+  });
   return { root, dispose: () => {} };
 }

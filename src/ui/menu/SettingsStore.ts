@@ -124,6 +124,15 @@ export function validateSettings(raw: unknown): MenuSettings {
         Object.assign(out.bindings, { [key]: [...new Set(codes)] });
     }
   }
+  const assigned = new Set<string>();
+  for (const codes of Object.values(out.bindings))
+    for (const code of codes) {
+      if (assigned.has(code)) {
+        out.bindings = structuredClone(DEFAULT_KEY_BINDINGS);
+        return out;
+      }
+      assigned.add(code);
+    }
   return out;
 }
 /** Separate database, same atomic/checksummed backend; no gameplay schema change. */
@@ -142,8 +151,14 @@ export class SettingsStore {
         current?: unknown;
         backup?: unknown;
       };
+      const supported = (v: unknown): boolean =>
+        !!v &&
+        typeof v === "object" &&
+        [1, 2].includes(Number((v as { version?: unknown }).version));
+      const current = unpackSave(raw?.current),
+        backup = unpackSave(raw?.backup);
       this.value = validateSettings(
-        unpackSave(raw?.current) ?? unpackSave(raw?.backup) ?? legacy,
+        supported(current) ? current : supported(backup) ? backup : legacy,
       );
     } catch {
       this.value = validateSettings(legacy);

@@ -63,11 +63,25 @@ export function KeybindRow(
       dialog.root.addEventListener("keydown", capture, true);
       dialog.root.addEventListener("mousedown", capture, true);
     });
+  row.dataset.action = action;
   key.setAttribute("aria-label", `Rebind ${label(action)}`);
   row.append(
     node("span", "", label(action)),
     key,
     Button("Reset", () => {
+      const conflicts = DEFAULT_KEY_BINDINGS[action].some(
+        (code) => !!bindingConflict(bindings(), action, code),
+      );
+      if (conflicts) {
+        Modal(
+          host,
+          "Reset conflicts with another action",
+          "Resetting this action would duplicate a key. Reset all bindings instead, or cancel and rebind with Swap.",
+          () => change(structuredClone(DEFAULT_KEY_BINDINGS)),
+          "Reset all",
+        );
+        return;
+      }
       change({ ...bindings(), [action]: [...DEFAULT_KEY_BINDINGS[action]] });
       key
         .querySelector(".menu-button-label")

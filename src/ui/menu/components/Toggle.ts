@@ -7,6 +7,7 @@ export function Toggle(
   const row = node("label", "menu-setting toggle"),
     input = node("input");
   input.type = "checkbox";
+  input.setAttribute("aria-label", label);
   input.checked = value;
   input.setAttribute("role", "switch");
   input.onchange = () => change(input.checked);
