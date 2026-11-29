@@ -1,4 +1,5 @@
 export interface FixedStepLoopCallbacks {
+  onIdleUpdate?: (frameDtSec: number) => void;
   onPreUpdate?: (frameDtSec: number) => void;
   onFixedUpdate: (fixedDtSec: number, tickCount: number) => void;
   onPostUpdate?: (frameDtSec: number, alpha: number) => void;
@@ -45,6 +46,8 @@ export class FixedStepLoop {
   private accumulatorSec = 0;
   private lastTimestampMs: number | null = null;
   private running = false;
+  public simulationPaused = false;
+  public fpsCap = 0;
   private fixedTicksTotal = 0;
   private framesTotal = 0;
   private clampedFramesTotal = 0;
@@ -63,7 +66,10 @@ export class FixedStepLoop {
     fixedDtSec: number;
   };
 
-  public constructor(options: FixedStepLoopOptions, callbacks: FixedStepLoopCallbacks) {
+  public constructor(
+    options: FixedStepLoopOptions,
+    callbacks: FixedStepLoopCallbacks,
+  ) {
     const hz = Math.max(1, options.fixedTimestepHz);
     this.fixedDtSec = 1 / hz;
     this.maxSubSteps = Math.max(1, Math.floor(options.maxSubSteps));
@@ -74,7 +80,8 @@ export class FixedStepLoop {
     this.callbacks = callbacks;
     this.nowMs =
       options.nowMs ??
-      (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()));
+      (() =>
+        typeof performance !== "undefined" ? performance.now() : Date.now());
 
     this.metricsOut = {
       fps: 0,
@@ -123,6 +130,7 @@ export class FixedStepLoop {
     }
 
     const rawDeltaMs = Math.max(0, timestampMs - this.lastTimestampMs);
+    if (this.fpsCap > 0 && rawDeltaMs < 1000 / this.fpsCap - 0.5) return;
     this.lastTimestampMs = timestampMs;
     this.recordFrameSample(rawDeltaMs);
     this.stepInternal(rawDeltaMs * 0.001);
@@ -137,7 +145,10 @@ export class FixedStepLoop {
     return this.stepInternal(safeDeltaMs * 0.001);
   }
 
-  private stepInternal(rawDeltaSec: number): { subStepsRun: number; alpha: number } {
+  private stepInternal(rawDeltaSec: number): {
+    subStepsRun: number;
+    alpha: number;
+  } {
     let clampedDeltaSec = rawDeltaSec;
     if (clampedDeltaSec > this.maxFrameDeltaSec) {
       clampedDeltaSec = this.maxFrameDeltaSec;
@@ -146,12 +157,24 @@ export class FixedStepLoop {
 
     const updateStartMs = this.nowMs();
 
+    if (this.simulationPaused) {
+      this.accumulatorSec = 0;
+      this.callbacks.onIdleUpdate?.(clampedDeltaSec);
+      this.callbacks.onRender(1);
+      this.lastUpdateMs = 0;
+      this.lastRenderMs = this.nowMs() - updateStartMs;
+      this.framesTotal++;
+      return { subStepsRun: 0, alpha: 1 };
+    }
     this.callbacks.onPreUpdate?.(clampedDeltaSec);
 
     this.accumulatorSec += clampedDeltaSec;
     let subSteps = 0;
 
-    while (this.accumulatorSec >= this.fixedDtSec && subSteps < this.maxSubSteps) {
+    while (
+      this.accumulatorSec >= this.fixedDtSec &&
+      subSteps < this.maxSubSteps
+    ) {
       this.fixedTicksTotal += 1;
       this.callbacks.onFixedUpdate(this.fixedDtSec, this.fixedTicksTotal);
       this.accumulatorSec -= this.fixedDtSec;
@@ -159,7 +182,10 @@ export class FixedStepLoop {
     }
 
     // Spiral-of-death guard: discard excess remainder if maxSubSteps was hit.
-    if (subSteps === this.maxSubSteps && this.accumulatorSec >= this.fixedDtSec) {
+    if (
+      subSteps === this.maxSubSteps &&
+      this.accumulatorSec >= this.fixedDtSec
+    ) {
       this.accumulatorSec = 0;
       this.clampedFramesTotal += 1;
     }

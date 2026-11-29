@@ -59,6 +59,13 @@ export class InputManager {
     return this.snapshot;
   }
 
+  public setKeyBindings(
+    bindings: import("./InputActions").KeyBindingsConfig,
+  ): void {
+    for (const adapter of this.adapters) adapter.setKeyBindings?.(bindings);
+    this.resetAllStates();
+  }
+
   public registerAdapter(adapter: IInputAdapter): void {
     if (this.adapters.some((existing) => existing.id === adapter.id)) {
       throw new Error(`Input adapter "${adapter.id}" is already registered.`);

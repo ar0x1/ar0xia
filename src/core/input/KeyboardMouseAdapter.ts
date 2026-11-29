@@ -38,6 +38,8 @@ export class KeyboardMouseAdapter implements IInputAdapter {
   private rightMouseDownTimeMs = 0;
   private rightMouseDragDistPx = 0;
 
+  public invertY = false;
+  public holdWalkKey = false;
   private walkToggledOn = false;
   private accumLookX = 0;
   private accumLookY = 0;
@@ -86,7 +88,14 @@ export class KeyboardMouseAdapter implements IInputAdapter {
     const pointerTarget: GlobalEventHandlers = pointerElement ?? targetWindow;
 
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.ctrlKey || event.metaKey) return;
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey) return;
+      if (
+        typeof HTMLElement !== "undefined" &&
+        event.target instanceof HTMLElement &&
+        (event.target.closest(".waterline-menu") ||
+          ["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName))
+      )
+        return;
 
       const code = event.code;
       if (
@@ -373,11 +382,11 @@ export class KeyboardMouseAdapter implements IInputAdapter {
       out.toggleCameraModeJustPressed = true;
       active = true;
     }
-    if (this.keysJustPressed.has("BracketLeft")) {
+    if (allowGameplayActions && this.keysJustPressed.has("BracketLeft")) {
       out.fovStepDelta -= 1;
       active = true;
     }
-    if (this.keysJustPressed.has("BracketRight")) {
+    if (allowGameplayActions && this.keysJustPressed.has("BracketRight")) {
       out.fovStepDelta += 1;
       active = true;
     }
@@ -394,7 +403,7 @@ export class KeyboardMouseAdapter implements IInputAdapter {
       if (this.keysDown.has("KeyQ")) rawElevate -= 1;
       if (this.keysDown.has("KeyE")) rawElevate += 1;
 
-      if (this.anyJustPressed(this.bindings.walkToggle)) {
+      if (!this.holdWalkKey && this.anyJustPressed(this.bindings.walkToggle)) {
         this.walkToggledOn = !this.walkToggledOn;
       }
 
@@ -402,7 +411,7 @@ export class KeyboardMouseAdapter implements IInputAdapter {
       out.moveY += rawY;
       out.elevateY += rawElevate;
       out.lookDeltaX += this.accumLookX;
-      out.lookDeltaY += this.accumLookY;
+      out.lookDeltaY += this.accumLookY * (this.invertY ? -1 : 1);
       out.zoomDelta += this.accumWheel;
 
       const sprintDown = this.anyDown(this.bindings.sprint);
@@ -411,7 +420,13 @@ export class KeyboardMouseAdapter implements IInputAdapter {
       }
 
       const walkHeld = this.anyDown(this.bindings.walkHold);
-      if ((walkHeld || this.walkToggledOn) && !sprintDown) {
+      if (
+        (walkHeld ||
+          (this.holdWalkKey
+            ? this.anyDown(this.bindings.walkToggle)
+            : this.walkToggledOn)) &&
+        !sprintDown
+      ) {
         out.walkModifierActive = true;
       }
 
@@ -439,6 +454,7 @@ export class KeyboardMouseAdapter implements IInputAdapter {
       if (this.anyJustPressed(this.bindings.dodge)) {
         out.dodgeJustPressed = true;
       }
+      out.lockOnHeld = this.anyDown(this.bindings.lockOn);
       if (this.anyJustPressed(this.bindings.lockOn)) {
         out.lockOnJustPressed = true;
       }
