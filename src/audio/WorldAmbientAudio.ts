@@ -60,14 +60,14 @@ export class WorldAmbientAudio {
       else if (this.ctx) void this.ctx.resume().catch(() => {});
     };
     if (typeof window !== "undefined") {
-      window.addEventListener("pointerdown", unlock);
-      window.addEventListener("keydown", unlock);
+      window.addEventListener("pointerdown", unlock, true);
+      window.addEventListener("keydown", unlock, true);
       document.addEventListener("visibilitychange", visibility);
     }
     this.detach = () => {
       if (typeof window !== "undefined") {
-        window.removeEventListener("pointerdown", unlock);
-        window.removeEventListener("keydown", unlock);
+        window.removeEventListener("pointerdown", unlock, true);
+        window.removeEventListener("keydown", unlock, true);
         document.removeEventListener("visibilitychange", visibility);
       }
     };

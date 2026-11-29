@@ -1,3 +1,10 @@
+import { freshRpgState } from "../gameplay/rpg/RpgPersistence";
+import type { LivingSnapshot } from "../world/living/LivingPersistence";
+import { MenuSystem } from "../ui/menu";
+import { SettingsStore, type MenuSettings } from "../ui/menu/SettingsStore";
+import { SaveRepository } from "../ui/menu/SaveRepository";
+import { regionAt } from "../world/WorldRegions";
+import { QUEST_BY_ID } from "../gameplay/rpg/RpgContent";
 import { RegionalWorldSystem } from "../world/RegionalWorldSystem";
 import { REGIONAL_ENEMIES } from "../ai/enemy/RegionalEnemies";
 import { MaterialLibrary } from "../rendering/MaterialLibrary";
@@ -68,6 +75,7 @@ import { KeyboardMouseAdapter } from "./input/KeyboardMouseAdapter";
 import { RuntimeErrorReporter } from "./RuntimeErrorReporter";
 
 export interface EngineAppMountTargets {
+  readonly menuSettings?: SettingsStore;
   readonly canvasHost: HTMLElement;
   readonly uiHost: HTMLElement;
 }
@@ -89,6 +97,13 @@ export class EngineApp {
   public readonly inputManager: InputManager;
   public readonly rendererService: RendererService;
 
+  public menu: MenuSystem | null = null;
+  private menuSettings: SettingsStore;
+  private menuFrameDt = 0;
+  private menuTitleActive = false;
+  private initialLivingSnapshot: LivingSnapshot | null = null;
+  private returnToPause = false;
+  private bindingsKey = "";
   private readonly loop: FixedStepLoop;
   private readonly keyboardMouseAdapter: KeyboardMouseAdapter;
   private readonly uiShell: UIShell;
@@ -138,6 +153,7 @@ export class EngineApp {
 
   public constructor(config: EngineConfig, targets: EngineAppMountTargets) {
     this.config = config;
+    this.menuSettings = targets.menuSettings ?? new SettingsStore();
     this.uiHostElement = targets.uiHost;
     this.currentPresetId = config.initialPreset;
     this.currentMoodId = config.initialLightingMood;
@@ -290,8 +306,14 @@ export class EngineApp {
         maxFrameDeltaSec: config.runtime.maxFrameDeltaSec,
       },
       {
+        onIdleUpdate: (dt) => {
+          this.menuFrameDt = dt;
+        },
         onPreUpdate: (frameDtSec) => {
+          this.menuFrameDt = frameDtSec;
           const snap = this.inputManager.pollFrame();
+          if (this.menuSettings.value.lockHold && !snap.lockOnHeld)
+            this.targetingSystem?.clearLockOn();
           if (snap.toggleDebugJustPressed) {
             this.toggleDebugOverlay();
           }
@@ -383,7 +405,15 @@ export class EngineApp {
           }
         },
         onRender: (alpha) => {
+          this.menu?.update(this.menuFrameDt, performance.now());
           const camera = this.rendererService.camera;
+          if (this.menuTitleActive)
+            this.livingWorld?.updateMenuAtmosphere(
+              this.menuFrameDt,
+              camera.position.x,
+              camera.position.y,
+              camera.position.z,
+            );
           this.environmentScene?.updateVegetationFocus(
             camera.position.x,
             camera.position.z,
@@ -458,6 +488,8 @@ export class EngineApp {
       await this.rendererService.compileSceneAsync();
       this.attachVisibilityGuard();
 
+      if (this.rpg && this.config.sceneMode !== "calibration") this.initMenu();
+      await this.menu?.ready();
       await this.resume();
       this.debugOverlay.refreshNow();
       this.uiShell.markBootComplete();
@@ -475,8 +507,8 @@ export class EngineApp {
 
   public async pause(): Promise<void> {
     if (this.lifecycleState !== "running") return;
-    this.loop.stop();
-    await this.rendererService.setAnimationLoop(null);
+    this.loop.simulationPaused = true;
+    this.loop.resetAccumulator();
     this.inputManager.resetAllStates();
     this.transitionState("paused");
   }
@@ -484,10 +516,12 @@ export class EngineApp {
   public async resume(): Promise<void> {
     if (this.lifecycleState !== "booting" && this.lifecycleState !== "paused")
       return;
+    this.loop.simulationPaused =
+      this.inputManager.currentContext !== "gameplay";
     this.loop.resetAccumulator();
     this.loop.start();
+    this.transitionState(this.loop.simulationPaused ? "paused" : "running");
     await this.rendererService.setAnimationLoop(this.loop.onAnimationFrame);
-    this.transitionState("running");
   }
 
   public setCameraMode(mode: CameraModeId): void {
@@ -606,6 +640,7 @@ export class EngineApp {
 
   public getRuntimeInspectionSnapshot(): Record<string, unknown> {
     return {
+      menu: this.menu?.diagnostics() ?? null,
       lifecycleState: this.lifecycleState,
       milestone: this.config.milestone,
       version: this.config.appVersion,
@@ -665,6 +700,8 @@ export class EngineApp {
       this.detachVisibilityListener = null;
     }
 
+    this.menu?.dispose();
+    this.menu = null;
     this.rpgInterface?.dispose();
     this.rpgInterface = null;
     this.rpg?.dispose();
@@ -929,13 +966,11 @@ export class EngineApp {
         return true;
       },
     });
+    this.initialLivingSnapshot = this.livingWorld.snapshot();
+    this.initialLivingSnapshot.elapsedDays = 0.75;
     await this.livingWorld.init();
     if (this.livingWorld.persistence.status !== "restored")
-      this.livingWorld.clock.setHour(
-        { morning: 8, midday: 12, "golden-hour": 18, twilight: 20 }[
-          this.currentMoodId
-        ],
-      );
+      this.livingWorld.clock.setHour(18);
     this.world.registerSystem(this.livingWorld);
     this.world.registerSystem(this.livingWorld.renderSystem);
     this.livingHud = new LivingWorldHud(this.uiHostElement, this.eventBus);
@@ -1097,6 +1132,8 @@ export class EngineApp {
         return enemies;
       },
     });
+    this.rpg.persistence.setSavingEnabled(false);
+    this.livingWorld.savingEnabled = false;
     await this.rpg.load();
     const regionalPosition = this.rpg.ports.position();
     this.regionalWorld.ensureAt(regionalPosition.x, regionalPosition.z);
@@ -1121,11 +1158,31 @@ export class EngineApp {
       this.inputManager,
       this.rpg,
       {
+        navigate: (page, source) => {
+          if (!this.menu) return false;
+          if (page === "menu") {
+            if (source === "shortcut" && this.rpgInterface?.currentPage)
+              return false;
+            this.rpgInterface?.close();
+            this.menu.pause();
+            return true;
+          }
+          if (page === "settings" || page === "title") {
+            this.rpgInterface?.close();
+            if (this.menu.state === "Playing") this.menu.pause();
+            this.menu.go(page === "title" ? "Title" : "Settings");
+            return true;
+          }
+          return this.menu.state !== "Playing";
+        },
         pause: () => {
           void this.pause();
         },
         resume: () => {
-          void this.resume();
+          if (this.returnToPause && this.menu?.state === "Playing") {
+            this.returnToPause = false;
+            this.menu.pause();
+          } else void this.resume();
         },
         isRunning: () => this.state === "running",
         quality: () => this.currentPresetId,
@@ -1154,6 +1211,145 @@ export class EngineApp {
         },
       },
     );
+  }
+
+  private initMenu(): void {
+    const runtime = this.rpg;
+    if (!runtime) return;
+    this.menu = new MenuSystem(
+      this.uiHostElement,
+      this.eventBus,
+      this.inputManager,
+      this.menuSettings,
+      runtime,
+      {
+        pause: () => {
+          void this.pause();
+        },
+        resume: () => {
+          void this.resume();
+        },
+        applySettings: (s) => this.applyMenuSettings(s),
+        gameplayPage: (page) => {
+          this.menu?.go("Playing");
+          this.returnToPause = true;
+          this.rpgInterface?.open(page);
+        },
+        summary: () => {
+          const p = runtime.ports.position(),
+            q = runtime.service.state.pinned;
+          return {
+            region: regionAt(p.x, p.z)?.name ?? "Aurelia Resonance Basin",
+            hour: this.livingWorld?.clock.hour ?? 18,
+            weather: this.livingWorld?.weather.target ?? "clear",
+            quest: q
+              ? (QUEST_BY_ID[q]?.title ?? "The Unsent Season")
+              : "Find Mira in Windchime Hamlet",
+          };
+        },
+        backend: () => this.rendererService.getDiagnostics().activeBackend,
+        canvas: () => {
+          this.rendererService.renderFrame();
+          return this.rendererService.domElement;
+        },
+        save: async () => {
+          runtime.persistence.setSavingEnabled(true);
+          if (this.livingWorld) this.livingWorld.savingEnabled = true;
+          runtime.checkpoint();
+          await runtime.persistence.flush();
+          if (!runtime.persistence.status.includes("saved"))
+            throw new Error(runtime.persistence.status);
+          await this.livingWorld?.save();
+        },
+        load: async (value) => {
+          await this.restartForMenu(async (repo) => {
+            await repo.importJSON(
+              JSON.stringify({ ...value, thumbnail: null }),
+            );
+            await repo.capture(value);
+          });
+        },
+        newJourney: (keep) =>
+          this.restartForMenu(async (repo) => {
+            await repo.wipe(keep);
+            await repo.seed(freshRpgState(), this.initialLivingSnapshot);
+          }),
+        importJourney: async (text) => {
+          const repo = new SaveRepository();
+          try {
+            repo.validateImport(text);
+          } finally {
+            repo.dispose();
+          }
+          await this.restartForMenu(async (r) => r.importJSON(text));
+        },
+        title: (active) => {
+          if (this.menuTitleActive === active) return;
+          this.menuTitleActive = active;
+          runtime.persistence.setSavingEnabled(!active);
+          if (this.livingWorld) this.livingWorld.savingEnabled = !active;
+          if (!active) {
+            this.thirdPersonCamera?.snapToTarget(
+              this.thirdPersonCamera.yawRad,
+              0.22,
+            );
+          }
+        },
+      },
+      this.rendererService.camera,
+    );
+  }
+  /** Flush and detach old autosaves before replacing checkpoints; never race pagehide. */
+  private async restartForMenu(
+    operation: (repo: SaveRepository) => Promise<void>,
+  ): Promise<void> {
+    const rpg = this.rpg,
+      living = this.livingWorld;
+    if (!rpg) return;
+    await rpg.persistence.flush();
+    await living?.save();
+    this.shutdown();
+    await rpg.persistence.flush();
+    const repo = new SaveRepository();
+    try {
+      await operation(repo);
+    } finally {
+      repo.dispose();
+    }
+    location.reload();
+  }
+  private applyMenuSettings(s: MenuSettings): void {
+    if (this.currentPresetId !== s.preset) this.setGraphicsPreset(s.preset);
+    if (this.resolutionScale !== s.resolutionScale) {
+      this.resolutionScale = s.resolutionScale;
+      this.rendererService.setResolutionScaleOverride(s.resolutionScale);
+    }
+    if (this.rendererService.camera.fov !== s.fov)
+      this.rendererService.setFov(s.fov);
+    this.loop.fpsCap = s.fpsCap;
+    this.debugOverlay.setVisible(s.diagnostics);
+    this.audioMuted = s.muted;
+    this.combatAudioService?.setMuted(s.muted);
+    if (this.combatAudioService)
+      this.combatAudioService.volume = s.master * s.sfx;
+    if (this.rpgAudio) {
+      this.rpgAudio.muted = s.muted;
+      this.rpgAudio.volume = s.master * s.ui;
+    }
+    if (this.livingWorld) {
+      this.livingWorld.ambience.setMuted(s.muted);
+      this.livingWorld.ambience.volume = s.master * s.ambience;
+      this.livingWorld.clock.dayDurationSec = s.dayMinutes * 60;
+    }
+    this.thirdPersonCamera?.setSensitivity(s.sensitivity);
+    this.keyboardMouseAdapter.invertY = s.invertY;
+    this.keyboardMouseAdapter.holdWalkKey = s.walkHold;
+    const key = JSON.stringify(s.bindings);
+    if (key !== this.bindingsKey) {
+      this.bindingsKey = key;
+      this.inputManager.setKeyBindings(s.bindings);
+    }
+    this.saveClientSettings();
   }
 
   private applyCameraModeState(): void {

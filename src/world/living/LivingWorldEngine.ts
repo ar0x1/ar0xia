@@ -53,6 +53,7 @@ export class LivingWorldEngine implements ISystem {
   public readonly renderSystem: ISystem;
   public nearbyNpcId: string | null = null;
   public enabled = true;
+  public savingEnabled = true;
   public lastStepMs = 0;
   private readonly player = { x: 0, y: 0, z: 0 };
   private saveTimer = 0;
@@ -237,6 +238,28 @@ export class LivingWorldEngine implements ISystem {
       });
     }
   }
+  /** Menu-only atmosphere adapter: no actors, events, quests, physics or autosaves. */
+  public updateMenuAtmosphere(
+    dt: number,
+    x: number,
+    y: number,
+    z: number,
+  ): void {
+    this.clock.step(dt);
+    this.weather.step(dt);
+    const w = this.weather.current;
+    this.options.environment.applyWorldConditions(
+      this.clock.hour,
+      this.clock.daylight,
+      w.cloud,
+      w.rain,
+      w.fog,
+      w.wind,
+      w.wetness,
+    );
+    this.precipitation.update(dt, w.rain, w.wind, x, y, z);
+    this.ambience.update(x, y, z, this.clock.daylight, w, Infinity, 0);
+  }
   public selectWeather(id: WeatherId): void {
     this.weather.select(id);
     void this.save();
@@ -274,7 +297,9 @@ export class LivingWorldEngine implements ISystem {
         : "inactive";
   }
   public save(): Promise<void> {
-    return this.persistence.save(this.snapshot());
+    return this.savingEnabled
+      ? this.persistence.save(this.snapshot())
+      : Promise.resolve();
   }
   public getDiagnostics() {
     const all = this.actors.actors;

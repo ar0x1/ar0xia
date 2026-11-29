@@ -27,6 +27,7 @@ export class UIShell {
 
   private readonly bootOverlay: HTMLDivElement;
   private readonly bootSubtitle: HTMLDivElement;
+  private loreTimer: ReturnType<typeof setInterval> | null = null;
   private readonly bootProgressFill: HTMLDivElement;
   private readonly errorBanner: HTMLDivElement;
   private readonly errorText: HTMLSpanElement;
@@ -85,7 +86,21 @@ export class UIShell {
     this.bootProgressFill.setAttribute("aria-valuemin", "0");
     this.bootProgressFill.setAttribute("aria-valuemax", "100");
     progressTrack.append(this.bootProgressFill);
-    this.bootOverlay.append(bootTitle, this.bootSubtitle, progressTrack);
+    const tip = document.createElement("p");
+    tip.className = "ar0-boot-lore";
+    const tips = [
+      "Moonharts gather along the dry riverbank at dawn…",
+      "The bells of Nacreveil remember the rain.",
+      "Beyond the eastern relay road, Driftglass keeps a light.",
+      "Some seasons arrive as letters. Others arrive as you.",
+    ];
+    let tipIndex = 0;
+    tip.textContent = tips[0] ?? "";
+    this.loreTimer = setInterval(() => {
+      tipIndex = (tipIndex + 1) % tips.length;
+      tip.textContent = tips[tipIndex] ?? "";
+    }, 5000);
+    this.bootOverlay.append(bootTitle, this.bootSubtitle, progressTrack, tip);
 
     // M4 Center-Top Geographic Zone Discovery Banner
     this.zoneBanner = document.createElement("div");
@@ -227,16 +242,18 @@ export class UIShell {
   public setBootStage(label: string, fraction: number): void {
     if (!this.bootProgress.advance(fraction)) return;
     this.bootSubtitle.textContent = label;
-    this.bootProgressFill.setAttribute(
-      "aria-valuenow",
-      String(Math.round(this.bootProgress.fraction * 100)),
-    );
-    const pct = Math.max(8, Math.min(100, Math.round(fraction * 100)));
-    this.bootProgressFill.style.width = `${pct}%`;
+    // Stages are labels, not fabricated download percentages.
+    this.bootProgressFill.removeAttribute("aria-valuenow");
+    this.bootProgressFill.setAttribute("aria-valuetext", label);
+    this.bootProgressFill.style.width = "100%";
+    this.bootProgressFill.style.transform = "scaleX(0.08)";
   }
 
   public markBootComplete(): void {
+    if (this.loreTimer) clearInterval(this.loreTimer);
+    this.loreTimer = null;
     this.bootProgress.finish();
+    this.bootProgressFill.style.transform = "scaleX(1)";
     this.bootProgressFill.style.width = "100%";
     this.bootProgressFill.setAttribute("aria-valuenow", "100");
     this.bootOverlay.dataset["ready"] = "true";
@@ -265,6 +282,8 @@ export class UIShell {
   }
 
   public dispose(): void {
+    if (this.loreTimer) clearInterval(this.loreTimer);
+    this.loreTimer = null;
     if (this.bootHideTimer !== null) {
       window.clearTimeout(this.bootHideTimer);
       this.bootHideTimer = null;
@@ -350,11 +369,20 @@ export class UIShell {
         },
       ),
       this.eventBus.on("assets:progress", (progress) => {
-        const pct = Math.round(progress.fraction * 100);
-        this.setBootStage(
-          `Loading ${progress.assetId} (${pct}%)…`,
-          0.35 + progress.fraction * 0.45,
-        );
+        if (this.bootProgress.complete) return;
+        this.bootSubtitle.textContent = `Loading ${progress.assetId} · ${progress.totalBytes > 0 ? `${Math.round(progress.loadedBytes / 1024)} / ${Math.round(progress.totalBytes / 1024)} KiB` : "size unknown"}`;
+        if (progress.totalBytes > 0) {
+          this.bootProgressFill.style.width = "100%";
+          this.bootProgressFill.style.transform = `scaleX(${Math.max(0, Math.min(1, progress.fraction))})`;
+          this.bootProgressFill.setAttribute(
+            "aria-valuenow",
+            String(Math.round(progress.fraction * 100)),
+          );
+          this.bootProgressFill.setAttribute(
+            "aria-valuetext",
+            `${progress.assetId}: ${Math.round(progress.fraction * 100)} percent`,
+          );
+        } else this.bootProgressFill.removeAttribute("aria-valuenow");
       }),
       this.eventBus.on("engine:error", (record) => {
         if (record.severity === "error" || record.severity === "fatal") {

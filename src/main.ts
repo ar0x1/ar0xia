@@ -1,3 +1,4 @@
+import { SettingsStore } from "./ui/menu/SettingsStore";
 import { browserSettingsStore } from "./persistence/ClientSettings";
 import "./styles/main.css";
 import { resolveEngineConfig } from "./config/EngineConfig";
@@ -26,12 +27,22 @@ async function bootstrap(): Promise<void> {
     typeof window.matchMedia === "function" &&
     window.matchMedia("(pointer: coarse)").matches;
 
+  const menuSettings = new SettingsStore();
+  await menuSettings.load(browserSettingsStore().load());
+  const search = new URLSearchParams(window.location.search);
+  if (menuSettings.value.forceWebGL2 && !search.has("backend"))
+    search.set("backend", "webgl2");
   const config = resolveEngineConfig(
-    window.location.search,
+    `?${search}`,
     isCoarsePointer,
-    browserSettingsStore().load()?.preset,
+    menuSettings.value.preset,
   );
-  const app = new EngineApp(config, { canvasHost, uiHost });
+  if (search.has("preset")) menuSettings.value.preset = config.initialPreset;
+  if (search.has("fov"))
+    menuSettings.value.fov = config.runtime.initialCameraFovDeg;
+  if (search.has("debug"))
+    menuSettings.value.diagnostics = config.development.debugOverlayVisible;
+  const app = new EngineApp(config, { canvasHost, uiHost, menuSettings });
 
   window.__AR0XIA_RUNTIME__ = {
     app,

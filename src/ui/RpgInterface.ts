@@ -13,6 +13,10 @@ import {
   EXPLORATION_PATHS,
 } from "../world/RegionConfig";
 export interface RpgInterfacePorts {
+  navigate?(
+    page: InterfacePage | "title",
+    source: "shortcut" | "panel",
+  ): boolean;
   pause(): void;
   resume(): void;
   isRunning(): boolean;
@@ -102,6 +106,11 @@ export class RpgInterface {
     host.append(this.root);
     this.off = [
       bus.on("rpg:interface-action", (e) => {
+        if (
+          this.page !== "dialogue" &&
+          this.ports.navigate?.(e.page, "shortcut")
+        )
+          return;
         if (this.page === "dialogue") {
           if (e.page === "menu") this.runtime.service.dialogue.close();
           return;
@@ -145,6 +154,7 @@ export class RpgInterface {
     }, 5500);
   }
   public open(page: InterfacePage | "dialogue" | "title"): void {
+    if (page !== "dialogue" && this.ports.navigate?.(page, "panel")) return;
     const first = !this.page;
     if (first) {
       this.releaseFocus = document.activeElement as HTMLElement | null;
@@ -165,6 +175,9 @@ export class RpgInterface {
     if (first) this.modal.querySelector<HTMLElement>("button")?.focus();
     if (page !== "dialogue")
       this.bus.emit("rpg:feedback", { kind: "menu", text: " " });
+  }
+  public get currentPage(): string | null {
+    return this.page;
   }
   public close(): void {
     if (!this.page) return;
