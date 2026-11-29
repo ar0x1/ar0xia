@@ -86,22 +86,36 @@ describe('M6 centralized time, weather, routines, wildlife, events, streaming an
     c.step(100);
     expect(c.elapsedDays).toBe(t);
   });
-  it('crossfades all weather channels and holds stable multi-minute weather; wetness dries slowly', () => {
+  it('crossfades dry weather and normalizes legacy storms without rain or wetness', () => {
     const w = new WeatherSystem();
     w.select('heavy-rain');
+    expect(w.target).toBe('cloudy');
     w.step(1);
-    expect(w.current.rain).toBeGreaterThan(0);
-    expect(w.current.rain).toBeLessThan(0.1);
+    expect(w.current.cloud).toBeGreaterThan(0);
+    expect(w.current.cloud).toBeLessThan(0.1);
     for (let i = 0; i < 60; i++) w.step(1);
-    expect(w.target).toBe('heavy-rain');
-    expect(w.current.rain).toBeGreaterThan(0.99);
+    expect(w.current.cloud).toBeGreaterThan(0.69);
+    expect(w.current.rain).toBe(0);
+    expect(w.current.wetness).toBe(0);
     w.select('clear');
     w.step(12);
-    expect(w.current.rain).toBeLessThan(0.4);
-    expect(w.current.wetness).toBeGreaterThan(0.5);
+    expect(w.current.cloud).toBeLessThan(0.3);
     w.select('fog');
     w.step(60);
     expect(w.current.fog).toBeGreaterThan(0.99);
+    w.target = 'rain';
+    w.current.rain = 1;
+    w.current.wetness = 1;
+    w.step(0);
+    expect(w.target).toBe('cloudy');
+    expect(w.current.rain).toBe(0);
+    expect(w.current.wetness).toBe(0);
+    for (let i = 0; i < 100; i++) {
+      w.step(500);
+      expect(['clear', 'cloudy', 'fog']).toContain(w.target);
+      expect(w.current.rain).toBe(0);
+      expect(w.current.wetness).toBe(0);
+    }
   });
   it('selects configurable daily routines and recovers after reaction, rain shelter and conversations', () => {
     const c = new WorldClock(),
@@ -278,7 +292,7 @@ describe('M6 centralized time, weather, routines, wildlife, events, streaming an
     expect(audio.weights.settlement).toBe(0);
     expect(audio.weights.birds).toBe(0);
     expect(audio.weights.night).toBeGreaterThan(0);
-    expect(audio.weights.rain).toBe(1);
+    expect(audio.weights.rain).toBe(0);
     audio.dispose();
   });
 });

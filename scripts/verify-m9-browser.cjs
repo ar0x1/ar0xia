@@ -311,7 +311,7 @@ fs.mkdirSync(verificationDir, { recursive: true });
     a.livingWorld.selectWeather("rain");
   });
   await step(1200);
-  await capture("coastal-night-rain", 464, 62, 440, 28, 10);
+  await capture("coastal-night-cloudy", 464, 62, 440, 28, 10);
   report.checks.storm = await page.evaluate(() => {
     const a = window.__AR0XIA_RUNTIME__.app;
     return {
@@ -320,8 +320,8 @@ fs.mkdirSync(verificationDir, { recursive: true });
       hour: a.livingWorld.clock.hour,
     };
   });
-  if (report.checks.storm.rain < 0.1)
-    throw Error("Regional rain did not advance");
+  if (report.checks.storm.rain !== 0 || report.checks.storm.target !== "cloudy")
+    throw Error("Legacy rain request must normalize to dry cloudy weather");
   await page.evaluate(() => {
     const a = window.__AR0XIA_RUNTIME__.app;
     a.livingWorld.clock.setHour(12);

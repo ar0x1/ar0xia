@@ -152,7 +152,7 @@ fs.mkdirSync(root, { recursive: true });
   report.checks.eveningEvents = await page.evaluate(
     () => window.__AR0XIA_DEV__.living.events.records,
   );
-  // Rain fully compiles and renders; this is not just a weather-state test.
+  // Legacy storm requests must remain dry after the user-requested rain removal.
   await page.evaluate(() => {
     const d = window.__AR0XIA_DEV__;
     d.living.clock.setHour(12);
@@ -166,7 +166,7 @@ fs.mkdirSync(root, { recursive: true });
       window.__AR0XIA_DEV__.living.precipitation.rain.geometry.drawRange.count,
     audio: window.__AR0XIA_DEV__.living.ambience.weights,
   }));
-  await capture('04-heavy-rain');
+  await capture('04-dry-cloudy-weather');
   await page.evaluate(() => window.__AR0XIA_DEV__.living.selectWeather('fog'));
   await step(2400);
   await capture('05-fog');
@@ -313,7 +313,9 @@ fs.mkdirSync(root, { recursive: true });
     errors.length ||
     report.checks.hamlet.loadedVisuals !== 24 ||
     !report.checks.greeting.includes('Mira') ||
-    !report.checks.rain.visible ||
+    report.checks.rain.visible ||
+    report.checks.rain.vertices !== 0 ||
+    report.checks.rain.audio.rain !== 0 ||
     report.checks.unloaded.loadedVisuals !== 0 ||
     report.checks.reentered.loadedVisuals !== 24 ||
     report.checks.restored.save !== 'restored' ||
