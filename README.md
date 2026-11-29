@@ -87,7 +87,7 @@ Find **Mira in Windchime Hamlet** to begin the finished opening: accept her surv
 - **Language:** TypeScript `5.9.3` (`strict: true`, `noUncheckedIndexedAccess: true`, `verbatimModuleSyntax: true`)
 - **Build & Dev Server:** Vite `6.4.6` (esbuild dev transforms, Rollup ES2022 code-split `vendor-three` + `vendor-rapier` + app bundles)
 - **3D Rendering & Shader Pipeline:** Three.js `0.187.0` (`three/webgpu` + `three/tsl` — `WebGPURenderer` with automatic `WebGL2` fallback, TSL multi-biome & pathway splat terrain, stylized anime character/stone/alloy/settlement/water/waterfall shaders, player-tracked texel-snapped directional shadows, TSL atmospheric sky & fog)
-- **Open-World Region (`Region 01 — Aurelia Resonance Basin`):** `576 m × 576 m` continuous walkable landscape (`9 × 9 = 81` M0-standard `64 m` spatial chunks) uniting `7` distinct geographic zones, multi-species GPU `InstancedMesh` flora (`up to 32,000` grass + wildflowers & `431` trees), `[F]` interactive resonance landmarks, and `5`-category spatial audio preparation (M4 baseline: `43` mesh batches with character; see M5 metrics for current fixture)
+- **Open-World Region (`Region 01 — Aurelia Resonance Basin`):** `576 m × 576 m` continuous walkable landscape (`9 × 9 = 81` M0-standard `64 m` spatial chunks) uniting `7` distinct geographic zones, biome-separated imported GPU `InstancedMesh` scenery (277 basin trees plus shrubs, rocks, flowers and detail; lightweight meadow grass retained), `[F]` interactive resonance landmarks, and `5`-category spatial audio preparation (historical M4 baseline: `43` batches; imported scenery fixture bounded below 60 static batches—see `docs/scenery-crouch-verification/`)
 - **Living World:** Six schedule-driven residents, eight Moonharts and ten Skyfinches, centralized day/night and five-state gradual weather, three functional ambient events, real living-asset streaming and IndexedDB checkpoints. [M6 architecture](docs/architecture/M6-living-world.md).
 - **Combat & AI:** Data-driven three-stage light combo, heavy strike, directional two-charge dodge/i-frames, Rapier hurtbox cleaves, shared health/poise/shields, optional lock-on and target switching; five rigged Hollow Aether Constructs with nine-state AI. [M5 architecture and verification](docs/architecture/M5-combat-and-enemy-ai.md).
 - **Physics & Collision:** Rapier 3D SIMD WASM (`@dimforge/rapier3d-simd-compat@0.21.0` — `224×224` regional terrain trimesh, `904` world/enemy colliders in the M5 headless High fixture (player adds one collider) across bridges/ruins/cottages/spire/trees/deep-water boundaries, `KinematicCharacterController` capsule, and sphere-cast camera obstruction queries)
@@ -142,7 +142,8 @@ npm run preview
 - **Click Viewport (or Left-Click Drag):** Orbit third-person camera (`Esc` releases pointer lock)
 - **Mouse Wheel:** Smooth spring-arm zoom in / out (`1.75 m – 9.50 m`)
 - **`W` `A` `S` `D` / Arrow Keys:** 8-way camera-relative character movement
-- **Hold `Left Alt` / `Z` (or press `C` to toggle):** Leisure **Walk** gait (`2.4 m/s`)
+- **Hold `C`:** Crouch / crouch-walk (`1.6 m/s`); release to stand when headroom is clear.
+- **Hold `Left Alt` / `Z` (or press `Caps Lock` to toggle):** Leisure **Walk** gait (`2.4 m/s`)
 - **Hold `Left Shift`:** **Sprint** gait (`8.8 m/s`)
 - **`Space`:** **Jump** (with `120 ms` coyote time & jump buffer)
 - **`F`:** **Interact / Attune** nearby Resonance Steles, Shrines, Overlooks & Terminals (`7` across the basin)
@@ -266,3 +267,7 @@ quality, GPU timings or mobile combat controls**.
 - World/enemy models are generated prototypes; the playable Sasha/katana imports have separate provenance and distribution-rights gates (see the latest import reports). Ambient audio is functional, bounded **procedural WebAudio**, not final recorded natural ambience. WebGL2 rendering was inspected with software Chromium; WebGPU/hardware GPU performance and subjective audio quality still need device review.
 
 ![Moonharts gathering at Mirrorpool](docs/M6-verification/06-moonhart-habitat.png)
+
+### Imported biome scenery and crouching
+
+The selected `tree.fbx` replaces the old decorative trees, flower/shrub layers and scattered boulders in Aurelia and streamed regions. See [source, controls, architecture and verification](docs/scenery-crouch-verification/README.md). Imported asset distribution rights remain unverified.

@@ -4,7 +4,7 @@
 
 The playable avatar now uses **Sasha**, from the FBX selected by the user, with the **three actual PNG textures uploaded by the user**. The game loads a locally vendored, self-contained GLB, not remote FBX/images or an external animation service. No framework, engine or runtime dependency was added. Controller/physics, hitboxes, equipment stats, RPG IDs and save schemas are unchanged.
 
-- Runtime: `public/assets/models/sasha.glb`, **7,756,340 bytes**, SHA-256 `9a08b65230e1bdd1d57b6317cfa59f4843c94129caddd2bd404c0afb151170ec`.
+- Runtime: `public/assets/models/sasha.glb`, **8,086,796 bytes**, SHA-256 `2a1a4ce8f9a8dd40cd6990b76c9a41101a5b3c8ea439e5c1c4d99e02c34c32c2`.
 - **140 joints**, **4 indexed skinned surfaces**, **46,798 position vertices**, normalized **1.72m bind-pose height**, +Y up, existing game-facing convention.
 - All three uploaded textures are embedded: **Body**, **Face** and **Jacket**. Body/face are reduced from 4096² to 2048² for the runtime; jacket remains 2048². Original PNG bytes remain under `assets/source/sasha/`. Color maps use sRGB, alpha cutout is retained, black outline geometry is retained. A small texture-colored emissive fill keeps painted details readable in shade.
 - The katana follows a normalized **HandR** socket parented to **J_Bip_R_Hand**, with a palm-space grip/orientation correction. This avoids inheriting FBX centimetre scaling and keeps shared sword combat definitions unchanged.
@@ -26,6 +26,7 @@ A source GLB containing the free Standard animation rig/clips is downloaded **on
 | Game clip | Quaternius source |
 | --- | --- |
 | Idle | Sword_Idle |
+| CrouchIdle / CrouchWalk | Crouch_Idle_Loop / Crouch_Fwd_Loop |
 | Walk / Run / Sprint | Walk_Loop / Jog_Fwd_Loop / Sprint_Loop |
 | JumpStart / Airborne / Land | Jump_Start / Jump_Loop / Jump_Land |
 | Dodge | Roll (in-place) |
@@ -33,7 +34,7 @@ A source GLB containing the free Standard animation rig/clips is downloaded **on
 | HitReact / Defeat | Hit_Chest / Death01 |
 | Interact / Skill / Swim | Interact / Spell_Simple_Shoot / Swim_Fwd_Loop |
 
-**17 clips** are included. The four sword aliases are **timing variants of one source sword motion**, not four unique mocap attacks. JumpStart/Land are shortened to suit the existing state holds; unrelated placeholder traversal systems were not activated.
+**19 clips** are included (including the later crouch extension). The four sword aliases are **timing variants of one source sword motion**, not four unique mocap attacks. JumpStart/Land are shortened to suit the existing state holds; unrelated placeholder traversal systems were not activated.
 
 ## Offline preparation and smooth playback
 
@@ -91,3 +92,7 @@ The importer verifies the pinned animation hash, rebuilds the GLB and updates it
 - Runtime avatar payload is ~7.4MiB. Three 2048² RGBA color maps are approximately **64MiB with full mip chains**, before driver overhead; this is an estimate, not measured GPU residency. The old generated avatar is retained for historical fixtures/fallback development. `generate:assets` does not overwrite Sasha.
 - No terrain-aware foot IK, two-hand sword IK, secondary hair physics or bespoke four-attack set is claimed. Finger/sole/body contact and fast gait sliding still need broader human/device review; transitions and sampled poses are verified, not an all-pose guarantee.
 - No hardware FPS, native WebGPU, mobile, controller or licensing certification. Physics/gameplay remain unchanged.
+
+## Later crouch extension
+
+The original screenshots/results in this directory document the initial 17-clip import. The current runtime adds two CC0 crouch loops through the same retargeter; [new browser evidence](../scenery-crouch-verification/README.md) verifies both. Current runtime bytes/hash above and `sasha.source.json` include that extension.
