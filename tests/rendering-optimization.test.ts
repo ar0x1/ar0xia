@@ -59,7 +59,7 @@ describe("Textured sword and scenery rendering budgets", () => {
     for (const s of p.conversion.surfaces)
       expect(Math.max(...s.map)).toBeLessThanOrEqual(512);
   });
-  it("equips only the new textured model, maps the grip origin/+Y blade into the hand, and disposes on re-equip", async () => {
+  it("equips only the new textured model, maps the grip origin/+Y blade to socket -Z (forward), not the reversed +Z, and disposes on re-equip", async () => {
     mockImages();
     const nativeFetch = globalThis.fetch;
     vi.stubGlobal(
@@ -84,7 +84,7 @@ describe("Textured sword and scenery rendering budgets", () => {
     expect(new T.Vector3().applyMatrix4(model.matrix).length()).toBe(0);
     expect(
       new T.Vector3(0, 1, 0).transformDirection(model.matrix).z,
-    ).toBeCloseTo(1);
+    ).toBeCloseTo(-1);
     let meshes = 0;
     model.traverse((n) => {
       if (n instanceof T.Mesh) {

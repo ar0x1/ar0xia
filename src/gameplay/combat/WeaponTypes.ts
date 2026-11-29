@@ -209,7 +209,8 @@ export const AZURE_DRAGON_KATANA_WEAPON: WeaponDefinition = {
 };
 
 /** User-selected, embedded-texture sword. Offline origin is the handle center;
- * +Y blade direction is mapped to the existing normalized palm socket's +Z. */
+ * Sasha's palm socket needs -Z for a forward grip: +Z points behind the
+ * character in Sword_Idle. Rotate about the grip, never translate the hilt. */
 export const DARK_NIGHT_SAMURAI_WEAPON: WeaponDefinition = {
   ...AETHER_ASTRAL_BLADE_WEAPON,
   id: 'wpn:dark-night-samurai',
@@ -219,7 +220,7 @@ export const DARK_NIGHT_SAMURAI_WEAPON: WeaponDefinition = {
   preserveModelMaterials: true,
   modelTransform: {
     position: [0, 0, 0],
-    rotation: [Math.PI / 2, 0, 0],
+    rotation: [-Math.PI / 2, 0, 0],
     scale: 1,
   },
 };
