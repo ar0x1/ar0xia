@@ -180,6 +180,7 @@ export class CharacterAnimationController {
   private activeEntry: BoundStateEntry | null = null;
   private activeOverrideAction: THREE.AnimationAction | null = null;
   private activeOverrideClipName: string | null = null;
+  private pendingOverrideFade: THREE.AnimationAction | null = null;
   private disposed = false;
 
   private readonly onActionFinished = (event: { action: THREE.AnimationAction }): void => {
@@ -244,7 +245,9 @@ export class CharacterAnimationController {
     }
     if (!found) return false;
 
-    const prevAction = this.activeOverrideAction ?? this.activeEntry?.action ?? null;
+    const prevAction =
+      this.activeOverrideAction ?? this.pendingOverrideFade ?? this.activeEntry?.action ?? null;
+    this.pendingOverrideFade = null;
     const nextAction = found.action;
     const loop = options?.loop ?? false;
     const fadeSec = options?.crossFadeSec ?? 0.07;
@@ -274,8 +277,14 @@ export class CharacterAnimationController {
   }
 
   public clearClipOverride(): void {
+    if (!this.activeOverrideAction) return;
+    // Keep the outgoing action until the next locomotion transition can crossfade
+    // it. Dropping this reference alone leaves a clamped attack at full weight.
+    this.pendingOverrideFade = this.activeOverrideAction;
     this.activeOverrideAction = null;
     this.activeOverrideClipName = null;
+    this.activeEntry = null;
+    this.activeStateId = null;
   }
 
   public get boundStates(): readonly CharacterActionStateId[] {
@@ -312,20 +321,8 @@ export class CharacterAnimationController {
         targetState === 'fall' ||
         targetState === 'land';
       if (isLocomotionState) {
-        const fadingFrom = this.activeOverrideAction;
-        this.activeOverrideAction = null;
-        this.activeOverrideClipName = null;
-        this.activeEntry = null;
-        this.activeStateId = null;
+        this.clearClipOverride();
         this.transitionTo(targetState, planarSpeedMps);
-        const nextEntry = this.stateEntries.get(targetState);
-        if (nextEntry && fadingFrom !== nextEntry.action) {
-          fadingFrom.crossFadeTo(
-            nextEntry.action,
-            nextEntry.descriptor.crossFadeSec,
-            false,
-          );
-        }
       } else {
         this.activeStateId = targetState;
         this.mixer.update(dtSec);
@@ -348,11 +345,15 @@ export class CharacterAnimationController {
       const desc = this.activeEntry.descriptor;
       if (desc.referenceSpeedMps > 0) {
         const rawScale = planarSpeedMps / desc.referenceSpeedMps;
-        const clampedScale = Math.max(
-          desc.minTimeScale,
-          Math.min(desc.maxTimeScale, rawScale),
+        const clampedScale = Math.max(desc.minTimeScale, Math.min(desc.maxTimeScale, rawScale));
+        this.activeEntry.action.setEffectiveTimeScale(
+          THREE.MathUtils.damp(
+            this.activeEntry.action.getEffectiveTimeScale(),
+            clampedScale,
+            14,
+            Math.max(0, dtSec),
+          ),
         );
-        this.activeEntry.action.setEffectiveTimeScale(clampedScale);
       } else {
         this.activeEntry.action.setEffectiveTimeScale(desc.minTimeScale);
       }
@@ -379,6 +380,8 @@ export class CharacterAnimationController {
     if (!nextEntry) return false;
 
     const prevEntry = this.activeEntry;
+    const prevAction = this.pendingOverrideFade ?? prevEntry?.action ?? null;
+    this.pendingOverrideFade = null;
     this.activeStateId = stateId;
     this.activeEntry = nextEntry;
 
@@ -407,10 +410,20 @@ export class CharacterAnimationController {
       nextAction.setEffectiveTimeScale(nextEntry.descriptor.minTimeScale);
     }
 
+    // Preserve footfall phase across walk/run/sprint instead of resetting both
+    // feet to frame zero at every gait change.
+    if (
+      prevEntry &&
+      ['walk', 'run', 'sprint'].includes(prevEntry.descriptor.stateId) &&
+      ['walk', 'run', 'sprint'].includes(nextEntry.descriptor.stateId)
+    ) {
+      const phase = (prevEntry.action.time / prevEntry.action.getClip().duration) % 1;
+      nextAction.time = phase * nextAction.getClip().duration;
+    }
     nextAction.play();
 
-    if (prevEntry) {
-      prevEntry.action.crossFadeTo(nextAction, nextEntry.descriptor.crossFadeSec, false);
+    if (prevAction && prevAction !== nextAction) {
+      prevAction.crossFadeTo(nextAction, nextEntry.descriptor.crossFadeSec, false);
     }
 
     return true;
@@ -428,6 +441,7 @@ export class CharacterAnimationController {
     this.activeStateId = null;
     this.activeOverrideAction = null;
     this.activeOverrideClipName = null;
+    this.pendingOverrideFade = null;
   }
 
   private bindClips(
