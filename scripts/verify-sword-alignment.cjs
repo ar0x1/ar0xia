@@ -9,7 +9,7 @@ const tools = createRequire(
     "package.json",
   ),
 );
-const out = "docs/sword-alignment-verification";
+const out = process.env.SWORD_VERIFICATION_DIR || "docs/sword-alignment-verification";
 fs.mkdirSync(out, { recursive: true });
 (async () => {
   let browser;

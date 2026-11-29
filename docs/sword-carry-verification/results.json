@@ -1,0 +1,77 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader",
+  "errors": [],
+  "passed": true,
+  "cycles": [
+    {
+      "state": "idle",
+      "frames": 120,
+      "minGripZ": 0.21096241602193544,
+      "maxGripX": -0.2872981312618492,
+      "minBladeZ": 0.09269999580092472,
+      "maxBladeX": -0.23502801922938615,
+      "minBladeY": 1.0114354876493752,
+      "maxGripError": 0,
+      "minForwardDot": 0.9820453926043669
+    },
+    {
+      "state": "walk",
+      "frames": 120,
+      "minGripZ": 0.2661785498012321,
+      "maxGripX": -0.3242466427245354,
+      "minBladeZ": 0.14791612780229843,
+      "maxBladeX": -0.2719765302449036,
+      "minBladeY": 1.079690874171939,
+      "maxGripError": 0,
+      "minForwardDot": 0.9820453933476947
+    },
+    {
+      "state": "run",
+      "frames": 120,
+      "minGripZ": 0.2658945109882751,
+      "maxGripX": -0.31565827373489697,
+      "minBladeZ": 0.14763208898934152,
+      "maxBladeX": -0.2633881612552652,
+      "minBladeY": 0.8131715117489099,
+      "maxGripError": 0,
+      "minForwardDot": 0.9820453901320797
+    },
+    {
+      "state": "sprint",
+      "frames": 120,
+      "minGripZ": 0.2899999991941158,
+      "maxGripX": -0.33999999948839843,
+      "minBladeZ": 0.17173757716745963,
+      "maxBladeX": -0.2877298866159459,
+      "minBladeY": 0.8564624263890467,
+      "maxGripError": 0,
+      "minForwardDot": 0.9820453932548997
+    },
+    {
+      "state": "crouch-idle",
+      "frames": 120,
+      "minGripZ": 0.28999999999998494,
+      "maxGripX": -0.3399999995766301,
+      "minBladeZ": 0.17173757800105124,
+      "maxBladeX": -0.287729887087117,
+      "minBladeY": 0.5625217050765569,
+      "maxGripError": 0,
+      "minForwardDot": 0.9820453933476948
+    },
+    {
+      "state": "crouch-walk",
+      "frames": 120,
+      "minGripZ": 0.28999999906919527,
+      "maxGripX": -0.339999994962664,
+      "minBladeZ": 0.1717375779975696,
+      "maxBladeX": -0.2877298875199453,
+      "minBladeY": 0.5454056588962871,
+      "maxGripError": 0,
+      "minForwardDot": 0.9820453931333992
+    }
+  ],
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}

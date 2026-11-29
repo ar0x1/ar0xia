@@ -1,5 +1,7 @@
 # Dark Night Samurai — forward-grip correction
 
+> Superseded by the [front/outside carry-pose correction](../sword-carry-verification/README.md). Direction-only checks below did not detect the grip-behind-hip / blade-between-legs problem.
+
 The previous socket fit mapped the source +Y blade onto socket +Z. On Sasha's actual `Sword_Idle` wrist pose this points **behind** the character. Correct only this weapon's model transform to **X = -π/2** (source +Y → socket -Z). The model pivots around the already-normalized grip; position stays `[0,0,0]`, scale stays `1`, and no character skeleton, animation, texture, combat or save data changes.
 
 ## Verified

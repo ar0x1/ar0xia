@@ -1,0 +1,204 @@
+/** Clearance regression in character-local coordinates across full locomotion cycles. */
+const fs = require("node:fs"),
+  path = require("node:path"),
+  assert = require("node:assert/strict"),
+  { createRequire } = require("node:module");
+const tools = createRequire(
+  path.join(
+    process.env.AR0XIA_BROWSER_TOOLS || "/tmp/ar0xia-browser",
+    "package.json",
+  ),
+);
+const out = "docs/sword-carry-verification";
+fs.mkdirSync(out, { recursive: true });
+(async () => {
+  let browser;
+  const r = {
+    environment: "Chromium WebGL2 / SwiftShader",
+    errors: [],
+    passed: false,
+  };
+  try {
+    const bin = tools("@sparticuz/chromium").default;
+    browser = await tools("playwright").chromium.launch({
+      executablePath: await bin.executablePath(),
+      args: bin.args,
+      headless: true,
+    });
+    const p = await browser.newPage({ viewport: { width: 1100, height: 700 } });
+    p.on("pageerror", (e) => r.errors.push(String(e)));
+    p.on("console", (m) => {
+      if (m.type() === "error") r.errors.push(m.text());
+    });
+    await p.goto("http://127.0.0.1:4173/?backend=webgl2&preset=low&debug=0", {
+      timeout: 120000,
+    });
+    await require("./menu-test-entry.cjs").enterJourney(p);
+    await p.evaluate(async () => {
+      const a = window.__AR0XIA_RUNTIME__.app;
+      a.livingWorld.clock.setHour(12);
+      a.livingWorld.clock.speed = 0;
+      await a.pause();
+      a.rpg.ports.teleport(-24, 52);
+      for (let i = 0; i < 45; i++) {
+        a.inputManager.pollFrame();
+        a.world.runPhase("preUpdate", 1 / 60, 0, i);
+        a.world.runPhase("fixedUpdate", 1 / 60, 0, i);
+        a.eventBus.flush();
+        a.world.runPhase("postUpdate", 1 / 60, 1, i);
+      }
+      a.thirdPersonCamera.setEnabled(false);
+    });
+    r.cycles = await p.evaluate(() => {
+      const a = window.__AR0XIA_RUNTIME__.app,
+        rig = a.characterVisualRig,
+        root = rig.rootGroup,
+        tf = a.characterController.getTransformSnapshot(),
+        grip = a.weaponAttachment.socketGroup,
+        model = grip.children[0],
+        v = a.rendererService.camera.position.clone(),
+        tmp = v.clone(),
+        result = [];
+      for (const [state, speed] of [
+        ["idle", 0],
+        ["walk", 2.4],
+        ["run", 5.8],
+        ["sprint", 8.8],
+        ["crouch-idle", 0],
+        ["crouch-walk", 1.6],
+      ]) {
+        for (let i = 0; i < 45; i++)
+          rig.syncTransformAndAnimation(
+            tf.currX,
+            tf.currY,
+            tf.currZ,
+            0,
+            state,
+            speed,
+            true,
+            1 / 60,
+          );
+        const sample = {
+          state,
+          frames: 120,
+          minGripZ: Infinity,
+          maxGripX: -Infinity,
+          minBladeZ: Infinity,
+          maxBladeX: -Infinity,
+          minBladeY: Infinity,
+          maxGripError: 0,
+          minForwardDot: 1,
+        };
+        for (let frame = 0; frame < 120; frame++) {
+          rig.syncTransformAndAnimation(
+            tf.currX,
+            tf.currY,
+            tf.currZ,
+            0,
+            state,
+            speed,
+            true,
+            1 / 60,
+          );
+          root.updateWorldMatrix(true, true);
+          const inverse = root.matrixWorld.clone().invert(),
+            m = model.matrixWorld.clone().premultiply(inverse);
+          const pos = grip.getWorldPosition(v).applyMatrix4(inverse);
+          sample.minGripZ = Math.min(sample.minGripZ, pos.z);
+          sample.maxGripX = Math.max(sample.maxGripX, pos.x);
+          const modelGrip = tmp.set(0, 0, 0).applyMatrix4(m);
+          sample.maxGripError = Math.max(
+            sample.maxGripError,
+            modelGrip.distanceTo(pos),
+          );
+          sample.minForwardDot = Math.min(
+            sample.minForwardDot,
+            v.set(0, 1, 0).transformDirection(m).z,
+          );
+          model.traverse((mesh) => {
+            if (!mesh.isMesh) return;
+            const matrix = mesh.matrixWorld.clone().premultiply(inverse),
+              attr = mesh.geometry.attributes.position;
+            for (let i = 0; i < attr.count; i += 3) {
+              v.fromBufferAttribute(attr, i).applyMatrix4(matrix);
+              sample.minBladeZ = Math.min(sample.minBladeZ, v.z);
+              sample.maxBladeX = Math.max(sample.maxBladeX, v.x);
+              sample.minBladeY = Math.min(sample.minBladeY, v.y);
+            }
+          });
+        }
+        result.push(sample);
+      }
+      return result;
+    });
+    for (const s of r.cycles) {
+      assert(s.minGripZ > 0.12, s.state + " grip must be in front of hips");
+      assert(
+        s.maxGripX < -0.24,
+        s.state + " palm must remain outside right thigh",
+      );
+      assert(s.minBladeZ > 0.02, s.state + " blade must not go behind hips");
+      assert(
+        s.maxBladeX < -0.18,
+        s.state + " blade must not cross between the legs",
+      );
+      assert(s.minBladeY > 0.25, s.state + " blade must not drag along ground");
+      assert(s.minForwardDot > 0.95);
+      assert(s.maxGripError < 1e-6);
+    }
+    async function capture(state, speed, angle, name) {
+      await p.evaluate(
+        ({ state, speed, angle }) => {
+          const a = window.__AR0XIA_RUNTIME__.app,
+            tf = a.characterController.getTransformSnapshot(),
+            rig = a.characterVisualRig;
+          for (let i = 0; i < 45; i++)
+            rig.syncTransformAndAnimation(
+              tf.currX,
+              tf.currY,
+              tf.currZ,
+              0,
+              state,
+              speed,
+              true,
+              1 / 60,
+            );
+          const c = a.rendererService.camera;
+          c.position.set(
+            tf.currX + (angle === "rear" ? -0.4 : -2.6),
+            tf.currY + 1.55,
+            tf.currZ + (angle === "rear" ? -3.2 : 1.3),
+          );
+          c.lookAt(tf.currX - 0.1, tf.currY + 0.95, tf.currZ + 0.25);
+        },
+        { state, speed, angle },
+      );
+      await p.screenshot({ path: path.join(out, name), timeout: 120000 });
+    }
+    await capture("idle", 0, "rear", "01-idle-rear.png");
+    await capture("idle", 0, "side", "02-idle-side.png");
+    await capture("walk", 2.4, "rear", "03-walk-rear.png");
+    await capture("crouch-idle", 0, "rear", "04-crouch-rear.png");
+    r.shutdown = await p.evaluate(async () => {
+      const a = window.__AR0XIA_RUNTIME__.app;
+      await a.shutdown();
+      return {
+        assets: a.assetManager.getDiagnostics().residentCount,
+        entities: a.world.entityCount,
+      };
+    });
+    assert.deepEqual(r.shutdown, { assets: 0, entities: 0 });
+    assert.deepEqual(r.errors, []);
+    r.passed = true;
+  } catch (e) {
+    r.failure = String(e);
+    process.exitCode = 1;
+  } finally {
+    fs.writeFileSync(
+      path.join(out, "results.json"),
+      JSON.stringify(r, null, 2) + "\n",
+    );
+    console.log(JSON.stringify(r, null, 2));
+    await browser?.close();
+  }
+})();
