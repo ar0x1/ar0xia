@@ -1,5 +1,4 @@
 import { Button, node } from "../components/Button";
-import { SaveCard } from "../components/SaveCard";
 import { Tooltip } from "../components/Tooltip";
 import type { Screen, ScreenContext } from "../MenuTypes";
 export function TitleScreen(c: ScreenContext): Screen {
@@ -29,33 +28,12 @@ export function TitleScreen(c: ScreenContext): Screen {
     Button("Codex / Gallery", () => c.go("Codex")),
     Button("Credits", () => c.go("Credits")),
   );
-  const card = SaveCard(c.checkpoint),
-    aside = node("aside", "menu-title-aside");
-  aside.append(
-    node("span", "menu-chapter-tag", "CHAPTER 01 / THE UNSENT SEASON"),
-    node("div", "menu-story-seal", "◈"),
-    node("h1", "", "Some seasons\nwait for you."),
-    node(
-      "p",
-      "menu-lore",
-      "Beyond the last windchime,\na world remembers the light.",
-    ),
-  );
-  const lower = node("div", "menu-title-lower");
-  lower.append(
-    card.root,
-    node(
-      "span",
-      "menu-coordinate",
-      "AURELIA BASIN\n24° RESONANCE • GOLDEN TIDE",
-    ),
-  );
-  root.append(brand, nav, aside, lower);
+  root.append(brand, nav);
   nav.setAttribute("role", "menu");
   nav.querySelectorAll<HTMLButtonElement>("button").forEach((b, i) => {
     b.style.setProperty("--order", String(i));
     b.setAttribute("role", "menuitem");
     b.tabIndex = i === 0 ? 0 : -1;
   });
-  return { root, dispose: card.dispose };
+  return { root, dispose: () => {} };
 }

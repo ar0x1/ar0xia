@@ -73,7 +73,7 @@ Original inline SVG wordmark/resonance ring, system-safe Georgia + Segoe UI stac
 
 ## Accessibility, responsiveness and disposal
 
-Menu/menuitem roles, roving menu tabindex, native labelled sliders/selects/switches, ARIA tabs/tabpanel, modal dialogs, focus rings, focus restoration and polite status announcements. Arrow/W/S, Enter/Space, Tab/Shift+Tab, Escape/Backspace and Q/E/bracket tab navigation are available. Gamepad API navigation/glyph switching and control nudging are implemented; only a simulated API fixture was exercised, not a physical controller. Mobile is layout/touch-target preparation, not a touch-combat release.
+Menu/menuitem roles, roving menu tabindex, native labelled sliders/selects/switches, ARIA tabs/tabpanel, modal dialogs, focus rings, focus restoration and polite status announcements. Arrow/W/S, Enter/Space, Tab/Shift+Tab, Escape/Backspace and Q/E/bracket tab navigation are available. Gamepad API navigation, input-device tracking and control nudging are implemented; the visible footer hints were removed at user request. only a simulated API fixture was exercised, not a physical controller. Mobile is layout/touch-target preparation, not a touch-combat release.
 
 Main content pages retain header/tabs/Back with internal scrolling. Safe-area insets, 390px portrait, 720p, ultrawide and 4K layout checks are included. Three palette scrim calculations exceed 4.5:1 against worst-case white; these are not a full audited WCAG conformance claim or screen-reader certification.
 
@@ -82,3 +82,8 @@ Dispose removes input/root listeners, event subscriptions, timers, pending async
 ## Verification
 
 See [completion report](../menu-completion-report.md), [evidence](../menu-verification/README.md), [file inventory](../menu-changed-files.md). No hardware FPS, WebGPU certification, physical-controller certification or mobile certification is claimed.
+
+
+## Menu cleanup / screen download reliability follow-up
+
+Settings, Codex and Credits are now statically imported with the menu entry, not lazy-loaded as separate hashed files. This trades a small increase in initial app payload for reliable core navigation when a running preview is rebuilt and its old chunks disappear. An already-loaded older build still needs one reload. The title now contains only the main brand/navigation; the requested top status strip, footer build/key hints, checkpoint card and side story/coordinates were removed. Saves and metadata remain in Load / Saves. See [follow-up evidence](../menu-verification/navigation-fix/README.md).

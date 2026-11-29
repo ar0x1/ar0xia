@@ -96,13 +96,12 @@ const out = process.env.MENU_VERIFICATION_DIR || "docs/menu-verification";
     );
     await page.waitForFunction(
       () =>
-        document
-          .querySelector(".menu-input-hints")
-          .textContent.includes("D-pad"),
+        document.querySelector(".waterline-menu").dataset.inputDevice ===
+        "gamepad",
       {},
       { timeout: 30000 },
     );
-    r.simulatedGamepadGlyphs = true;
+    r.simulatedGamepadDetection = true;
     // Palette-only AA checks use worst-case white behind the actual translucent scrims.
     const rgb = (h) =>
         [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255),

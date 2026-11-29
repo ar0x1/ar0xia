@@ -2,6 +2,8 @@
 
 **Status:** functional menu implementation delivered and browser-tested on the existing M9 game. **Not a claim that every requested AAA-production feature or hardware budget is complete.** See the explicit gaps below. No stretch goals or new content phase started.
 
+> **Latest follow-up:** the user subsequently requested a simpler title and reported failed dynamic screen downloads. The title overlays/footer hints described below were removed, and Settings/Codex/Credits now ship with the main menu bundle instead of lazy chunks. The sections below retain the initial handoff measurements; [current screenshots and verification](menu-verification/navigation-fix/README.md) supersede those presentation/loading details.
+
 ## 1. What was built
 
 - Original gold/nacre/teal title presentation over the **actual rendered world**, custom inline SVG wordmark/ring, original procedural chimes, safe system typography, grain/motes/scrims and reduced-motion/Low fallbacks.

@@ -125,3 +125,19 @@ Compared with branch base `ca14a521eb2b25497320c9c2c6dc822cba9e0b01`. Source, te
 | `docs/menu-verification/regression/meridian.png` | Actual rendered browser screenshot; not generated promotional art. |
 | `docs/menu-verification/regression/production-results.json` | Raw successful gameplay regression output, preserving errors/warnings and assertions. |
 | `docs/menu-verification/regression/world-map.png` | Actual rendered browser screenshot; not generated promotional art. |
+
+
+## Navigation-fix follow-up artifacts
+
+The later requested cleanup revises `src/ui/menu/index.ts`, `src/ui/menu/screens/TitleScreen.ts`, `src/ui/menu/menu.css` and `scripts/verify-menu-layout.cjs`; current presentation/loading details supersede the initial descriptions above. Added:
+
+- `scripts/verify-menu-navigation.cjs`: real click/reload/blocked-download regression for Settings, Codex/Gallery, Credits and core navigation.
+- `docs/menu-verification/navigation-fix/README.md`: follow-up verification and reproduction notes.
+- `docs/menu-verification/navigation-fix/results.json`: raw navigation results.
+- `docs/menu-verification/navigation-fix/title-clean.png`
+- `docs/menu-verification/navigation-fix/settings-working.png`
+- `docs/menu-verification/navigation-fix/codex-working.png`
+- `docs/menu-verification/navigation-fix/credits-working.png`
+- `docs/menu-verification/navigation-fix/layout/layout-results.json`
+- `docs/menu-verification/navigation-fix/layout/00-ready-gate.png`
+- `docs/menu-verification/navigation-fix/layout/16-title-final-720.png`

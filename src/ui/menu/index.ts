@@ -1,5 +1,4 @@
 import "./menu.css";
-import { version } from "../../../package.json";
 import type { EventBus } from "../../core/EventBus";
 import type { EngineEventMap } from "../../core/EngineEvents";
 import type { InputManager } from "../../core/input/InputManager";
@@ -19,6 +18,11 @@ import type { Screen, ScreenContext, MenuPorts } from "./MenuTypes";
 import { TitleScreen } from "./screens/TitleScreen";
 import { PauseScreen } from "./screens/PauseScreen";
 import { SavesScreen } from "./screens/SavesScreen";
+// Keep core menu screens in the entry bundle: an open session must not
+// depend on hashed screen chunks that can disappear after a preview rebuild.
+import { SettingsScreen } from "./screens/SettingsScreen";
+import { CodexScreen } from "./screens/CodexScreen";
+import { CreditsScreen } from "./screens/CreditsScreen";
 import type { RpgRuntime } from "../../gameplay/rpg/RpgRuntime";
 import type { PerspectiveCamera } from "three/webgpu";
 export class MenuSystem {
@@ -82,28 +86,14 @@ export class MenuSystem {
       motes.append(mote);
     }
     atmosphere.append(motes);
-    const top = node("div", "menu-topline");
-    top.append(
-      node("span", "", "THE WATERLINE ARCHIVE"),
-      node("span", "menu-live-label", "◉ LIVE WORLD / LOCAL JOURNEY"),
-    );
     const link = node("a", "menu-support", "Support / GitHub ↗");
     link.href = "https://github.com/ar0x1/ar0xia";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    this.footer.append(
-      node(
-        "span",
-        "menu-build",
-        `v${version} · ${import.meta.env.VITE_BUILD_HASH || "local"} · PROTOTYPE`,
-      ),
-      node("span", "menu-input-hints", "↑ ↓ Navigate   ↵ Select   Esc Back"),
-      link,
-    );
+    this.footer.append(link);
     this.root.append(
       atmosphere,
       this.flash,
-      top,
       this.content,
       this.footer,
       this.status,
@@ -297,13 +287,10 @@ export class MenuSystem {
         }
         screen = TitleScreen(c);
       } else if (state === "Paused") screen = PauseScreen(c);
-      else if (state === "Settings")
-        screen = (await import("./screens/SettingsScreen")).SettingsScreen(c);
+      else if (state === "Settings") screen = SettingsScreen(c);
       else if (state === "Saves") screen = await SavesScreen(c);
-      else if (state === "Codex")
-        screen = (await import("./screens/CodexScreen")).CodexScreen(c);
-      else if (state === "Credits")
-        screen = (await import("./screens/CreditsScreen")).CreditsScreen(c);
+      else if (state === "Codex") screen = CodexScreen(c);
+      else if (state === "Credits") screen = CreditsScreen(c);
       else if (state === "NewGameConfirm") {
         screen = TitleScreen(c);
         let keep = true;
@@ -531,11 +518,9 @@ export class MenuSystem {
     }
   };
   private setDevice(gamepad: boolean): void {
-    const el = this.footer.querySelector(".menu-input-hints");
-    const text = gamepad
-      ? "D-pad Navigate   A Select   B Back   LB/RB Tabs"
-      : "↑ ↓ Navigate   ↵ Select   Esc Back";
-    if (el && el.textContent !== text) el.textContent = text;
+    const device = gamepad ? "gamepad" : "keyboard-mouse";
+    if (this.root.dataset.inputDevice !== device)
+      this.root.dataset.inputDevice = device;
   }
   private keyUp = (e: KeyboardEvent): void => {
     if (

@@ -1,5 +1,11 @@
 # AR0XIA — Development Changelog
 
+## Unreleased — menu cleanup and navigation fix
+
+- Remove the title checkpoint card, right-side story/location labels, top archive/live-world strip and footer build/prototype/navigation hints at user request. Keep the main logo/actions and Support link; checkpoint data remains available under Load / Saves.
+- Bundle Settings, Codex/Gallery and Credits with the menu entry instead of fetching separate hashed screen modules, eliminating the reported dynamic-import failure when opening these screens after preview rebuilds. Reload once to replace an already-open older build.
+- Verify all six Settings tabs, Codex/Gallery, Credits, reload, Saves, New Journey and Pause Settings with separate screen downloads deliberately blocked. Strict checks: 25 suites / 207 tests; responsive/reduced-motion checks pass. [Latest evidence](docs/menu-verification/navigation-fix/README.md).
+
 ## Unreleased — Waterline Archive menus
 
 - Add original live-world title/gesture gate, compact pause hub, six-tab persistent Settings, checkpoint browser/thumbnail/export/import/delete/keep-backup flow, field Codex and credits.
