@@ -44,7 +44,7 @@ npm run test
 npm run build
 ```
 
-All passed: **25 suites / 207 tests**, final recorded run **21.03s**; build **130 modules / 4.79s**. Unit coverage includes settings defaults/invalid input/v1 migration/round-trip/storage denial/debounce/subscription removal, key conflict/swap, every legal and illegal FSM pair, 100 FSM cycles, formatter/import validation, title-save suppression and simulation-only pause.
+All passed: **25 suites / 207 tests**, final recorded run **21.03s**; build **130 modules / 4.66s**. Unit coverage includes settings defaults/invalid input/v1 migration/round-trip/storage denial/debounce/subscription removal, key conflict/swap, every legal and illegal FSM pair, 100 FSM cycles, formatter/import validation, title-save suppression and simulation-only pause.
 
 ### Browser checks
 
@@ -83,10 +83,10 @@ Final build before documentation: app **417.19kB / 130.47kB gzip**, CSS **39.52 
 ## 5. Real versus prototype / remaining gates
 
 1. **Backdrop:** real existing world, nine vistas, existing time/weather, orbit and masked **single-camera fade-through**. Not a true two-image cross-dissolve. Fourteen presentation seconds can exceed fourteen wall seconds on slow software rendering. Low/reduced-motion stays static.
-2. **Music:** gain preference retained, no shipped soundtrack. Procedural UI/combat/world/RPG audio is real. No listening-quality certification.
+2. **Music:** gain preference retained, no shipped soundtrack. Procedural UI/combat/world/RPG audio is real. The five requested separate environmental-category audio controls were not implemented; master/SFX/ambience/mute controls do not substitute for them. No listening-quality certification.
 3. **Codex:** real landmark/defeat/boss records. Earlier saves have **no residents-met ledger or unlockable artwork**; those sections explicitly say Prototype. No invented residents or gallery images.
 4. **Combat camera:** no camera shake exists to disable, and automatic target acquisition was not added to combat. Settings explains this; manual lock-on and existing targeting remain unchanged.
-5. **Performance/accessibility:** no hard 1.5ms certification; target GPU/browser/4K hardware testing, screen-reader audit, every-text-state WCAG audit, physical controller testing and long soak remain open. Three worst-case palette/scrim checks passed ≥4.5:1, not a full WCAG compliance claim.
+5. **Performance/accessibility:** no hard 1.5ms certification; target GPU/browser/4K hardware testing, screen-reader audit, every-text-state WCAG audit, physical controller testing and long soak remain open. Custom Tab traversal currently visits all focusable items rather than limiting Tab to the active roving item; strict composite-widget keyboard conformance remains open. Three worst-case palette/scrim checks passed ≥4.5:1, not a full WCAG compliance claim.
 6. **Persistence:** existing gameplay/world databases remain separately transactional. A crash between RPG/world/metadata writes can leave a mismatched older world/omitted thumbnail. Legacy playtime cannot be reconstructed. Explicit checkpoint load/import resets the runtime via reload; it is not a seamless in-place load.
 7. **Input/device scope:** canonical menu/debug keys remain reserved. UI scale styles new menu typography; existing RPG content panels keep their historical pixel-based layout. Mobile remains responsive preparation, not full touch gameplay.
 8. **Production art:** the underlying M9 world/rigs/animations remain the documented original prototypes. This UI feature does not turn the world into final commercial artwork.
