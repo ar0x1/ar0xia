@@ -220,6 +220,7 @@ export class AnimeEnvironmentScene {
 
   public updateVegetationFocus(x: number, z: number): void {
     this.vegetationSystem.updateFocus(x, z);
+    this.sceneryKit.updateFocus(x, z);
   }
 
   public updatePlayerFocus(x: number, y: number, z: number): void {
@@ -306,8 +307,9 @@ export class AnimeEnvironmentScene {
     const stats = {pineTrees: 0, blossomTrees: 0, bushes: 0, wildflowers: 0, ferns: 0, fallenLogs: 0};
     this.sceneryRoot?.traverse(n => {
       if (!(n instanceof THREE.InstancedMesh)) return;
-      if (n.name === 'ImportedScenery_coniferA' || n.name === 'ImportedScenery_coniferB') stats.pineTrees += n.count;
-      if (n.name === 'ImportedScenery_blossom' || n.name === 'ImportedScenery_autumn') stats.blossomTrees += n.count;
+      const name = n.name.replace(/_LOD$/, '');
+      if (name === 'ImportedScenery_coniferA' || name === 'ImportedScenery_coniferB') stats.pineTrees += n.count;
+      if (name === 'ImportedScenery_blossom' || name === 'ImportedScenery_autumn') stats.blossomTrees += n.count;
       if (n.userData.kind === 'bush') stats.bushes += n.count;
       if (n.userData.kind === 'flower') stats.wildflowers += n.count;
       if (n.name === 'ImportedScenery_grassClump') stats.ferns += n.count;

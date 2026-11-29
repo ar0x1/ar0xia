@@ -772,6 +772,7 @@ export class RegionalWorldSystem implements ISystem {
     };
   }
   private unmount(t: Tile): void {
+    this.o.sceneryKit?.releaseMount(t.root);
     disposeInstanceHierarchy(t.root);
     t.root.removeFromParent();
     t.root.clear();

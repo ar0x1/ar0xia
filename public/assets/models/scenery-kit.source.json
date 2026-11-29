@@ -4,171 +4,379 @@
   "sourceFile": "assets/source/scenery/tree.fbx",
   "sourceSha256": "fbdb5ee9e3963dbb81864441a960f8381a6471e56eb4f5a4053b5a2d10b5aef0",
   "runtimeFile": "public/assets/models/scenery-kit.glb",
-  "runtimeBytes": 5972952,
-  "runtimeSha256": "a54bd8f51e8cecea295ea12e9f10d52c00881fc4f26b9d0a5f46a5f6c18a440c",
+  "runtimeBytes": 2447400,
+  "runtimeSha256": "82dad99af78bb793baf5521a9d3b1a294b9bb73ce13146a1cea315d1806ded41",
   "models": [
     {
       "id": "broadleafA",
       "sourceMesh": "LowPoly_Tree_009",
       "height": 8,
-      "vertices": 19854,
-      "triangles": 7020
+      "sourceTriangles": 7020,
+      "vertices": 4476,
+      "triangles": 1492
+    },
+    {
+      "id": "broadleafA_LOD",
+      "sourceMesh": "LowPoly_Tree_009",
+      "height": 8,
+      "sourceTriangles": 7020,
+      "vertices": 876,
+      "triangles": 292
     },
     {
       "id": "broadleafB",
       "sourceMesh": "LowPoly_Tree_013",
       "height": 9,
-      "vertices": 11024,
-      "triangles": 3976
+      "sourceTriangles": 3976,
+      "vertices": 4464,
+      "triangles": 1488
+    },
+    {
+      "id": "broadleafB_LOD",
+      "sourceMesh": "LowPoly_Tree_013",
+      "height": 9,
+      "sourceTriangles": 3976,
+      "vertices": 897,
+      "triangles": 299
     },
     {
       "id": "coniferA",
       "sourceMesh": "LowPoly_Tree_027",
       "height": 10,
-      "vertices": 7436,
-      "triangles": 3082
+      "sourceTriangles": 3082,
+      "vertices": 4497,
+      "triangles": 1499
+    },
+    {
+      "id": "coniferA_LOD",
+      "sourceMesh": "LowPoly_Tree_027",
+      "height": 10,
+      "sourceTriangles": 3082,
+      "vertices": 894,
+      "triangles": 298
     },
     {
       "id": "coniferB",
       "sourceMesh": "LowPoly_Tree_035",
       "height": 9,
-      "vertices": 2724,
-      "triangles": 1546
+      "sourceTriangles": 1546,
+      "vertices": 4498,
+      "triangles": 1500
+    },
+    {
+      "id": "coniferB_LOD",
+      "sourceMesh": "LowPoly_Tree_035",
+      "height": 9,
+      "sourceTriangles": 1546,
+      "vertices": 900,
+      "triangles": 300
     },
     {
       "id": "coastal",
       "sourceMesh": "LowPoly_Tree_003",
       "height": 7,
-      "vertices": 2562,
+      "sourceTriangles": 1104,
+      "vertices": 3312,
       "triangles": 1104
+    },
+    {
+      "id": "coastal_LOD",
+      "sourceMesh": "LowPoly_Tree_003",
+      "height": 7,
+      "sourceTriangles": 1104,
+      "vertices": 897,
+      "triangles": 300
     },
     {
       "id": "blossom",
       "sourceMesh": "LowPoly_Tree_033",
       "height": 8,
-      "vertices": 26369,
-      "triangles": 9690
+      "sourceTriangles": 9690,
+      "vertices": 4119,
+      "triangles": 1442
+    },
+    {
+      "id": "blossom_LOD",
+      "sourceMesh": "LowPoly_Tree_033",
+      "height": 8,
+      "sourceTriangles": 9690,
+      "vertices": 840,
+      "triangles": 293
     },
     {
       "id": "autumn",
       "sourceMesh": "LowPoly_Tree_004",
       "height": 8,
-      "vertices": 11024,
-      "triangles": 3976
+      "sourceTriangles": 3976,
+      "vertices": 4458,
+      "triangles": 1486
+    },
+    {
+      "id": "autumn_LOD",
+      "sourceMesh": "LowPoly_Tree_004",
+      "height": 8,
+      "sourceTriangles": 3976,
+      "vertices": 885,
+      "triangles": 295
     },
     {
       "id": "deadwood",
       "sourceMesh": "LowPoly_Tree_023",
       "height": 4,
-      "vertices": 1446,
+      "sourceTriangles": 612,
+      "vertices": 1835,
       "triangles": 612
+    },
+    {
+      "id": "deadwood_LOD",
+      "sourceMesh": "LowPoly_Tree_023",
+      "height": 4,
+      "sourceTriangles": 612,
+      "vertices": 891,
+      "triangles": 297
     },
     {
       "id": "log",
       "sourceMesh": "LowPoly_Tree_048",
       "height": 0.8,
-      "vertices": 608,
+      "sourceTriangles": 268,
+      "vertices": 802,
       "triangles": 268
+    },
+    {
+      "id": "log_LOD",
+      "sourceMesh": "LowPoly_Tree_048",
+      "height": 0.8,
+      "sourceTriangles": 268,
+      "vertices": 138,
+      "triangles": 46
     },
     {
       "id": "bushA",
       "sourceMesh": "bush",
       "height": 1,
-      "vertices": 6274,
-      "triangles": 2270
+      "sourceTriangles": 2270,
+      "vertices": 887,
+      "triangles": 300
+    },
+    {
+      "id": "bushA_LOD",
+      "sourceMesh": "bush",
+      "height": 1,
+      "sourceTriangles": 2270,
+      "vertices": 183,
+      "triangles": 66
     },
     {
       "id": "bushB",
       "sourceMesh": "bush002",
       "height": 0.7,
-      "vertices": 1523,
-      "triangles": 523
+      "sourceTriangles": 523,
+      "vertices": 897,
+      "triangles": 299
+    },
+    {
+      "id": "bushB_LOD",
+      "sourceMesh": "bush002",
+      "height": 0.7,
+      "sourceTriangles": 523,
+      "vertices": 138,
+      "triangles": 46
     },
     {
       "id": "rockA",
       "sourceMesh": "rock",
       "height": 0.8,
-      "vertices": 1344,
-      "triangles": 484
+      "sourceTriangles": 484,
+      "vertices": 720,
+      "triangles": 240
+    },
+    {
+      "id": "rockA_LOD",
+      "sourceMesh": "rock",
+      "height": 0.8,
+      "sourceTriangles": 484,
+      "vertices": 210,
+      "triangles": 70
     },
     {
       "id": "rockB",
       "sourceMesh": "rock002",
       "height": 1.4,
-      "vertices": 468,
+      "sourceTriangles": 184,
+      "vertices": 533,
       "triangles": 184
+    },
+    {
+      "id": "rockB_LOD",
+      "sourceMesh": "rock002",
+      "height": 1.4,
+      "sourceTriangles": 184,
+      "vertices": 208,
+      "triangles": 70
     },
     {
       "id": "rockC",
       "sourceMesh": "rock001",
       "height": 0.4,
-      "vertices": 1554,
-      "triangles": 568
+      "sourceTriangles": 568,
+      "vertices": 720,
+      "triangles": 240
+    },
+    {
+      "id": "rockC_LOD",
+      "sourceMesh": "rock001",
+      "height": 0.4,
+      "sourceTriangles": 568,
+      "vertices": 216,
+      "triangles": 72
     },
     {
       "id": "purpleFlower",
       "sourceMesh": "tulip002",
       "height": 0.45,
-      "vertices": 1980,
-      "triangles": 970
+      "sourceTriangles": 970,
+      "vertices": 540,
+      "triangles": 180
+    },
+    {
+      "id": "purpleFlower_LOD",
+      "sourceMesh": "tulip002",
+      "height": 0.45,
+      "sourceTriangles": 970,
+      "vertices": 225,
+      "triangles": 75
     },
     {
       "id": "whiteFlower",
       "sourceMesh": "tulip001",
       "height": 0.4,
-      "vertices": 1980,
-      "triangles": 970
+      "sourceTriangles": 970,
+      "vertices": 540,
+      "triangles": 180
+    },
+    {
+      "id": "whiteFlower_LOD",
+      "sourceMesh": "tulip001",
+      "height": 0.4,
+      "sourceTriangles": 970,
+      "vertices": 225,
+      "triangles": 75
     },
     {
       "id": "yellowFlower",
       "sourceMesh": "tulip003",
       "height": 0.5,
-      "vertices": 1980,
-      "triangles": 970
+      "sourceTriangles": 970,
+      "vertices": 540,
+      "triangles": 180
+    },
+    {
+      "id": "yellowFlower_LOD",
+      "sourceMesh": "tulip003",
+      "height": 0.5,
+      "sourceTriangles": 970,
+      "vertices": 225,
+      "triangles": 75
     },
     {
       "id": "redFlower",
       "sourceMesh": "tulip004",
       "height": 0.4,
-      "vertices": 1980,
-      "triangles": 970
+      "sourceTriangles": 970,
+      "vertices": 540,
+      "triangles": 180
+    },
+    {
+      "id": "redFlower_LOD",
+      "sourceMesh": "tulip004",
+      "height": 0.4,
+      "sourceTriangles": 970,
+      "vertices": 225,
+      "triangles": 75
     },
     {
       "id": "meadowFlower",
       "sourceMesh": "flower",
       "height": 0.35,
-      "vertices": 28249,
-      "triangles": 12285
+      "sourceTriangles": 12285,
+      "vertices": 471,
+      "triangles": 157
+    },
+    {
+      "id": "meadowFlower_LOD",
+      "sourceMesh": "flower",
+      "height": 0.35,
+      "sourceTriangles": 12285,
+      "vertices": 132,
+      "triangles": 44
     },
     {
       "id": "mushroom",
       "sourceMesh": "mushroom001",
       "height": 0.2,
-      "vertices": 6536,
-      "triangles": 2500
+      "sourceTriangles": 2500,
+      "vertices": 540,
+      "triangles": 180
+    },
+    {
+      "id": "mushroom_LOD",
+      "sourceMesh": "mushroom001",
+      "height": 0.2,
+      "sourceTriangles": 2500,
+      "vertices": 138,
+      "triangles": 46
     },
     {
       "id": "reeds",
       "sourceMesh": "reeds",
       "height": 1.2,
-      "vertices": 6748,
-      "triangles": 3374
+      "sourceTriangles": 3374,
+      "vertices": 540,
+      "triangles": 180
+    },
+    {
+      "id": "reeds_LOD",
+      "sourceMesh": "reeds",
+      "height": 1.2,
+      "sourceTriangles": 3374,
+      "vertices": 138,
+      "triangles": 46
     },
     {
       "id": "grassClump",
       "sourceMesh": "grass002",
       "height": 0.4,
-      "vertices": 258,
+      "sourceTriangles": 114,
+      "vertices": 342,
       "triangles": 114
+    },
+    {
+      "id": "grassClump_LOD",
+      "sourceMesh": "grass002",
+      "height": 0.4,
+      "sourceTriangles": 114,
+      "vertices": 120,
+      "triangles": 40
     },
     {
       "id": "cactus",
       "sourceMesh": "cactus003",
       "height": 1.5,
-      "vertices": 3576,
-      "triangles": 1876
+      "sourceTriangles": 1876,
+      "vertices": 899,
+      "triangles": 300
+    },
+    {
+      "id": "cactus_LOD",
+      "sourceMesh": "cactus003",
+      "height": 1.5,
+      "sourceTriangles": 1876,
+      "vertices": 528,
+      "triangles": 176
     }
   ],
-  "excluded": "Plan and Plane007 require unavailable external image files (Bobs/Foot/List maps). Empty meshes, gallery floor grass008 and unused variants are not exported. All selected variants are solid-colored source geometry; authored material colors are baked to linear vertex colors, not replacement art.",
+  "textureSupplement": "Embedded deterministic 192x64 bark/foliage/stone detail atlas generated by scripts/asset-tools/scenery-detail.mjs, multiplied by lifted source vertex palette. Not original/recovered source textures. White emissive fill removed. Offline meshoptimizer near/far topology reduction; source FBX unchanged.",
+  "excluded": "Plan and Plane007 require unavailable external image files (Bobs/Foot/List maps). Empty meshes, gallery floor grass008 and unused variants are not exported. Selected source variants have solid-color materials, not source texture maps. See textureSupplement for the added detail atlas and palette lift.",
   "license": "User-selected FBX. No model license verified; confirm distribution rights before public/commercial release."
 }

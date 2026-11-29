@@ -20,7 +20,7 @@ import type { EngineEventMap } from "../src/core/EngineEvents";
 
 describe("Imported biome scenery", () => {
   afterEach(() => vi.unstubAllGlobals());
-  it("ships grounded, indexed source geometry with authored colors and no missing texture references", () => {
+  it("ships grounded, indexed LOD geometry with source palette colors and embedded detail texture", () => {
     const source = JSON.parse(
       readFileSync("public/assets/models/scenery-kit.source.json", "utf8"),
     );
@@ -34,9 +34,11 @@ describe("Imported biome scenery", () => {
     expect(createHash("sha256").update(b).digest("hex")).toBe(
       source.runtimeSha256,
     );
-    expect(j.meshes).toHaveLength(23);
-    expect(j.images).toBeUndefined();
-    expect(j.textures).toBeUndefined();
+    expect(j.meshes).toHaveLength(46);
+    expect(j.images).toHaveLength(1);
+    expect(j.images[0].bufferView).toBeDefined();
+    expect(j.textures).toHaveLength(1);
+    expect(j.materials[0].emissiveFactor ?? [0,0,0]).toEqual([0,0,0]);
     for (const mesh of j.meshes)
       for (const p of mesh.primitives) {
         expect(p.indices).toBeDefined();
@@ -91,6 +93,8 @@ describe("Imported biome scenery", () => {
     expect(keys(full)).toEqual(keys(split));
   });
   it("shares real geometry, keeps collidable trees/rocks at low quality, and releases the kit", async () => {
+    vi.stubGlobal("self", globalThis);
+    vi.stubGlobal("createImageBitmap", vi.fn(async () => ({width:192,height:64,close(){}})));
     vi.stubGlobal(
       "fetch",
       vi.fn(

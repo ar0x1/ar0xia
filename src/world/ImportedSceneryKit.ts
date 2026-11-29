@@ -14,6 +14,12 @@ export class ImportedSceneryKit {
   private handle: AssetHandle<GLTF> | null = null;
   private models = new Map<string, T.Mesh>();
   private disposed = false;
+  private readonly mounts = new Map<T.Group, T.InstancedMesh[]>();
+  private focusX = Infinity;
+  private focusZ = Infinity;
+  private dirty = true;
+  private quality = "high";
+  private readonly dummy = new T.Object3D();
   public async init(pipeline: EnvironmentAssetPipeline): Promise<void> {
     const m = ENVIRONMENT_ASSET_MANIFEST.models.sceneryKit;
     const handle = await pipeline.loadGltf(m.id, m.url);
@@ -50,6 +56,7 @@ export class ImportedSceneryKit {
       group.push(p);
       byVariant.set(p.variant, group);
     }
+    const batches: T.InstancedMesh[] = [];
     const dummy = new T.Object3D();
     for (const [id, points] of byVariant) {
       const source = this.models.get(id);
@@ -97,7 +104,25 @@ export class ImportedSceneryKit {
       mesh.instanceMatrix.needsUpdate = true;
       mesh.computeBoundingSphere();
       root.add(mesh);
+      batches.push(mesh);
+      if (points[0]!.kind === "tree" || points[0]!.kind === "rock") {
+        const reduced = this.models.get(id + "_LOD");
+        if (!reduced) throw Error("Missing scenery LOD: " + id);
+        const far = new T.InstancedMesh(
+          reduced.geometry,
+          reduced.material,
+          points.length,
+        );
+        far.name = mesh.name + "_LOD";
+        far.userData = { ...mesh.userData, farLod: true };
+        far.count = 0;
+        far.receiveShadow = true;
+        root.add(far);
+        batches.push(far);
+      }
     }
+    this.mounts.set(root, batches);
+    this.dirty = true;
     this.applyQuality(root, quality);
     parent.add(root);
     return root;
@@ -130,7 +155,10 @@ export class ImportedSceneryKit {
     stones.computeBoundingSphere();
     parent.add(stones);
   }
+  /** Preserve the deterministic source placements; only compact the submitted
+   * instance buffer. Collision ownership is independent of visibility/quality. */
   public applyQuality(root: T.Object3D, quality: string): void {
+    this.quality = quality;
     const ratio =
       quality === "low"
         ? 0.45
@@ -140,16 +168,89 @@ export class ImportedSceneryKit {
             ? 0.88
             : 1;
     root.traverse((n) => {
-      if (n instanceof T.InstancedMesh && n.name.startsWith("ImportedScenery_"))
-        n.count = Math.ceil(
-          n.userData.fullCount *
-            (["tree", "rock"].includes(n.userData.kind) ? 1 : ratio),
-        );
+      if (
+        !(n instanceof T.InstancedMesh) ||
+        !n.name.startsWith("ImportedScenery_")
+      )
+        return;
+      n.userData.qualityCount = Math.ceil(
+        n.userData.fullCount *
+          (["tree", "rock"].includes(n.userData.kind) ? 1 : ratio),
+      );
+      // Unit fixtures/init without a camera retain the complete nearby population.
+      if (!Number.isFinite(this.focusX))
+        n.count = n.userData.farLod ? 0 : n.userData.qualityCount;
     });
+    this.dirty = true;
+  }
+
+  /** Shared by basin + streamed cells, also called while simulation is paused.
+   * Rebuild only after 4m camera movement, a preset change or a mount/unmount. */
+  public updateFocus(x: number, z: number): void {
+    if (!this.dirty && Math.hypot(x - this.focusX, z - this.focusZ) < 4) return;
+    this.focusX = x;
+    this.focusZ = z;
+    this.dirty = false;
+    const low = this.quality === "low",
+      medium = this.quality === "medium";
+    const near = low ? 38 : medium ? 55 : 75,
+      treeFar = low ? 230 : medium ? 300 : 400;
+    for (const batches of this.mounts.values())
+      for (const mesh of batches) {
+        const points = mesh.userData.placements as SceneryPlacement[],
+          kind = mesh.userData.kind;
+        const distance =
+          kind === "tree"
+            ? treeFar
+            : kind === "rock"
+              ? low
+                ? 95
+                : 160
+              : kind === "bush"
+                ? low
+                  ? 48
+                  : 85
+                : low
+                  ? 34
+                  : medium
+                    ? 48
+                    : 70;
+        let count = 0;
+        for (let i = 0; i < mesh.userData.qualityCount; i++) {
+          const p = points[i]!,
+            d2 = (p.x - x) ** 2 + (p.z - z) ** 2;
+          if (d2 > distance * distance) continue;
+          if (kind === "tree" || kind === "rock") {
+            const limit = kind === "rock" ? 25 : near;
+            if (mesh.userData.farLod ? d2 < limit * limit : d2 >= limit * limit)
+              continue;
+          }
+          this.dummy.position.set(p.x, p.y, p.z);
+          this.dummy.rotation.set(0, p.yaw, 0);
+          this.dummy.scale.setScalar(p.scale);
+          this.dummy.updateMatrix();
+          mesh.setMatrixAt(count++, this.dummy.matrix);
+        }
+        mesh.count = count;
+        // RenderObject bounds must describe the compacted buffer, not the old one.
+        if (count) {
+          mesh.instanceMatrix.needsUpdate = true;
+          mesh.computeBoundingSphere();
+        }
+      }
+  }
+
+  /** The caller still owns instance disposal and physics collider removal. */
+  public releaseMount(rootOrParent: T.Object3D): void {
+    for (const root of this.mounts.keys())
+      if (root === rootOrParent || root.parent === rootOrParent)
+        this.mounts.delete(root);
+    this.dirty = true;
   }
   public dispose(): void {
     this.disposed = true;
     this.models.clear();
+    this.mounts.clear();
     this.handle?.release();
     this.handle = null;
   }
