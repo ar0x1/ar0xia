@@ -1,5 +1,15 @@
 # AR0XIA — Development Changelog
 
+## Unreleased — Waterline Archive menus
+
+- Add original live-world title/gesture gate, compact pause hub, six-tab persistent Settings, checkpoint browser/thumbnail/export/import/delete/keep-backup flow, field Codex and credits.
+- Preserve RPG content panels, gameplay schemas and canonical keys; separate simulation pause from rendering, with Title-only clock/weather presentation.
+- Add typed menu FSM/events, v1→v2 settings migration, conflict-aware gameplay rebinding, graphics rollback, accessible focus/keyboard paths, responsive/reduced-motion/Low fallbacks and bounded procedural UI chimes.
+- Verify 207 unit/integration tests, keyboard tour and 100 cycles, destructive save operations, layout/reduced motion, historical saves, original Mira story and M9 regional content/combat.
+- Explicit limits: single-camera fade-through rather than true cross-dissolve; music/gallery/residents-met ledger and unsupported combat-camera options remain labelled Prototype/unavailable; no hardware/mobile/controller/a11y certification or hard 1.5ms guarantee.
+- Reports: [menu handoff](docs/menu-completion-report.md), [architecture](docs/architecture/menu-and-settings.md), [evidence](docs/menu-verification/README.md).
+
+
 All notable architectural milestones, systems, and verified changes in **AR0XIA** are recorded in this file (per Master Prompt Quality Rule #9).
 
 ---

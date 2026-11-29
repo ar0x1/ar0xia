@@ -1,4 +1,13 @@
-# Current known issues and production gates (M9)
+# Current known issues and production gates (M9 + menus)
+
+## Waterline Archive interface
+- Functional title/pause/settings/save flows are tested; see [menu report](menu-completion-report.md). A two-image title cross-dissolve is not shipped: the existing camera uses a masked fade-through.
+- No soundtrack, unlockable gallery art or historical residents-met ledger; UI labels these gaps. Existing camera has no shake and automatic target acquisition was not added to combat.
+- New menu typography supports UI scale; legacy RPG panels retain their existing pixel layout. Physical controller, screen-reader/full WCAG and target-GPU/browser certification remain open.
+- 100 keyboard cycles retained 42 listeners and 313 DOM nodes; useful bounds, not full heap/long-soak leak proof. Latest software callback max 4.7ms exceeds the aspirational 1.5ms budget. Do not claim a hard no-dropped-frame guarantee.
+- Checkpoints remain separately transactional RPG/world/metadata databases. Crash consistency across them and missing/stale historical thumbnails are documented in the architecture. Earlier playtime cannot be reconstructed.
+- Checkpoint load/import/new journey intentionally reloads the whole engine; no seamless in-place reset is claimed. Journey wipe retains preferences, as the dialog says.
+
 
 ## Measured performance / architecture
 - Software-browser on-foot streaming saw a 17.5ms maximum mount batch; between-cell 3ms checks do not preempt expensive cells. Split terrain/prop jobs or workers and measure on target hardware before promising 60FPS.

@@ -18,7 +18,31 @@ An original stylized anime open-world action RPG built for the modern web (**PC-
 | **M7** | Quests, Story, Inventory, Progression & Game UI | **Implemented & verified; [report](docs/M7-completion-report.md)** |
 | **M8** | Performance Optimization & Visual Polish | Implemented/tested; [measured limitations](docs/M8-completion-report.md) |
 | **M9** | Connected World Expansion | Playable prototype content implemented/tested; [report](docs/M9-completion-report.md) |
+| **Interface upgrade** | Waterline Archive menus | [Functional implementation and verification](docs/menu-completion-report.md); production gates explicit |
 | **Next phase** | Further content/production work | **Not started — explicit approval required** |
+
+---
+
+## Waterline Archive — Main Menu, Pause & Settings
+
+The game now opens at a live-world **press-any-key title gate**. Continue/New Journey, current/backup saves, a six-tab Settings page, discovery/defeat Codex and credits share an original gold/nacre interface. **Esc** opens the compact pause hub; existing RPG panels and canonical gameplay keys remain intact. Menus freeze gameplay ticks while rendering continues; the world clock runs only in the Title-origin flow, not Pause.
+
+Real preferences use a migrated/versioned IndexedDB store. Graphics changes preview with ten-second rollback; checkpoint export/import, thumbnails, backup load, keep-backup New Journey and typed journey reset are functional. **Prototype/limits:** no soundtrack or gallery artwork/residents-met history is invented; vista transitions are single-camera fade-through; hardware frame cost, full accessibility and physical controller certification remain open.
+
+[Completion report and screenshots](docs/menu-completion-report.md) · [Architecture](docs/architecture/menu-and-settings.md) · [Browser evidence/reproduction](docs/menu-verification/README.md) · [Every changed file](docs/menu-changed-files.md)
+
+| Menu controls | Action |
+| --- | --- |
+| Any key / click at ready gate | Enter Title; unlock browser audio |
+| Esc | Pause / close one layer / return |
+| ↑ ↓ or W S | Move menu selection |
+| Enter / Space | Confirm; native controls retain their standard behavior |
+| Tab / Shift+Tab | Cycle controls, trapped within the menu/dialog |
+| Q / E or [ / ] | Switch Settings tabs when navigating tab/page controls |
+| I / L / B / H / Y in gameplay | Inventory / quests / character / equipment / atlas |
+| Gamepad menu input | API path implemented; only simulated glyph/navigation fixture tested |
+
+Strict typecheck, **25 suites / 207 tests**, build and real browser keyboard/data/layout plus original/regional gameplay regressions passed. No new world-content phase or stretch goal was started.
 
 ---
 
@@ -42,7 +66,7 @@ New terrain/props/collision/encounters actually unload, while persistent discove
 
 Find **Mira in Windchime Hamlet** to begin the finished opening: accept her survey, reach the Sunbreeze crossing, defeat a construct, inspect the Helios terminal with **F**, and return with the Unsent Seed. Oren offers a short well survey. Exploration and a real evening gathering round out the chapter.
 
-**Esc** journal/pause · **I** inventory · **L** quests · **B** character · **H** equipment · **Y** regional map. Menus pause simulation and suppress gameplay input. Rewards, equipment and levels affect real combat; quests, items, equipment, XP, discoveries and story choices save locally. M6 world saves remain compatible in their original separate database.
+**Esc** pause hub (journal sections remain available) · **I** inventory · **L** quests · **B** character · **H** equipment · **Y** regional map. Menus pause simulation and suppress gameplay input. Rewards, equipment and levels affect real combat; quests, items, equipment, XP, discoveries and story choices save locally. M6 world saves remain compatible in their original separate database.
 
 [17-section completion report](docs/M7-completion-report.md) · [RPG/input/save architecture](docs/architecture/M7-rpg-and-interface.md) · [Tests, screenshots and reproduction](docs/M7-verification/README.md)
 

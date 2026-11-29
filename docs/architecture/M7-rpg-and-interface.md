@@ -98,3 +98,8 @@ See [completion report](../M7-completion-report.md) and [reproducible evidence](
 M9 adds five completable quests, two unique cache records, two equipment rewards and regional dialogue using these existing services. RPG schema 2 migrates schema 1, validates actual connected-world positions and stops basin clamping; stable discoveries/claims retain boss/region/landmark/activity state. Existing opening/choices and legacy saves were regression-tested.
 
 See [connected region/content architecture](M9-connected-regions.md), [complete world catalogue](../M9-world-content-catalogue.md), [M8 report](../M8-completion-report.md) and [M9 evidence/limits](../M9-performance-and-QA.md). Historical milestone counts above describe their original delivery, not an instruction to remove later content.
+
+
+## Waterline Archive interface integration
+
+The later [menu/settings architecture](menu-and-settings.md) adds the live-world title gate, unified Pause hub, versioned settings and checkpoint presentation without changing these gameplay schemas or content services. Simulation-only pause now keeps rendering alive; Title alone advances clock/weather presentation. Existing inventory/quest/map/portrait/dialogue panels remain in `RpgInterface`. Historical descriptions of a fully stopped render loop or session-local settings above are superseded by that integration. See the [menu report](../menu-completion-report.md) for actual tests and remaining prototype/hardware gates.
