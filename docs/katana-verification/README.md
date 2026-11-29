@@ -1,5 +1,7 @@
 # Azure Dragon Katana integration
 
+> Historical import evidence. Current tree materials/LOD and equipped weapon are documented in [the rendering correction](../rendering-optimization-verification/README.md).
+
 ## Source and provenance
 
 User-selected source: <https://github.com/ar0x1/ar0x-assets/blob/main/3D%20models/azure_dragon_katana.glb>

@@ -1,0 +1,160 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader; not hardware FPS",
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4173/assets/models/scenery-kit.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/assets/models/dark-night-samurai.glb",
+      "status": 200
+    }
+  ],
+  "passed": true,
+  "weapon": {
+    "name": "EquippedWeapon_wpn:dark-night-samurai",
+    "parent": "HandR",
+    "maps": [
+      {
+        "name": "Samurai_Dark_red",
+        "mapped": true,
+        "width": 512,
+        "height": 512,
+        "uri": null
+      },
+      {
+        "name": "Samurai_Blade",
+        "mapped": true,
+        "width": 512,
+        "height": 512,
+        "uri": null
+      },
+      {
+        "name": "Samurai_Crystal",
+        "mapped": true,
+        "width": 512,
+        "height": 512,
+        "uri": null
+      },
+      {
+        "name": "Samurai_Bloom_sword",
+        "mapped": true,
+        "width": 512,
+        "height": 512,
+        "uri": null
+      },
+      {
+        "name": "Samurai_Mid",
+        "mapped": true,
+        "width": 512,
+        "height": 512,
+        "uri": null
+      }
+    ],
+    "other": 0,
+    "fallback": false,
+    "label": "Dark Night Samurai"
+  },
+  "attacks": [
+    "sword-light-1",
+    "sword-heavy-cleave"
+  ],
+  "tree": {
+    "placement": {
+      "variant": "broadleafA",
+      "kind": "tree",
+      "biome": "whisperwood-forest",
+      "x": -155.48506408184767,
+      "y": 9.692967906486645,
+      "z": 92.53448009875139,
+      "scale": 0.9794744698749855,
+      "yaw": 4.741830582699888,
+      "rank": 0.557290583383292
+    },
+    "map": true,
+    "size": [
+      192,
+      64
+    ],
+    "emissive": 0,
+    "vertexColors": true
+  },
+  "streaming": [
+    {
+      "activeRegion": "region-02-nacre-highlands",
+      "tiles": 33,
+      "terrainColliders": 320,
+      "mounted": 33,
+      "released": 0,
+      "lastMountMs": 0,
+      "maxMountMs": 427.3999999985099,
+      "maxBudgetedMountMs": 0,
+      "maxRestoreMountMs": 427.3999999985099,
+      "encounters": 1,
+      "pendingEncounters": 0,
+      "errors": [],
+      "position": {
+        "x": -100.00016373968629,
+        "z": -460.0000075553444
+      }
+    },
+    {
+      "activeRegion": "region-03-tidemark-frontier",
+      "tiles": 32,
+      "terrainColliders": 192,
+      "mounted": 65,
+      "released": 33,
+      "lastMountMs": 0,
+      "maxMountMs": 427.3999999985099,
+      "maxBudgetedMountMs": 0,
+      "maxRestoreMountMs": 427.3999999985099,
+      "encounters": 1,
+      "pendingEncounters": 0,
+      "errors": [],
+      "position": {
+        "x": 479.99999392111704,
+        "z": 39.999910856057795
+      }
+    },
+    {
+      "activeRegion": "region-01-aurelia-basin",
+      "tiles": 0,
+      "terrainColliders": 0,
+      "mounted": 65,
+      "released": 65,
+      "lastMountMs": 0,
+      "maxMountMs": 427.3999999985099,
+      "maxBudgetedMountMs": 0,
+      "maxRestoreMountMs": 427.3999999985099,
+      "encounters": 0,
+      "pendingEncounters": 0,
+      "errors": [],
+      "position": {
+        "x": -23.999911843629434,
+        "z": 51.99982373782768
+      }
+    }
+  ],
+  "lod": {
+    "low": {
+      "trees": 147,
+      "details": 41,
+      "triangles": 58200
+    },
+    "ultra": {
+      "trees": 274,
+      "details": 167,
+      "triangles": 129763
+    },
+    "empty": {
+      "trees": 0,
+      "details": 0,
+      "triangles": 0
+    }
+  },
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}

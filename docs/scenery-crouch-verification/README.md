@@ -1,5 +1,7 @@
 # Imported scenery + hold-C crouch
 
+> Historical import evidence. Current tree materials/LOD and equipped weapon are documented in [the rendering correction](../rendering-optimization-verification/README.md).
+
 ## Delivered
 
 - Replaced the gameplay basin's old decorative tree, regional flower/shrub/log and scattered-boulder layers with **23 selected meshes from the supplied `tree.fbx`**. The same shared kit replaces procedural decoration in streamed regions. Cheap, root-anchored basin meadow grass remains as ground cover; authored buildings, bridges, cliffs, landmarks, quest/combat content and terrain remain intact.

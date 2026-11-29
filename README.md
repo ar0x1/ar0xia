@@ -271,3 +271,7 @@ quality, GPU timings or mobile combat controls**.
 ### Imported biome scenery and crouching
 
 The selected `tree.fbx` replaces the old decorative trees, flower/shrub layers and scattered boulders in Aurelia and streamed regions. See [source, controls, architecture and verification](docs/scenery-crouch-verification/README.md). Imported asset distribution rights remain unverified.
+
+### Rendering-cost correction and Dark Night Samurai
+
+Gameplay now equips the textured **Dark Night Samurai** sword. Scenery uses an embedded bark/foliage detail atlas, offline simplified meshes and camera-distance LOD/instance compaction. The measured Low render fixture dropped from 5.17M to 166k submitted triangles; this is not a target-hardware FPS guarantee. See [source, before/after counters and verification](docs/rendering-optimization-verification/README.md).
