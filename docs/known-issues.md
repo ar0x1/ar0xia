@@ -6,6 +6,10 @@
 
 - Flower clusters now fade around their own roots and include stems; the quest HUD is a compact two-line summary with full journal access. [Follow-up evidence](flowers-tracker-verification/README.md). As with grass, this does not replace the coarse terrain/prototype flora with final production art.
 
+## Imported katana visual
+- Azure Dragon Katana is user-supplied, not original project-generated art. Source root/GLB metadata did not declare a license at import; confirm distribution rights before release. Source/hash are recorded with the GLB.
+- Original 147 source meshes/material appearance are retained; no draw-call/hardware FPS optimization claim. Existing character/attack animations remain prototype and need broad hand-contact/art review. [Actual checks](katana-verification/README.md).
+
 ## Waterline Archive interface
 - Functional title/pause/settings/save flows are tested; see [menu report](menu-completion-report.md). A two-image title cross-dissolve is not shipped: the existing camera uses a masked fade-through.
 - No soundtrack, unlockable gallery art or historical residents-met ledger; UI labels these gaps. Existing camera has no shake and automatic target acquisition was not added to combat.

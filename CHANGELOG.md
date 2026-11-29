@@ -1,5 +1,12 @@
 # AR0XIA — Development Changelog
 
+## Unreleased — Azure Dragon Katana visual
+
+- Import the user-supplied Azure Dragon Katana GLB from ar0x1/ar0x-assets, preserving exact bytes and original PBR materials. Fit its upper grip/orientation/scale to the existing HandR socket.
+- Use the katana visual for the playable sword; rename the starter display label while keeping item IDs, stats, attacks/hitboxes and save compatibility unchanged. Preserve existing fallback and protect against pending-load teardown leaks.
+- Record source/hash/rights uncertainty and add source credit; keep the longer HUD name clear of HP/dodge controls.
+- Verify typecheck, 27 suites / 216 tests, production build and actual rendered keyboard attacks/equip/disposal. [Evidence and screenshots](docs/katana-verification/README.md).
+
 ## Unreleased — grounded flowers and compact quest tracker
 
 - Fix flower distance fade moving instance translations away from the terrain. Fade around per-instance roots and add visible rooted, non-emissive green stems instead of disconnected blossom heads.

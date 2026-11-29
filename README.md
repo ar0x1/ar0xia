@@ -29,6 +29,8 @@ Journeys now start at full level/equipment-adjusted health. Rain is removed (old
 
 Flowers now use the same root-anchored distance fading and have visible stems. The quest HUD is a compact two-line tracker; click it or press **L** for full quest details. [Flower/tracker evidence](docs/flowers-tracker-verification/README.md): **212 tests** and focused rendering/HUD interaction checks pass.
 
+The playable sword now uses the user-supplied **Azure Dragon Katana** GLB with its original blue/silver materials and an adjusted right-hand grip. Combat balance and saved item IDs are unchanged. [Source, verification and screenshots](docs/katana-verification/README.md): **216 tests** and real keyboard light/heavy attack checks pass.
+
 ## Waterline Archive — Main Menu, Pause & Settings
 
 After loading, the game opens directly at the live-world **main menu**, with no press-any-key screen. Continue/New Journey, current/backup saves, a six-tab Settings page, discovery/defeat Codex and credits share an original gold/nacre interface. **Esc** opens the compact pause hub; existing RPG panels and canonical gameplay keys remain intact. Menus freeze gameplay ticks while rendering continues; the world clock runs only in the Title-origin flow, not Pause.

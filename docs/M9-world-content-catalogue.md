@@ -94,3 +94,8 @@ Previously discovered/collected content reconciles on acceptance; no need to los
 - Audio remains original procedural synthesis and existing adaptive mixers. Recorded regional ambience/music/voices are not bundled or claimed licensed.
 - Engine dependencies retain their own licenses: Three MIT, Rapier Apache-2.0; existing Basis Universal transcoders are third-party tooling, not original artwork. M9 does not change their provenance or grant a new license to them. Repository/project ownership terms still govern original project content; this catalogue is not a substitute for legal clearance before commercial distribution.
 - Replacement backlog: final region kit art/textures, differentiated civilian costumes, enemy/boss rigs and authored clips, polished cave interiors, shoreline effects and licensed/original recorded ambience. Keep stable content IDs and port contracts when replacing them.
+
+
+## Post-M9 user-supplied weapon replacement
+
+The original M9 inventory/provenance above is historical. The main playable sword now uses a separately vendored **Azure Dragon Katana** from `ar0x1/ar0x-assets`, imported at the user’s request. Its 536,460-byte GLB is unchanged, with original PBR materials, a local art-space HandR correction and existing sword combat data. Exact source commit, SHA-256, licensing uncertainty, performance caveats and verification are recorded in [the katana report](katana-verification/README.md) and `public/assets/models/azure-dragon-katana.source.json`. This asset is not claimed to be project-generated M9 art.
