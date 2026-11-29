@@ -1,0 +1,53 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader; not a hardware benchmark",
+  "errors": [],
+  "checks": [
+    "Two-line tracker <=280px wide / <=56px tall at desktop and portrait sizes; no banner/Survey route clutter",
+    "Clicking compact tracker opens full correct quest details and all objectives",
+    "Real map waypoint set/clear remains functional",
+    "Flower shader compiles/renders without errors; all per-instance roots match terrain translations",
+    "Visible rooted stems and distinct petal shading replace disconnected floating heads",
+    "Low-to-Medium quality change retains matching flower roots"
+  ],
+  "layouts": [
+    {
+      "viewport": 960,
+      "width": 280,
+      "height": 49,
+      "right": 312,
+      "scrollWidth": 960,
+      "objectiveWhiteSpace": "nowrap",
+      "text": "The Unsent Season\nSE · 104m\nFind Mira in Windchime Hamlet"
+    },
+    {
+      "viewport": 1280,
+      "width": 280,
+      "height": 49,
+      "right": 312,
+      "scrollWidth": 1280,
+      "objectiveWhiteSpace": "nowrap",
+      "text": "The Unsent Season\nSE · 104m\nFind Mira in Windchime Hamlet"
+    },
+    {
+      "viewport": 390,
+      "width": 260,
+      "height": 49,
+      "right": 278,
+      "scrollWidth": 390,
+      "objectiveWhiteSpace": "nowrap",
+      "text": "The Unsent Season\nSE · 104m\nFind Mira in Windchime Hamlet"
+    }
+  ],
+  "passed": true,
+  "flowers": {
+    "count": 1680,
+    "maxRootError": 0,
+    "baseVertices": 54,
+    "petalVertices": 72,
+    "instancedRoots": true
+  },
+  "mediumFlowers": {
+    "count": 2720,
+    "maxError": 0
+  }
+}

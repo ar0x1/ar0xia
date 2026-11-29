@@ -5,6 +5,8 @@ import { GRAPHICS_PRESETS } from "../src/config/EngineConfig";
 import { GrassInstanceBuffer } from "../src/rendering/GrassInstanceBuffer";
 import { atmosphereHazeDensity } from "../src/rendering/LightingAndAtmosphereSystem";
 import { VegetationSystem } from "../src/rendering/VegetationSystem";
+import { RegionFloraSystem } from "../src/world/RegionFloraSystem";
+import { TerrainHeightfield } from "../src/rendering/environment/TerrainHeightfield";
 import { WeatherPresentation } from "../src/world/living/WeatherPresentation";
 
 describe("grounded vegetation and clear, dry presentation", () => {
@@ -101,5 +103,46 @@ describe("grounded vegetation and clear, dry presentation", () => {
     mesh.dispose();
     geometry.dispose();
     (mesh.material as THREE.Material).dispose();
+  });
+  it("roots flower instances in terrain and gives every blossom a non-emissive stem", () => {
+    const assets = new AssetManager(),
+      parent = new THREE.Group();
+    const flora = new RegionFloraSystem(assets),
+      terrain = new TerrainHeightfield();
+    flora.init(parent, terrain, GRAPHICS_PRESETS.low, null);
+    const flowers = parent.getObjectByName(
+      "InstancedWildflowers",
+    ) as THREE.InstancedMesh;
+    const roots = flowers.geometry.getAttribute(
+      "flowerRoot",
+    ) as THREE.InstancedBufferAttribute;
+    expect(roots.isInstancedBufferAttribute).toBe(true);
+    const matrix = new THREE.Matrix4();
+    for (let i = 0; i < roots.count; i++) {
+      flowers.getMatrixAt(i, matrix);
+      expect([roots.getX(i), roots.getY(i), roots.getZ(i)]).toEqual(
+        matrix.elements.slice(12, 15),
+      );
+      expect(roots.getY(i)).toBeCloseTo(
+        terrain.sampleHeight(roots.getX(i), roots.getZ(i)) - 0.02,
+        4,
+      );
+    }
+    const vertices = flowers.geometry.getAttribute("position"),
+      petals = flowers.geometry.getAttribute("flowerPetal");
+    expect(petals.count).toBe(vertices.count);
+    let groundedStemVertices = 0,
+      blossomVertices = 0;
+    for (let i = 0; i < petals.count; i++) {
+      if (petals.getX(i) === 0 && Math.abs(vertices.getY(i)) < 1e-6)
+        groundedStemVertices++;
+      if (petals.getX(i) === 1) blossomVertices++;
+    }
+    expect(groundedStemVertices).toBeGreaterThan(0);
+    expect(blossomVertices).toBeGreaterThan(0);
+    flora.applyGraphicsPreset(GRAPHICS_PRESETS.ultra);
+    expect(flowers.count).toBe(roots.count);
+    flora.dispose();
+    expect(assets.getDiagnostics().residentCount).toBe(0);
   });
 });
