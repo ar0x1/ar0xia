@@ -1135,6 +1135,9 @@ export class EngineApp {
     this.rpg.persistence.setSavingEnabled(false);
     this.livingWorld.savingEnabled = false;
     await this.rpg.load();
+    // RPG equipment/level sets the final max HP after the base combat body.
+    // Start each loaded journey full, not at the old 120 HP out of 240+.
+    this.healthService?.reviveFullHealth(playerId);
     const regionalPosition = this.rpg.ports.position();
     this.regionalWorld.ensureAt(regionalPosition.x, regionalPosition.z);
     this.world.registerSystem(this.regionalWorld);

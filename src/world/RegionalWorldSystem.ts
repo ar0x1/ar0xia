@@ -491,9 +491,10 @@ export class RegionalWorldSystem implements ISystem {
         gy < 0
       )
         continue;
-      dummy.position.set(gx, gy + 0.22, gz);
       dummy.rotation.y = random() * 6.28;
       dummy.scale.set(0.12 + random() * 0.12, 0.35 + random() * 0.3, 0.12);
+      // ConeGeometry is centered: bury its bottom, regardless of random height.
+      dummy.position.set(gx, gy + dummy.scale.y * 0.5 - 0.03, gz);
       dummy.updateMatrix();
       grassPoints.push(dummy.matrix.clone());
     }
@@ -502,6 +503,7 @@ export class RegionalWorldSystem implements ISystem {
       this.materials.get("grass")!,
       grassPoints.length,
     );
+    grass.name = "RegionalMeadowGrass";
     grassPoints.forEach((m, i) => grass.setMatrixAt(i, m));
     grass.userData.fullCount = grassPoints.length;
     grass.count = Math.ceil(

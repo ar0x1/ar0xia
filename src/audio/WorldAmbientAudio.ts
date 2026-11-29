@@ -189,7 +189,7 @@ export class WorldAmbientAudio {
         Math.hypot(x - waterfallX, z + (northern ? 600 : 152)),
         80,
       ),
-      rain: weather.rain,
+      rain: 0, // Rain is removed, including when an old caller supplies a wet snapshot.
       settlement:
         base["settlement-ambience"] *
         (0.2 + daylight * 0.8) *

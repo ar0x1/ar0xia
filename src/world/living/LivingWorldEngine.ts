@@ -288,6 +288,7 @@ export class LivingWorldEngine implements ISystem {
     this.weather.current = { ...s.weather.current };
     this.weather.remainingSec = s.weather.remainingSec;
     this.weather.seed = s.weather.seed;
+    this.weather.removeRain();
     this.actors.restore(s.actors);
     this.events.records = s.events.map((e) => ({ ...e }));
     // Saved activation is historical; proximity is recomputed before live resources are loaded.
