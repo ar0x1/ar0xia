@@ -14,6 +14,24 @@ export interface AnimationStateDescriptor {
 
 export const DEFAULT_ANIMATION_STATE_TABLE: readonly AnimationStateDescriptor[] = [
   {
+    stateId: 'crouch-idle',
+    clipAliases: ['CrouchIdle'],
+    loop: true,
+    crossFadeSec: 0.18,
+    referenceSpeedMps: 0,
+    minTimeScale: 1,
+    maxTimeScale: 1,
+  },
+  {
+    stateId: 'crouch-walk',
+    clipAliases: ['CrouchWalk'],
+    loop: true,
+    crossFadeSec: 0.16,
+    referenceSpeedMps: 1.4,
+    minTimeScale: 0.6,
+    maxTimeScale: 1.5,
+  },
+  {
     stateId: 'idle',
     clipAliases: ['Idle', 'idle', 'Stand', 'BreathingIdle'],
     loop: true,
@@ -313,6 +331,7 @@ export class CharacterAnimationController {
     if (this.activeOverrideAction) {
       // If controller returned to a standard grounded/airborne locomotion state, hand off smoothly
       const isLocomotionState =
+        targetState === 'crouch-idle' || targetState === 'crouch-walk' ||
         targetState === 'idle' ||
         targetState === 'walk' ||
         targetState === 'run' ||

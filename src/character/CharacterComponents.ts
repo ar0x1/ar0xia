@@ -3,6 +3,7 @@ import type { CharacterActionStateId } from './CharacterStates';
 
 export interface CharacterMovementConfig {
   readonly walkSpeedMps: number;
+  readonly crouchSpeedMps: number;
   readonly runSpeedMps: number;
   readonly sprintSpeedMps: number;
   readonly groundAccelerationMps2: number;
@@ -23,6 +24,7 @@ export interface CharacterMovementConfig {
 
 export const DEFAULT_CHARACTER_MOVEMENT_CONFIG: CharacterMovementConfig = {
   walkSpeedMps: 2.4,
+  crouchSpeedMps: 1.6,
   runSpeedMps: 5.8,
   sprintSpeedMps: 8.8,
   groundAccelerationMps2: 30.0,
@@ -65,6 +67,7 @@ export interface CharacterStateData {
   previousState: CharacterActionStateId;
   stateElapsedSec: number;
   grounded: boolean;
+  crouched: boolean;
   velX: number;
   velY: number;
   velZ: number;
@@ -93,4 +96,6 @@ export const CharacterStateComponent = defineComponent<CharacterStateData>(
 export interface CameraFollowTarget {
   getInterpolatedFootPosition(out: { x: number; y: number; z: number }): void;
   isGrounded(): boolean;
+  /** Optional stance signal; other camera targets remain compatible. */
+  isCrouched?(): boolean;
 }

@@ -144,7 +144,7 @@ export function SettingsScreen(c: ScreenContext): Screen {
         ),
         toggle("Invert camera Y", "invertY"),
         toggle("Hold lock-on instead of toggle", "lockHold"),
-        toggle("Hold walk key C instead of toggle", "walkHold"),
+        toggle("Hold walk-toggle key (CapsLock by default)", "walkHold"),
         node(
           "p",
           "menu-muted",

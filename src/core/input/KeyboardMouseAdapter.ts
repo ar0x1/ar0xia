@@ -20,7 +20,7 @@ export interface KeyboardMouseAdapterOptions {
  * - Centralized configurable action keybindings (`setKeyBindings`)
  * - Click-to-Pointer-Lock for natural 360° action-RPG mouse camera rotation,
  *   plus seamless drag-to-orbit fallback when pointer is unlocked
- * - Hold-to-Walk (`Alt` / `Z`) and Toggle-Walk (`C`) modifier support
+ * - Hold-to-Walk (`Alt` / `Z`) and Toggle-Walk (`CapsLock`) and hold-to-crouch (`C`) modifier support
  * - Guaranteed state release on `blur` / `visibilitychange` so movement never sticks
  */
 export class KeyboardMouseAdapter implements IInputAdapter {
@@ -414,6 +414,7 @@ export class KeyboardMouseAdapter implements IInputAdapter {
       out.lookDeltaY += this.accumLookY * (this.invertY ? -1 : 1);
       out.zoomDelta += this.accumWheel;
 
+      if (this.anyDown(this.bindings.crouch)) out.crouchHeld = true;
       const sprintDown = this.anyDown(this.bindings.sprint);
       if (sprintDown) {
         out.sprintHeld = true;

@@ -116,13 +116,19 @@ export function validateSettings(raw: unknown): MenuSettings {
         codes.every(
           (x: unknown) =>
             typeof x === "string" &&
-            /^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Tab|Shift(Left|Right)|Alt(Left|Right)|Control(Left|Right)|Mouse[0-2])$/.test(
+            /^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Tab|CapsLock|Shift(Left|Right)|Alt(Left|Right)|Control(Left|Right)|Mouse[0-2])$/.test(
               x,
             ),
         )
       )
         Object.assign(out.bindings, { [key]: [...new Set(codes)] });
     }
+  }
+  // Old settings used C for walk-toggle. Migrate only that legacy default,
+  // retaining every unrelated custom binding and preference.
+  if (v.bindings && typeof v.bindings === "object" && !("crouch" in v.bindings)) {
+    if (out.bindings.walkToggle.length === 1 && out.bindings.walkToggle[0] === "KeyC")
+      Object.assign(out.bindings, { walkToggle: [...DEFAULT_KEY_BINDINGS.walkToggle] });
   }
   const assigned = new Set<string>();
   for (const codes of Object.values(out.bindings))

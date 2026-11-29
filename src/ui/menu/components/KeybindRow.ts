@@ -26,7 +26,7 @@ export function KeybindRow(
         if (e instanceof KeyboardEvent && e.code === "Escape") return;
         const code = e instanceof KeyboardEvent ? e.code : `Mouse${e.button}`;
         if (
-          !/^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Tab|Shift(Left|Right)|Alt(Left|Right)|Control(Left|Right)|Mouse[0-2])$/.test(
+          !/^(Key[A-Z]|Digit[0-9]|Arrow(Up|Down|Left|Right)|Space|Tab|CapsLock|Shift(Left|Right)|Alt(Left|Right)|Control(Left|Right)|Mouse[0-2])$/.test(
             code,
           ) ||
           [

@@ -8,12 +8,12 @@ describe('M3 Configurable Input Mappings & Focus-Loss Safety', () => {
     const km = new KeyboardMouseAdapter();
     manager.registerAdapter(km);
 
-    // 1. Toggle Walk mode with KeyC
-    km.simulateKeyDown('KeyC');
+    // 1. Toggle Walk mode with CapsLock
+    km.simulateKeyDown('CapsLock');
     km.simulateKeyDown('KeyW');
     const snap1 = manager.pollFrame();
     expect(snap1.walkModifierActive).toBe(true);
-    km.simulateKeyUp('KeyC');
+    km.simulateKeyUp('CapsLock');
 
     // Walk stays toggled on next frame
     const snap2 = manager.pollFrame();

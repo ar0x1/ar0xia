@@ -36,6 +36,8 @@ describe("Sasha textured animated character import", () => {
       ).toHaveLength(1);
     for (const name of [
       "Idle",
+      "CrouchIdle",
+      "CrouchWalk",
       "Walk",
       "Run",
       "Sprint",

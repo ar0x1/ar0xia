@@ -13,6 +13,7 @@ export interface KeyBindingsConfig {
   readonly moveRight: readonly string[];
   readonly walkHold: readonly string[];
   readonly walkToggle: readonly string[];
+  readonly crouch: readonly string[];
   readonly sprint: readonly string[];
   readonly jump: readonly string[];
   readonly interact: readonly string[];
@@ -31,7 +32,8 @@ export const DEFAULT_KEY_BINDINGS: KeyBindingsConfig = {
   moveLeft: ["KeyA", "ArrowLeft"],
   moveRight: ["KeyD", "ArrowRight"],
   walkHold: ["AltLeft", "AltRight", "KeyZ"],
-  walkToggle: ["KeyC"],
+  walkToggle: ["CapsLock"],
+  crouch: ["KeyC"],
   sprint: ["ShiftLeft", "ShiftRight"],
   jump: ["Space"],
   interact: ["KeyF"],
@@ -63,8 +65,9 @@ export interface MutableInputSnapshot {
   pointerX: number;
   /** Pointer Y in viewport CSS pixels. */
   pointerY: number;
-  /** True when walk modifier is held (Alt/Z) or walk-mode toggle (C) is active. */
+  /** True when walk modifier is held (Alt/Z) or walk-mode toggle (CapsLock) is active. */
   walkModifierActive: boolean;
+  crouchHeld: boolean;
   sprintHeld: boolean;
   jumpHeld: boolean;
   jumpJustPressed: boolean;
@@ -106,6 +109,7 @@ export function createEmptyInputSnapshot(): MutableInputSnapshot {
     pointerX: 0,
     pointerY: 0,
     walkModifierActive: false,
+    crouchHeld: false,
     sprintHeld: false,
     jumpHeld: false,
     jumpJustPressed: false,
@@ -146,6 +150,7 @@ export function resetFrameInputSnapshot(
   target.zoomDelta = 0;
   target.fovStepDelta = 0;
   target.walkModifierActive = false;
+  target.crouchHeld = false;
   target.sprintHeld = false;
   target.jumpHeld = false;
   target.jumpJustPressed = false;

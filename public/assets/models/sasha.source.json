@@ -30,8 +30,8 @@
   ],
   "runtime": {
     "file": "public/assets/models/sasha.glb",
-    "bytes": 7756340,
-    "sha256": "9a08b65230e1bdd1d57b6317cfa59f4843c94129caddd2bd404c0afb151170ec"
+    "bytes": 8086796,
+    "sha256": "2a1a4ce8f9a8dd40cd6990b76c9a41101a5b3c8ea439e5c1c4d99e02c34c32c2"
   },
   "animationSource": {
     "author": "Quaternius",
@@ -65,6 +65,18 @@
         "name": "Idle",
         "source": "Sword_Idle",
         "duration": 1.6666666269302368,
+        "tracks": 53
+      },
+      {
+        "name": "CrouchIdle",
+        "source": "Crouch_Idle_Loop",
+        "duration": 2.9166667461395264,
+        "tracks": 53
+      },
+      {
+        "name": "CrouchWalk",
+        "source": "Crouch_Fwd_Loop",
+        "duration": 2,
         "tracks": 53
       },
       {

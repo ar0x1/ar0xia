@@ -2,6 +2,8 @@
  * Core M3 locomotion states (§4 Character Movement).
  */
 export type LocomotionStateId =
+  | 'crouch-idle'
+  | 'crouch-walk'
   | 'idle'
   | 'walk'
   | 'run'
@@ -38,6 +40,14 @@ export interface CharacterStateMetadata {
 export const CHARACTER_STATE_METADATA: Readonly<
   Record<CharacterActionStateId, CharacterStateMetadata>
 > = {
+  'crouch-idle': {
+    id: 'crouch-idle', label: 'Crouching', category: 'grounded',
+    allowsStandardMovement: true, allowsJump: false,
+  },
+  'crouch-walk': {
+    id: 'crouch-walk', label: 'Crouch walking', category: 'grounded',
+    allowsStandardMovement: true, allowsJump: false,
+  },
   idle: {
     id: 'idle',
     label: 'Idle',

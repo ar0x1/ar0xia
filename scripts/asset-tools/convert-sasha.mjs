@@ -219,6 +219,8 @@ export async function convertSasha() {
     hips.getWorldPosition(new T.Vector3()).y / sourceRest.get("DEF-hips").p.y;
   const specifications = [
     ["Idle", "Sword_Idle"],
+    ["CrouchIdle", "Crouch_Idle_Loop"],
+    ["CrouchWalk", "Crouch_Fwd_Loop"],
     ["Walk", "Walk_Loop"],
     ["Run", "Jog_Fwd_Loop"],
     ["Sprint", "Sprint_Loop"],
@@ -319,7 +321,7 @@ export async function convertSasha() {
       }
     }
     // Exact seam for continuously looped gaits and idles.
-    if (["Idle", "Walk", "Run", "Sprint", "Airborne", "Swim"].includes(name)) {
+    if (["Idle", "Walk", "Run", "Sprint", "Airborne", "Swim", "CrouchIdle", "CrouchWalk"].includes(name)) {
       for (const values of quats.values())
         values.splice(values.length - 4, 4, ...values.slice(0, 4));
       positions.splice(positions.length - 3, 3, ...positions.slice(0, 3));
