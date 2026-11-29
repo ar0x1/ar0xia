@@ -1,0 +1,58 @@
+{
+  "sourceUrl": "https://github.com/ar0x1/ar0x-assets/blob/main/3D%20models/Dark%2Bnight%2Bsamurai-fbx.fbx",
+  "sourceGitBlob": "0ef926893662476ff3e27e68725fcfb945774c31",
+  "sourceFile": "assets/source/dark-night-samurai/source.fbx",
+  "sourceSha256": "378dfd1081b4bbfa9b5c84ea03dfefebc73b06e2fe49cf63a2f65083cd0bc379",
+  "runtimeFile": "public/assets/models/dark-night-samurai.glb",
+  "runtimeBytes": 556680,
+  "runtimeSha256": "9b0f57334db22e64135923b30019a5c0383f4476818ebc122cb708194ab7ff62",
+  "conversion": {
+    "sourceGripY": 44,
+    "sourceScale": 0.0024193583994589346,
+    "lengthMeters": 1.12,
+    "surfaces": [
+      {
+        "name": "Samurai_Dark_red",
+        "triangles": 480,
+        "map": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Samurai_Blade",
+        "triangles": 1034,
+        "map": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Samurai_Crystal",
+        "triangles": 1048,
+        "map": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Samurai_Bloom_sword",
+        "triangles": 165,
+        "map": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "Samurai_Mid",
+        "triangles": 2493,
+        "map": [
+          512,
+          512
+        ]
+      }
+    ]
+  },
+  "modifications": "User-selected sword only; retain all five embedded albedo textures, normalize to 1.12m, origin at grip y=44 source units, consolidate surfaces by material. No source vertex colors on top of painted maps. Weapon socket rotates +Y to +Z.",
+  "license": "User-selected asset; distribution rights not independently verified. Confirm before public/commercial release."
+}

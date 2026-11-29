@@ -36,7 +36,7 @@ export function CreditsScreen(c: ScreenContext): Screen {
     node(
       "p",
       "",
-      "Azure Dragon Katana · user-supplied GLB\nar0x1/ar0x-assets on GitHub",
+      "Dark Night Samurai · user-selected textured FBX\nar0x1/ar0x-assets on GitHub",
     ),
     node("h2", "", "For every road still waiting."),
     node("p", "", "Thank you for returning to the light."),

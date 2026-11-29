@@ -56,6 +56,10 @@ export const ENVIRONMENT_ASSET_MANIFEST = {
       id: "char:gltf:wayfarer-prototype",
       url: "./assets/models/ar0xia-wayfarer-prototype.glb",
     },
+    darkNightSamurai: {
+      id: "combat:gltf:dark-night-samurai",
+      url: "./assets/models/dark-night-samurai.glb",
+    },
     azureDragonKatana: {
       id: "combat:gltf:azure-dragon-katana",
       url: "./assets/models/azure-dragon-katana.glb",

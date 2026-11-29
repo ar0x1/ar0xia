@@ -83,11 +83,11 @@ export const ITEMS: Readonly<Record<string, ItemDefinition>> =
         },
         {
           id: "blade",
-          name: "Azure Dragon Katana",
+          name: "Dark Night Samurai",
           category: "equipment",
           icon: "†",
           description:
-            "A blue-and-silver katana fitted to your right-hand grip. Uses the existing sword moves and starting attack bonus.",
+            "A dark red samurai sword fitted to your right-hand grip. Uses the existing sword moves and starting attack bonus.",
           stack: 1,
           slot: "weapon",
           stats: { attack: 6 },

@@ -3,6 +3,7 @@ import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { AssetHandle, AssetManager } from '../../assets/AssetManager';
 import {
   ENVIRONMENT_ASSET_MANIFEST,
+  disposeInstanceHierarchy,
   type EnvironmentAssetPipeline,
 } from '../../assets/EnvironmentAssetPipeline';
 import type { AttackMoveDefinition } from './CombatTypes';
@@ -207,6 +208,22 @@ export const AZURE_DRAGON_KATANA_WEAPON: WeaponDefinition = {
   },
 };
 
+/** User-selected, embedded-texture sword. Offline origin is the handle center;
+ * +Y blade direction is mapped to the existing normalized palm socket's +Z. */
+export const DARK_NIGHT_SAMURAI_WEAPON: WeaponDefinition = {
+  ...AETHER_ASTRAL_BLADE_WEAPON,
+  id: 'wpn:dark-night-samurai',
+  displayName: 'Dark Night Samurai',
+  modelAssetId: ENVIRONMENT_ASSET_MANIFEST.models.darkNightSamurai.id,
+  modelUrl: ENVIRONMENT_ASSET_MANIFEST.models.darkNightSamurai.url,
+  preserveModelMaterials: true,
+  modelTransform: {
+    position: [0, 0, 0],
+    rotation: [Math.PI / 2, 0, 0],
+    scale: 1,
+  },
+};
+
 /**
  * Enemy Melee Weapon Definition for the Hollow Aether Construct.
  */
@@ -323,6 +340,7 @@ export class WeaponVisualAttachment {
   public unequip(): void {
     this.equipRevision++;
     this.socketGroup.removeFromParent();
+    for (const child of this.socketGroup.children) disposeInstanceHierarchy(child);
     this.socketGroup.clear();
     this.gltfHandle?.release();
     this.gltfHandle = null;
