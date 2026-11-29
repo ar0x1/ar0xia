@@ -9,6 +9,9 @@ const tools = createRequire(
   ),
   { chromium } = tools("playwright"),
   bin = tools("@sparticuz/chromium").default;
+const verificationDir =
+  process.env.M9_VERIFICATION_DIR || "docs/M9-verification";
+fs.mkdirSync(verificationDir, { recursive: true });
 (async () => {
   const browser = await chromium.launch({
     executablePath: await bin.executablePath(),
@@ -33,6 +36,7 @@ const tools = createRequire(
     process.env.M9_URL ||
       "http://127.0.0.1:5173/?backend=webgl2&preset=low&debug=0",
   );
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},
@@ -111,7 +115,7 @@ const tools = createRequire(
       [x, z, tx, tz, elevation],
     );
     await page.screenshot({
-      path: `docs/M9-verification/${name}.png`,
+      path: `${verificationDir}/${name}.png`,
       timeout: 90000,
     });
   };
@@ -137,7 +141,7 @@ const tools = createRequire(
     report.checks[name] = await snap();
   }
   fs.writeFileSync(
-    "docs/M9-verification/browser-partial.json",
+    `${verificationDir}/browser-partial.json`,
     JSON.stringify(report, null, 2),
   );
   // Dialogue is reached by actual F, objectives by actual F at world locations.
@@ -243,7 +247,7 @@ const tools = createRequire(
       [quest, side],
     );
     fs.writeFileSync(
-      "docs/M9-verification/browser-partial.json",
+      `${verificationDir}/browser-partial.json`,
       JSON.stringify(report, null, 2),
     );
     console.log(quest, JSON.stringify(report.checks[quest]));
@@ -328,7 +332,7 @@ const tools = createRequire(
   await page
     .getByRole("button", { name: "Entire waterline", exact: true })
     .click();
-  await page.screenshot({ path: "docs/M9-verification/world-map.png" });
+  await page.screenshot({ path: `${verificationDir}/world-map.png` });
   report.checks.map = await page.locator(".rpg-map").getAttribute("viewBox");
   await page.keyboard.press("Escape");
   await page.evaluate(async () => {
@@ -339,6 +343,7 @@ const tools = createRequire(
   });
   report.checks.beforeReload = await snap();
   await page.reload();
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},
@@ -389,6 +394,7 @@ const tools = createRequire(
     process.env.M9_URL ||
       "http://127.0.0.1:5173/?backend=webgl2&preset=low&debug=0",
   );
+  await require("./menu-test-entry.cjs").enterJourney(cancelling);
   await cancelling.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},
@@ -409,7 +415,7 @@ const tools = createRequire(
       "Shutdown during pending region source load failed " + errors.join(";"),
     );
   fs.writeFileSync(
-    "docs/M9-verification/browser.json",
+    `${verificationDir}/browser.json`,
     JSON.stringify(report, null, 2),
   );
   await browser.close();

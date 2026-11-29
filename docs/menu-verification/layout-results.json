@@ -1,0 +1,45 @@
+{
+  "environment": "Software Chromium; CSS layout checks are not hardware/mobile certification",
+  "errors": [],
+  "layouts": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "menuRoots": 1,
+      "menuWidth": 1280
+    },
+    {
+      "width": 2560,
+      "height": 1080,
+      "scrollWidth": 2560,
+      "menuRoots": 1,
+      "menuWidth": 2560
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "scrollWidth": 3840,
+      "menuRoots": 1,
+      "menuWidth": 3840
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "menuRoots": 1,
+      "menuWidth": 390
+    }
+  ],
+  "reducedMotion": {
+    "motes": "none",
+    "emblem": "none"
+  },
+  "simulatedGamepadGlyphs": true,
+  "paletteContrast": {
+    "panelMuted": 9.025908915418444,
+    "asideLore": 7.281093851932689,
+    "smallGoldLabel": 8.063651606668707
+  },
+  "passed": true
+}

@@ -20,6 +20,7 @@ const { chromium } = tools("playwright"),
     errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto("http://127.0.0.1:5173/?backend=webgl2&preset=low&debug=0");
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},

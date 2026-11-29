@@ -54,6 +54,7 @@ const { chromium } = tools("playwright"),
   );
   const expectedFailureErrors = errors.splice(0);
   await p.getByRole("button", { name: "Reload game", exact: true }).click();
+  await require("./menu-test-entry.cjs").enterJourney(p);
   await p.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},
@@ -61,8 +62,13 @@ const { chromium } = tools("playwright"),
   );
   await p.evaluate(() => window.__AR0XIA_RUNTIME__.app.pause());
   const progress = await p.evaluate(() => window._bootProgress);
-  if (progress.some((v, i) => i && v < progress[i - 1]))
-    throw Error("Progress went backwards");
+  // Current boot reports individual asset byte progress, not a fabricated global percentage.
+  if (
+    !progress.length ||
+    progress.some((v) => !Number.isFinite(v) || v < 0 || v > 100) ||
+    progress.at(-1) !== 100
+  )
+    throw Error("Invalid per-asset progress or missing real boot completion");
   if (errors.length) throw Error("Healthy retry errors: " + errors.join("\n"));
   const result = {
     rendererFailure: {
@@ -88,6 +94,7 @@ const { chromium } = tools("playwright"),
   await assetPage.goto(
     "http://127.0.0.1:5173/?backend=webgl2&preset=low&debug=0",
   );
+  await require("./menu-test-entry.cjs").enterJourney(assetPage);
   await assetPage.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},

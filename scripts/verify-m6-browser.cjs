@@ -35,6 +35,7 @@ fs.mkdirSync(root, { recursive: true });
     process.env.M6_PREVIEW_URL ||
       'http://127.0.0.1:5173/?backend=webgl2&debug=0&preset=low',
   );
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () =>
       window.__AR0XIA_DEV__ &&
@@ -232,6 +233,7 @@ fs.mkdirSync(root, { recursive: true });
     window.__AR0XIA_DEV__.living.snapshot(),
   );
   await page.reload();
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () =>
       window.__AR0XIA_DEV__ &&

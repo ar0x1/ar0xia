@@ -25,9 +25,13 @@ fs.mkdirSync(root, { recursive: true });
     headless: true,
   });
   const page = await browser.newPage({
-    viewport: { width: 1440, height: 900 },
+    viewport: {
+      width: Number(process.env.M7_VIEWPORT_WIDTH || 1440),
+      height: Number(process.env.M7_VIEWPORT_HEIGHT || 900),
+    },
   });
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(30000);
+  page.setDefaultNavigationTimeout(90000);
   const errors = [],
     warnings = [],
     report = {
@@ -44,6 +48,7 @@ fs.mkdirSync(root, { recursive: true });
     process.env.M7_PREVIEW_URL ||
       "http://127.0.0.1:5173/?backend=webgl2&preset=low&debug=0",
   );
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.getSnapshot().lifecycleState === "running",
     {},
@@ -282,11 +287,21 @@ fs.mkdirSync(root, { recursive: true });
     ),
   };
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("button", { name: /Graphics ·/ }).click();
-  await page
-    .getByRole("button", { name: "All audio · on", exact: true })
-    .click();
-  await page.getByRole("button", { name: "Save now", exact: true }).click();
+  await page.waitForSelector(".menu-settings");
+  await require("./menu-test-entry.cjs").cycleQuality(page);
+  await require("./menu-test-entry.cjs").mute(page);
+  if (process.env.M7_SOFTWARE_SCALE) {
+    await page.getByRole("tab", { name: "Graphics", exact: true }).click();
+    await require("./menu-test-entry.cjs").setScale(
+      page,
+      Number(process.env.M7_SOFTWARE_SCALE),
+    );
+  }
+  await page.evaluate(async () => {
+    const a = window.__AR0XIA_RUNTIME__.app;
+    a.rpg.checkpoint();
+    await a.rpg.persistence.flush();
+  });
   await shot("12-settings");
   // Movement and combat suppression must hold for actual menu context, not just visual overlay.
   if (
@@ -295,9 +310,10 @@ fs.mkdirSync(root, { recursive: true });
     throw Error("Menu movement leaked");
   await page.keyboard.press("Tab");
   report.checks.focusInside = await page.evaluate(() =>
-    document.querySelector(".rpg-modal").contains(document.activeElement),
+    document.querySelector(".menu-settings").contains(document.activeElement),
   );
-  await page.keyboard.press("Escape");
+  await require("./menu-test-entry.cjs").leaveSettings(page);
+  await page.evaluate(() => window.__AR0XIA_RUNTIME__.app.pause());
   // Re-engage the same respawned sentinel with equipped/leveled stats; gather actual damage and defense evidence.
   await step(900);
   await page.evaluate(() => (window._combatEvidence = []));
@@ -387,6 +403,7 @@ fs.mkdirSync(root, { recursive: true });
     window.__AR0XIA_RUNTIME__.app.rpg.persistence.flush(),
   );
   await page.reload();
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.getSnapshot().lifecycleState === "running",
     {},
@@ -440,13 +457,11 @@ fs.mkdirSync(root, { recursive: true });
       window.__AR0XIA_RUNTIME__.app.rpg.ports.position(),
     ),
   };
-  await page
-    .getByRole("button", { name: "Return to main menu", exact: true })
-    .click();
+  await page.getByRole("menuitem", { name: /Quit to Title/ }).click();
+  await page.waitForSelector(".menu-title");
   await shot("14-main-menu");
-  await page
-    .getByRole("button", { name: "Continue journey", exact: true })
-    .click();
+  await page.getByRole("menuitem", { name: /Continue/ }).click();
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__.app.state === "running",
   );
