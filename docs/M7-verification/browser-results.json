@@ -1,0 +1,1367 @@
+{
+  "backend": "Chromium WebGL2 / SwiftShader Low. Deterministic fixed-step harness; navigation teleports; genuine keyboard interactions and combat, no quest/progress/HP assignments.",
+  "checks": {
+    "accepted": {
+      "schemaVersion": 1,
+      "inventory": [
+        {
+          "id": "blade",
+          "quantity": 1
+        },
+        {
+          "id": "dew",
+          "quantity": 3
+        }
+      ],
+      "equipment": {
+        "weapon": "blade"
+      },
+      "xp": 0,
+      "quests": {
+        "unsent": {
+          "status": "active",
+          "progress": {
+            "promise": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Accept Mira’s survey: 1/1"
+          ]
+        }
+      },
+      "pinned": "unsent",
+      "claimed": [],
+      "discoveries": [],
+      "choices": {},
+      "position": null
+    },
+    "reachedCrossing": {
+      "status": "active",
+      "progress": {
+        "promise": 1,
+        "crossing": 1
+      },
+      "history": [
+        "Survey accepted",
+        "Accept Mira’s survey: 1/1",
+        "Reach the Sunbreeze crossing: 1/1"
+      ]
+    },
+    "combat": {
+      "events": [
+        {
+          "attackerEntityId": 4,
+          "targetEntityId": 9,
+          "targetFaction": "enemy",
+          "moveId": "sword-heavy-cleave",
+          "isHeavy": true,
+          "amount": 54,
+          "remainingHealth": 116,
+          "maxHealth": 170,
+          "hitX": 95.31968397192713,
+          "hitY": 13.448207598011207,
+          "hitZ": -30.791069210862098,
+          "dirX": 0.007729919728170023,
+          "dirZ": -0.9999701237242021,
+          "causedStagger": true,
+          "causedDefeat": false
+        },
+        {
+          "attackerEntityId": 9,
+          "targetEntityId": 4,
+          "targetFaction": "player",
+          "moveId": "construct-glaive-slash",
+          "isHeavy": false,
+          "amount": 22,
+          "remainingHealth": 119,
+          "maxHealth": 240,
+          "hitX": 95.305851393743,
+          "hitY": 13.257172191794286,
+          "hitZ": -29.59570074810796,
+          "dirX": -0.001516582921413475,
+          "dirZ": 0.9999988499874599,
+          "causedStagger": false,
+          "causedDefeat": false
+        },
+        {
+          "attackerEntityId": 4,
+          "targetEntityId": 9,
+          "targetFaction": "enemy",
+          "moveId": "sword-heavy-cleave",
+          "isHeavy": true,
+          "amount": 54,
+          "remainingHealth": 62,
+          "maxHealth": 170,
+          "hitX": 95.29637534519588,
+          "hitY": 13.457523125310102,
+          "hitZ": -31.0394052652293,
+          "dirX": 0.0125622886951984,
+          "dirZ": -0.9999210913380808,
+          "causedStagger": true,
+          "causedDefeat": false
+        },
+        {
+          "attackerEntityId": 9,
+          "targetEntityId": 4,
+          "targetFaction": "player",
+          "moveId": "construct-glaive-slash",
+          "isHeavy": false,
+          "amount": 22,
+          "remainingHealth": 97,
+          "maxHealth": 240,
+          "hitX": 95.2840339179172,
+          "hitY": 13.266876783457025,
+          "hitZ": -29.748021551438264,
+          "dirX": -0.00042491314764519204,
+          "dirZ": 0.9999999097244044,
+          "causedStagger": true,
+          "causedDefeat": false
+        },
+        {
+          "attackerEntityId": 4,
+          "targetEntityId": 9,
+          "targetFaction": "enemy",
+          "moveId": "sword-heavy-cleave",
+          "isHeavy": true,
+          "amount": 54,
+          "remainingHealth": 8,
+          "maxHealth": 170,
+          "hitX": 95.16785444697598,
+          "hitY": 13.425512648826837,
+          "hitZ": -30.85328986615874,
+          "dirX": -0.22545332003446844,
+          "dirZ": -0.9742539712443751,
+          "causedStagger": true,
+          "causedDefeat": false
+        },
+        {
+          "attackerEntityId": 4,
+          "targetEntityId": 9,
+          "targetFaction": "enemy",
+          "moveId": "sword-heavy-cleave",
+          "isHeavy": true,
+          "amount": 54,
+          "remainingHealth": 0,
+          "maxHealth": 170,
+          "hitX": 94.4940615232058,
+          "hitY": 13.39736442907349,
+          "hitZ": -31.334199597310054,
+          "dirX": -0.033793303695602926,
+          "dirZ": -0.9994288432026249,
+          "causedStagger": false,
+          "causedDefeat": true
+        }
+      ],
+      "quest": {
+        "status": "active",
+        "progress": {
+          "promise": 1,
+          "crossing": 1,
+          "sentinel": 1
+        },
+        "history": [
+          "Survey accepted",
+          "Accept Mira’s survey: 1/1",
+          "Reach the Sunbreeze crossing: 1/1",
+          "Still a Hollow construct: 1/1"
+        ]
+      },
+      "telemetry": {
+        "combatPhase": "idle",
+        "activeMoveLabel": "Ready",
+        "comboStage": 0,
+        "comboHitCounter": 4,
+        "currentHealth": 97,
+        "maxHealth": 240,
+        "dodgeChargesAvailable": 2,
+        "maxDodgeCharges": 2,
+        "dodgeCooldownRemainingSec": 0,
+        "equippedWeaponName": "Wayfarer blade"
+      }
+    },
+    "artifact": {
+      "schemaVersion": 1,
+      "inventory": [
+        {
+          "id": "blade",
+          "quantity": 1
+        },
+        {
+          "id": "dew",
+          "quantity": 3
+        },
+        {
+          "id": "alloy",
+          "quantity": 2
+        },
+        {
+          "id": "chime",
+          "quantity": 1
+        },
+        {
+          "id": "seed",
+          "quantity": 1
+        }
+      ],
+      "equipment": {
+        "weapon": "blade"
+      },
+      "xp": 80,
+      "quests": {
+        "unsent": {
+          "status": "ready",
+          "progress": {
+            "promise": 1,
+            "crossing": 1,
+            "sentinel": 1,
+            "terminal": 1,
+            "memory": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Accept Mira’s survey: 1/1",
+            "Reach the Sunbreeze crossing: 1/1",
+            "Still a Hollow construct: 1/1",
+            "Read the Helios terminal [F]: 1/1",
+            "Recover the Unsent Seed: 1/1",
+            "All objectives fulfilled"
+          ]
+        }
+      },
+      "pinned": "unsent",
+      "claimed": [
+        "enemy:helios-ramp-sentinel",
+        "discovery:landmark-helios-terminal",
+        "artifact:seed"
+      ],
+      "discoveries": [
+        "landmark-helios-terminal"
+      ],
+      "choices": {},
+      "position": null
+    },
+    "rewarded": {
+      "schemaVersion": 1,
+      "inventory": [
+        {
+          "id": "blade",
+          "quantity": 1
+        },
+        {
+          "id": "dew",
+          "quantity": 5
+        },
+        {
+          "id": "alloy",
+          "quantity": 2
+        },
+        {
+          "id": "chime",
+          "quantity": 1
+        },
+        {
+          "id": "seed",
+          "quantity": 1
+        },
+        {
+          "id": "needle",
+          "quantity": 1
+        },
+        {
+          "id": "hood",
+          "quantity": 1
+        },
+        {
+          "id": "letter",
+          "quantity": 1
+        }
+      ],
+      "equipment": {
+        "weapon": "blade"
+      },
+      "xp": 260,
+      "quests": {
+        "unsent": {
+          "status": "completed",
+          "progress": {
+            "promise": 1,
+            "crossing": 1,
+            "sentinel": 1,
+            "terminal": 1,
+            "memory": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Accept Mira’s survey: 1/1",
+            "Reach the Sunbreeze crossing: 1/1",
+            "Still a Hollow construct: 1/1",
+            "Read the Helios terminal [F]: 1/1",
+            "Recover the Unsent Seed: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "atlas": {
+          "status": "active",
+          "progress": {
+            "places": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Attune three distinct basin landmarks: 1/3"
+          ]
+        },
+        "circle": {
+          "status": "active",
+          "progress": {},
+          "history": [
+            "Survey accepted"
+          ]
+        }
+      },
+      "pinned": "circle",
+      "claimed": [
+        "enemy:helios-ramp-sentinel",
+        "discovery:landmark-helios-terminal",
+        "artifact:seed",
+        "quest:unsent"
+      ],
+      "discoveries": [
+        "landmark-helios-terminal"
+      ],
+      "choices": {
+        "message": "share"
+      },
+      "position": null
+    },
+    "sideQuest": {
+      "schemaVersion": 1,
+      "inventory": [
+        {
+          "id": "blade",
+          "quantity": 1
+        },
+        {
+          "id": "dew",
+          "quantity": 5
+        },
+        {
+          "id": "alloy",
+          "quantity": 2
+        },
+        {
+          "id": "chime",
+          "quantity": 2
+        },
+        {
+          "id": "seed",
+          "quantity": 1
+        },
+        {
+          "id": "needle",
+          "quantity": 1
+        },
+        {
+          "id": "hood",
+          "quantity": 1
+        },
+        {
+          "id": "letter",
+          "quantity": 1
+        },
+        {
+          "id": "coat",
+          "quantity": 1
+        }
+      ],
+      "equipment": {
+        "weapon": "blade"
+      },
+      "xp": 340,
+      "quests": {
+        "unsent": {
+          "status": "completed",
+          "progress": {
+            "promise": 1,
+            "crossing": 1,
+            "sentinel": 1,
+            "terminal": 1,
+            "memory": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Accept Mira’s survey: 1/1",
+            "Reach the Sunbreeze crossing: 1/1",
+            "Still a Hollow construct: 1/1",
+            "Read the Helios terminal [F]: 1/1",
+            "Recover the Unsent Seed: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "atlas": {
+          "status": "active",
+          "progress": {
+            "places": 2
+          },
+          "history": [
+            "Survey accepted",
+            "Attune three distinct basin landmarks: 1/3",
+            "Attune three distinct basin landmarks: 2/3"
+          ]
+        },
+        "circle": {
+          "status": "active",
+          "progress": {},
+          "history": [
+            "Survey accepted"
+          ]
+        },
+        "well": {
+          "status": "completed",
+          "progress": {
+            "listen": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Listen at the Windchime well [F]: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        }
+      },
+      "pinned": "well",
+      "claimed": [
+        "enemy:helios-ramp-sentinel",
+        "discovery:landmark-helios-terminal",
+        "artifact:seed",
+        "quest:unsent",
+        "discovery:landmark-windchime-well",
+        "quest:well"
+      ],
+      "discoveries": [
+        "landmark-helios-terminal",
+        "landmark-windchime-well"
+      ],
+      "choices": {
+        "message": "share"
+      },
+      "position": null
+    },
+    "equipment": {
+      "state": {
+        "schemaVersion": 1,
+        "inventory": [
+          {
+            "id": "blade",
+            "quantity": 1
+          },
+          {
+            "id": "dew",
+            "quantity": 5
+          },
+          {
+            "id": "alloy",
+            "quantity": 2
+          },
+          {
+            "id": "chime",
+            "quantity": 2
+          },
+          {
+            "id": "seed",
+            "quantity": 1
+          },
+          {
+            "id": "needle",
+            "quantity": 1
+          },
+          {
+            "id": "hood",
+            "quantity": 1
+          },
+          {
+            "id": "letter",
+            "quantity": 1
+          },
+          {
+            "id": "coat",
+            "quantity": 1
+          }
+        ],
+        "equipment": {
+          "weapon": "needle",
+          "head": "hood",
+          "body": "coat"
+        },
+        "xp": 340,
+        "quests": {
+          "unsent": {
+            "status": "completed",
+            "progress": {
+              "promise": 1,
+              "crossing": 1,
+              "sentinel": 1,
+              "terminal": 1,
+              "memory": 1
+            },
+            "history": [
+              "Survey accepted",
+              "Accept Mira’s survey: 1/1",
+              "Reach the Sunbreeze crossing: 1/1",
+              "Still a Hollow construct: 1/1",
+              "Read the Helios terminal [F]: 1/1",
+              "Recover the Unsent Seed: 1/1",
+              "All objectives fulfilled",
+              "Survey concluded • reward received"
+            ]
+          },
+          "atlas": {
+            "status": "active",
+            "progress": {
+              "places": 2
+            },
+            "history": [
+              "Survey accepted",
+              "Attune three distinct basin landmarks: 1/3",
+              "Attune three distinct basin landmarks: 2/3"
+            ]
+          },
+          "circle": {
+            "status": "active",
+            "progress": {},
+            "history": [
+              "Survey accepted"
+            ]
+          },
+          "well": {
+            "status": "completed",
+            "progress": {
+              "listen": 1
+            },
+            "history": [
+              "Survey accepted",
+              "Listen at the Windchime well [F]: 1/1",
+              "All objectives fulfilled",
+              "Survey concluded • reward received"
+            ]
+          }
+        },
+        "pinned": "well",
+        "claimed": [
+          "enemy:helios-ramp-sentinel",
+          "discovery:landmark-helios-terminal",
+          "artifact:seed",
+          "quest:unsent",
+          "discovery:landmark-windchime-well",
+          "quest:well"
+        ],
+        "discoveries": [
+          "landmark-helios-terminal",
+          "landmark-windchime-well"
+        ],
+        "choices": {
+          "message": "share"
+        },
+        "position": null
+      },
+      "stats": {
+        "maxHealth": 343,
+        "attack": 46,
+        "defense": 13
+      },
+      "weapon": 46,
+      "socket": true
+    },
+    "healing": {
+      "before": 97,
+      "after": 187
+    },
+    "filteredItems": "⚔ Chimekeeper blade ×1 · worn\n♧ Surveyor circlet ×1 · worn\n† Wayfarer blade ×1\n♜ Windwoven coat ×1 · worn",
+    "inputIsolation": {
+      "before": {
+        "prevX": 76.94336700439453,
+        "prevY": 3.2675000893697144,
+        "prevZ": 98.99999237060547,
+        "currX": 76.94336700439453,
+        "currY": 3.2516667050123216,
+        "currZ": 98.99999237060547,
+        "interpX": 76.94336700439453,
+        "interpY": 3.2516667050123216,
+        "interpZ": 98.99999237060547,
+        "prevYawRad": -1.92,
+        "currYawRad": -1.92,
+        "interpYawRad": -1.92
+      },
+      "after": {
+        "prevX": 76.94336700245735,
+        "prevY": 3.2000999237035286,
+        "prevZ": 98.99999236673112,
+        "currX": 76.9433670341919,
+        "currY": 3.20000002612971,
+        "currZ": 98.99999245958927,
+        "interpX": 76.9433670341919,
+        "interpY": 3.20000002612971,
+        "interpZ": 98.99999245958927,
+        "prevYawRad": -1.92,
+        "currYawRad": -1.92,
+        "interpYawRad": -1.92
+      },
+      "context": "ui"
+    },
+    "focusInside": true,
+    "equippedCombat": {
+      "events": [
+        {
+          "attackerEntityId": 4,
+          "targetEntityId": 9,
+          "targetFaction": "enemy",
+          "moveId": "sword-heavy-cleave",
+          "isHeavy": true,
+          "amount": 88,
+          "remainingHealth": 82,
+          "maxHealth": 170,
+          "hitX": 91.21913914350671,
+          "hitY": 12.761228133872349,
+          "hitZ": -28.141059780080433,
+          "dirX": 0.011203164579465115,
+          "dirZ": -0.9999372425824559,
+          "causedStagger": true,
+          "causedDefeat": false
+        },
+        {
+          "attackerEntityId": 9,
+          "targetEntityId": 4,
+          "targetFaction": "player",
+          "moveId": "construct-glaive-slash",
+          "isHeavy": false,
+          "amount": 19,
+          "remainingHealth": 251,
+          "maxHealth": 343,
+          "hitX": 91.2014206321733,
+          "hitY": 12.545445533937215,
+          "hitZ": -26.904549662781235,
+          "dirX": -0.001397167229029408,
+          "dirZ": 0.9999990239613908,
+          "causedStagger": false,
+          "causedDefeat": false
+        },
+        {
+          "attackerEntityId": 4,
+          "targetEntityId": 9,
+          "targetFaction": "enemy",
+          "moveId": "sword-heavy-cleave",
+          "isHeavy": true,
+          "amount": 88,
+          "remainingHealth": 0,
+          "maxHealth": 170,
+          "hitX": 91.19062990004295,
+          "hitY": 12.757371767619473,
+          "hitZ": -28.233275585046123,
+          "dirX": 0.018176075154627776,
+          "dirZ": -0.9998348015007145,
+          "causedStagger": false,
+          "causedDefeat": true
+        }
+      ],
+      "stats": {
+        "maxHealth": 343,
+        "attack": 46,
+        "defense": 13
+      }
+    },
+    "exploration": {
+      "schemaVersion": 1,
+      "inventory": [
+        {
+          "id": "blade",
+          "quantity": 1
+        },
+        {
+          "id": "dew",
+          "quantity": 4
+        },
+        {
+          "id": "alloy",
+          "quantity": 2
+        },
+        {
+          "id": "chime",
+          "quantity": 5
+        },
+        {
+          "id": "seed",
+          "quantity": 1
+        },
+        {
+          "id": "needle",
+          "quantity": 1
+        },
+        {
+          "id": "hood",
+          "quantity": 1
+        },
+        {
+          "id": "letter",
+          "quantity": 1
+        },
+        {
+          "id": "coat",
+          "quantity": 1
+        }
+      ],
+      "equipment": {
+        "weapon": "needle",
+        "head": "hood",
+        "body": "coat"
+      },
+      "xp": 470,
+      "quests": {
+        "unsent": {
+          "status": "completed",
+          "progress": {
+            "promise": 1,
+            "crossing": 1,
+            "sentinel": 1,
+            "terminal": 1,
+            "memory": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Accept Mira’s survey: 1/1",
+            "Reach the Sunbreeze crossing: 1/1",
+            "Still a Hollow construct: 1/1",
+            "Read the Helios terminal [F]: 1/1",
+            "Recover the Unsent Seed: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "atlas": {
+          "status": "completed",
+          "progress": {
+            "places": 3
+          },
+          "history": [
+            "Survey accepted",
+            "Attune three distinct basin landmarks: 1/3",
+            "Attune three distinct basin landmarks: 2/3",
+            "Attune three distinct basin landmarks: 3/3",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "circle": {
+          "status": "active",
+          "progress": {},
+          "history": [
+            "Survey accepted"
+          ]
+        },
+        "well": {
+          "status": "completed",
+          "progress": {
+            "listen": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Listen at the Windchime well [F]: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        }
+      },
+      "pinned": "well",
+      "claimed": [
+        "enemy:helios-ramp-sentinel",
+        "discovery:landmark-helios-terminal",
+        "artifact:seed",
+        "quest:unsent",
+        "discovery:landmark-windchime-well",
+        "quest:well",
+        "quest:atlas",
+        "discovery:landmark-sunbreeze-stele",
+        "discovery:landmark-crownpeak-cairn"
+      ],
+      "discoveries": [
+        "landmark-helios-terminal",
+        "landmark-windchime-well",
+        "landmark-sunbreeze-stele",
+        "landmark-crownpeak-cairn"
+      ],
+      "choices": {
+        "message": "share"
+      },
+      "position": {
+        "x": 91.17176055695609,
+        "z": -27.458620071338373
+      }
+    },
+    "worldEvent": {
+      "schemaVersion": 1,
+      "inventory": [
+        {
+          "id": "blade",
+          "quantity": 1
+        },
+        {
+          "id": "dew",
+          "quantity": 6
+        },
+        {
+          "id": "alloy",
+          "quantity": 2
+        },
+        {
+          "id": "chime",
+          "quantity": 5
+        },
+        {
+          "id": "seed",
+          "quantity": 1
+        },
+        {
+          "id": "needle",
+          "quantity": 1
+        },
+        {
+          "id": "hood",
+          "quantity": 1
+        },
+        {
+          "id": "letter",
+          "quantity": 1
+        },
+        {
+          "id": "coat",
+          "quantity": 1
+        }
+      ],
+      "equipment": {
+        "weapon": "needle",
+        "head": "hood",
+        "body": "coat"
+      },
+      "xp": 530,
+      "quests": {
+        "unsent": {
+          "status": "completed",
+          "progress": {
+            "promise": 1,
+            "crossing": 1,
+            "sentinel": 1,
+            "terminal": 1,
+            "memory": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Accept Mira’s survey: 1/1",
+            "Reach the Sunbreeze crossing: 1/1",
+            "Still a Hollow construct: 1/1",
+            "Read the Helios terminal [F]: 1/1",
+            "Recover the Unsent Seed: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "atlas": {
+          "status": "completed",
+          "progress": {
+            "places": 3
+          },
+          "history": [
+            "Survey accepted",
+            "Attune three distinct basin landmarks: 1/3",
+            "Attune three distinct basin landmarks: 2/3",
+            "Attune three distinct basin landmarks: 3/3",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "circle": {
+          "status": "completed",
+          "progress": {
+            "gather": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Attend the evening circle: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "well": {
+          "status": "completed",
+          "progress": {
+            "listen": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Listen at the Windchime well [F]: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        }
+      },
+      "pinned": "well",
+      "claimed": [
+        "enemy:helios-ramp-sentinel",
+        "discovery:landmark-helios-terminal",
+        "artifact:seed",
+        "quest:unsent",
+        "discovery:landmark-windchime-well",
+        "quest:well",
+        "quest:atlas",
+        "discovery:landmark-sunbreeze-stele",
+        "discovery:landmark-crownpeak-cairn",
+        "quest:circle"
+      ],
+      "discoveries": [
+        "landmark-helios-terminal",
+        "landmark-windchime-well",
+        "landmark-sunbreeze-stele",
+        "landmark-crownpeak-cairn"
+      ],
+      "choices": {
+        "message": "share"
+      },
+      "position": {
+        "x": 91.17176055695609,
+        "z": -27.458620071338373
+      }
+    },
+    "performance": {
+      "scope": "RPG world adapter + unchanged HUD update only; not rendering, full engine, GPU or FPS",
+      "samples": 600,
+      "meanMs": 0.00433333333581686,
+      "p95Ms": 0,
+      "maxMs": 0.30000000074505806,
+      "domNodes": 35
+    },
+    "saved": {
+      "schemaVersion": 1,
+      "inventory": [
+        {
+          "id": "blade",
+          "quantity": 1
+        },
+        {
+          "id": "dew",
+          "quantity": 6
+        },
+        {
+          "id": "alloy",
+          "quantity": 2
+        },
+        {
+          "id": "chime",
+          "quantity": 5
+        },
+        {
+          "id": "seed",
+          "quantity": 1
+        },
+        {
+          "id": "needle",
+          "quantity": 1
+        },
+        {
+          "id": "hood",
+          "quantity": 1
+        },
+        {
+          "id": "letter",
+          "quantity": 1
+        },
+        {
+          "id": "coat",
+          "quantity": 1
+        }
+      ],
+      "equipment": {
+        "weapon": "needle",
+        "head": "hood",
+        "body": "coat"
+      },
+      "xp": 530,
+      "quests": {
+        "unsent": {
+          "status": "completed",
+          "progress": {
+            "promise": 1,
+            "crossing": 1,
+            "sentinel": 1,
+            "terminal": 1,
+            "memory": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Accept Mira’s survey: 1/1",
+            "Reach the Sunbreeze crossing: 1/1",
+            "Still a Hollow construct: 1/1",
+            "Read the Helios terminal [F]: 1/1",
+            "Recover the Unsent Seed: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "atlas": {
+          "status": "completed",
+          "progress": {
+            "places": 3
+          },
+          "history": [
+            "Survey accepted",
+            "Attune three distinct basin landmarks: 1/3",
+            "Attune three distinct basin landmarks: 2/3",
+            "Attune three distinct basin landmarks: 3/3",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "circle": {
+          "status": "completed",
+          "progress": {
+            "gather": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Attend the evening circle: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "well": {
+          "status": "completed",
+          "progress": {
+            "listen": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Listen at the Windchime well [F]: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        }
+      },
+      "pinned": "well",
+      "claimed": [
+        "enemy:helios-ramp-sentinel",
+        "discovery:landmark-helios-terminal",
+        "artifact:seed",
+        "quest:unsent",
+        "discovery:landmark-windchime-well",
+        "quest:well",
+        "quest:atlas",
+        "discovery:landmark-sunbreeze-stele",
+        "discovery:landmark-crownpeak-cairn",
+        "quest:circle"
+      ],
+      "discoveries": [
+        "landmark-helios-terminal",
+        "landmark-windchime-well",
+        "landmark-sunbreeze-stele",
+        "landmark-crownpeak-cairn"
+      ],
+      "choices": {
+        "message": "share"
+      },
+      "position": {
+        "x": 74.00000000463363,
+        "z": 108.9999999962931
+      }
+    },
+    "restored": {
+      "schemaVersion": 1,
+      "inventory": [
+        {
+          "id": "blade",
+          "quantity": 1
+        },
+        {
+          "id": "dew",
+          "quantity": 6
+        },
+        {
+          "id": "alloy",
+          "quantity": 2
+        },
+        {
+          "id": "chime",
+          "quantity": 5
+        },
+        {
+          "id": "seed",
+          "quantity": 1
+        },
+        {
+          "id": "needle",
+          "quantity": 1
+        },
+        {
+          "id": "hood",
+          "quantity": 1
+        },
+        {
+          "id": "letter",
+          "quantity": 1
+        },
+        {
+          "id": "coat",
+          "quantity": 1
+        }
+      ],
+      "equipment": {
+        "weapon": "needle",
+        "head": "hood",
+        "body": "coat"
+      },
+      "xp": 530,
+      "quests": {
+        "unsent": {
+          "status": "completed",
+          "progress": {
+            "promise": 1,
+            "crossing": 1,
+            "sentinel": 1,
+            "terminal": 1,
+            "memory": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Accept Mira’s survey: 1/1",
+            "Reach the Sunbreeze crossing: 1/1",
+            "Still a Hollow construct: 1/1",
+            "Read the Helios terminal [F]: 1/1",
+            "Recover the Unsent Seed: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "atlas": {
+          "status": "completed",
+          "progress": {
+            "places": 3
+          },
+          "history": [
+            "Survey accepted",
+            "Attune three distinct basin landmarks: 1/3",
+            "Attune three distinct basin landmarks: 2/3",
+            "Attune three distinct basin landmarks: 3/3",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "circle": {
+          "status": "completed",
+          "progress": {
+            "gather": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Attend the evening circle: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "well": {
+          "status": "completed",
+          "progress": {
+            "listen": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Listen at the Windchime well [F]: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        }
+      },
+      "pinned": "well",
+      "claimed": [
+        "enemy:helios-ramp-sentinel",
+        "discovery:landmark-helios-terminal",
+        "artifact:seed",
+        "quest:unsent",
+        "discovery:landmark-windchime-well",
+        "quest:well",
+        "quest:atlas",
+        "discovery:landmark-sunbreeze-stele",
+        "discovery:landmark-crownpeak-cairn",
+        "quest:circle"
+      ],
+      "discoveries": [
+        "landmark-helios-terminal",
+        "landmark-windchime-well",
+        "landmark-sunbreeze-stele",
+        "landmark-crownpeak-cairn"
+      ],
+      "choices": {
+        "message": "share"
+      },
+      "position": {
+        "x": 74.00000000463363,
+        "z": 108.9999999962931
+      }
+    },
+    "restoreStatus": "Journey restored",
+    "legacyRestore": {
+      "livingStatus": "restored",
+      "attuned": 4
+    },
+    "revisited": {
+      "schemaVersion": 1,
+      "inventory": [
+        {
+          "id": "blade",
+          "quantity": 1
+        },
+        {
+          "id": "dew",
+          "quantity": 6
+        },
+        {
+          "id": "alloy",
+          "quantity": 2
+        },
+        {
+          "id": "chime",
+          "quantity": 5
+        },
+        {
+          "id": "seed",
+          "quantity": 1
+        },
+        {
+          "id": "needle",
+          "quantity": 1
+        },
+        {
+          "id": "hood",
+          "quantity": 1
+        },
+        {
+          "id": "letter",
+          "quantity": 1
+        },
+        {
+          "id": "coat",
+          "quantity": 1
+        }
+      ],
+      "equipment": {
+        "weapon": "needle",
+        "head": "hood",
+        "body": "coat"
+      },
+      "xp": 530,
+      "quests": {
+        "unsent": {
+          "status": "completed",
+          "progress": {
+            "promise": 1,
+            "crossing": 1,
+            "sentinel": 1,
+            "terminal": 1,
+            "memory": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Accept Mira’s survey: 1/1",
+            "Reach the Sunbreeze crossing: 1/1",
+            "Still a Hollow construct: 1/1",
+            "Read the Helios terminal [F]: 1/1",
+            "Recover the Unsent Seed: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "atlas": {
+          "status": "completed",
+          "progress": {
+            "places": 3
+          },
+          "history": [
+            "Survey accepted",
+            "Attune three distinct basin landmarks: 1/3",
+            "Attune three distinct basin landmarks: 2/3",
+            "Attune three distinct basin landmarks: 3/3",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "circle": {
+          "status": "completed",
+          "progress": {
+            "gather": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Attend the evening circle: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        },
+        "well": {
+          "status": "completed",
+          "progress": {
+            "listen": 1
+          },
+          "history": [
+            "Survey accepted",
+            "Listen at the Windchime well [F]: 1/1",
+            "All objectives fulfilled",
+            "Survey concluded • reward received"
+          ]
+        }
+      },
+      "pinned": "well",
+      "claimed": [
+        "enemy:helios-ramp-sentinel",
+        "discovery:landmark-helios-terminal",
+        "artifact:seed",
+        "quest:unsent",
+        "discovery:landmark-windchime-well",
+        "quest:well",
+        "quest:atlas",
+        "discovery:landmark-sunbreeze-stele",
+        "discovery:landmark-crownpeak-cairn",
+        "quest:circle"
+      ],
+      "discoveries": [
+        "landmark-helios-terminal",
+        "landmark-windchime-well",
+        "landmark-sunbreeze-stele",
+        "landmark-crownpeak-cairn"
+      ],
+      "choices": {
+        "message": "share"
+      },
+      "position": {
+        "x": 74.00000000463363,
+        "z": 108.9999999962931
+      }
+    },
+    "realPause": {
+      "before": {
+        "x": 74.5224838256836,
+        "z": 108.4554214477539
+      },
+      "after": {
+        "x": 74.5224838256836,
+        "z": 108.4554214477539
+      }
+    },
+    "resume": {
+      "state": "running",
+      "context": "gameplay"
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x23bc003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): Running out of reserved outsideRenderPass queueSerial. ending renderPass now.",
+    "[.WebGL-0x23bc003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): Running out of reserved outsideRenderPass queueSerial. ending renderPass now.",
+    "[.WebGL-0x23bc003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): Running out of reserved outsideRenderPass queueSerial. ending renderPass now.",
+    "[.WebGL-0x23bc003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): Running out of reserved outsideRenderPass queueSerial. ending renderPass now. (this message will no longer repeat)"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "actors": 24,
+  "samples": 600,
+  "meanMs": 0.5402979050000037,
+  "p95Ms": 0.7757270000001881,
+  "maxMs": 1.4458880000001955,
+  "living": {
+    "hour": 12.221666666665993,
+    "day": 0,
+    "daylight": 1,
+    "weather": "clear",
+    "atmosphere": {
+      "cloud": 0,
+      "rain": 0,
+      "fog": 0,
+      "wind": 0.35,
+      "wetness": 0
+    },
+    "activeNpcs": 6,
+    "activeWildlife": 18,
+    "full": 5,
+    "simplified": 19,
+    "loadedVisuals": 24,
+    "physics": 5,
+    "pending": 0,
+    "failures": 0,
+    "activeChunks": [
+      "0:0",
+      "1:0",
+      "2:0",
+      "0:1",
+      "1:1",
+      "2:1",
+      "3:1",
+      "0:2",
+      "1:2",
+      "2:2",
+      "3:2",
+      "0:3",
+      "1:3",
+      "2:3"
+    ],
+    "region": "aurelia-basin",
+    "residentBaseWorld": true,
+    "memoryPressure": false,
+    "distances": [
+      65,
+      135,
+      155,
+      185
+    ],
+    "events": [],
+    "save": "new-world",
+    "stepMs": 1.0508800000006886
+  },
+  "colliders": 904,
+  "assets": {
+    "residentCount": 71,
+    "inFlightCount": 0,
+    "accountedBytes": 3768975,
+    "totalLoadedCount": 71,
+    "totalDisposedCount": 0
+  },
+  "scope": "Node/Vitest High environment + 24 loaded living actors; no player/combat enemies, renderer/HUD/audio hardware"
+}

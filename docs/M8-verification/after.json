@@ -1,0 +1,3026 @@
+{
+  "label": "after",
+  "environment": "headless Chromium / SwiftShader WebGL2 / 960x600 CSS / DPR 1; NOT client GPU hardware",
+  "bootWallMs": 3082,
+  "fixtures": [
+    {
+      "preset": "low",
+      "name": "hamlet",
+      "frames": 24,
+      "averageFps": 2.6520509193776522,
+      "meanFrameMs": 377.06666666666666,
+      "p95FrameMs": 1483.1999999999998,
+      "renderSubmissionMeanMs": 85.19600000008941,
+      "systems": {
+        "m2-floating-relic-interpolation": {
+          "ms": 0,
+          "calls": 25
+        },
+        "m4-helios-kinetic-interp": {
+          "ms": 0.09999999776482582,
+          "calls": 25
+        },
+        "character-visual-sync": {
+          "ms": 1.1000000014901161,
+          "calls": 25
+        },
+        "enemy-visual-sync-post": {
+          "ms": 0.8000000044703484,
+          "calls": 25
+        },
+        "combat-targeting": {
+          "ms": 0.6000000052154064,
+          "calls": 25
+        },
+        "third-person-camera": {
+          "ms": 0.10000000149011612,
+          "calls": 25
+        },
+        "combat-vfx-post": {
+          "ms": 0,
+          "calls": 25
+        },
+        "m6-world-presentation": {
+          "ms": 7.4999999813735485,
+          "calls": 25
+        },
+        "m4-world-exploration": {
+          "ms": 0,
+          "calls": 25
+        },
+        "diagnostic-camera": {
+          "ms": 0,
+          "calls": 25
+        },
+        "rpg-world-adapter": {
+          "ms": 0.09999999776482582,
+          "calls": 25
+        },
+        "m2-floating-relic-fixed": {
+          "ms": 0.3999999985098839,
+          "calls": 63
+        },
+        "m4-helios-kinetic-fixed": {
+          "ms": 0.09999999776482582,
+          "calls": 63
+        },
+        "m6-living-world": {
+          "ms": 33.30000000447035,
+          "calls": 63
+        },
+        "player-combat-fixed": {
+          "ms": 0.7000000029802322,
+          "calls": 63
+        },
+        "character-controller-fixed": {
+          "ms": 3.2000000067055225,
+          "calls": 63
+        },
+        "enemy-ai-and-combat-fixed": {
+          "ms": 4.899999987334013,
+          "calls": 63
+        },
+        "rapier-physics-world": {
+          "ms": 13.599999994039536,
+          "calls": 63
+        }
+      },
+      "renderer": {
+        "activeBackend": "webgl2",
+        "presetId": "low",
+        "drawCalls": 75,
+        "triangles": 270146,
+        "lines": 0,
+        "geometries": 46,
+        "textures": 8,
+        "programs": 64,
+        "gpuMemoryBytes": 15555227,
+        "viewport": {
+          "cssWidth": 960,
+          "cssHeight": 600,
+          "pixelRatio": 1,
+          "resolutionScale": 0.85,
+          "renderWidth": 816,
+          "renderHeight": 510,
+          "fovDeg": 55
+        }
+      },
+      "objects": 453,
+      "meshes": 76,
+      "skinnedMeshes": 30,
+      "geometryAttributeBytes": 3405256,
+      "cpuTextureDataBytes": 0,
+      "heap": {
+        "used": 71000429,
+        "total": 116599821
+      },
+      "assets": {
+        "residentCount": 89,
+        "inFlightCount": 0,
+        "accountedBytes": 3135567,
+        "totalLoadedCount": 89,
+        "totalDisposedCount": 0
+      },
+      "living": {
+        "hour": 12,
+        "day": 0,
+        "daylight": 1,
+        "weather": "clear",
+        "atmosphere": {
+          "cloud": 0,
+          "rain": 0,
+          "fog": 0,
+          "wind": 0.35,
+          "wetness": 0
+        },
+        "activeNpcs": 6,
+        "activeWildlife": 18,
+        "full": 5,
+        "simplified": 19,
+        "loadedVisuals": 24,
+        "physics": 5,
+        "pending": 0,
+        "failures": 0,
+        "chunkStates": [
+          {
+            "key": "0:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "2:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "-1:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "inactive",
+            "wildlife": "inactive"
+          },
+          {
+            "key": "0:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "2:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "3:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": true,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "2:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "3:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:3",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:3",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "2:3",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          }
+        ],
+        "activeChunks": [
+          "0:0",
+          "1:0",
+          "2:0",
+          "0:1",
+          "1:1",
+          "2:1",
+          "3:1",
+          "0:2",
+          "1:2",
+          "2:2",
+          "3:2",
+          "0:3",
+          "1:3",
+          "2:3"
+        ],
+        "region": "aurelia-basin",
+        "residentBaseWorld": true,
+        "memoryPressure": false,
+        "distances": [
+          65,
+          135,
+          155,
+          185
+        ],
+        "events": [],
+        "save": "new-world",
+        "stepMs": 0.5,
+        "actors": [
+          {
+            "id": "mira",
+            "x": 67.8559691645205,
+            "z": 99.8560299873352,
+            "y": 3.200099981196108,
+            "yaw": 0.7854057961961415,
+            "state": "walking",
+            "timer": -3.0333333333333337,
+            "targetX": 72,
+            "targetZ": 104,
+            "routineHour": 8,
+            "seed": 731,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "oren",
+            "x": 81.93959337100387,
+            "z": 98.99998788691255,
+            "y": 3.1999999480784753,
+            "yaw": -1.5707947941985185,
+            "state": "walking",
+            "timer": -2.8633333333333337,
+            "targetX": 72,
+            "targetZ": 99,
+            "routineHour": 8,
+            "seed": 908,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "lumi",
+            "x": 84.12833289057016,
+            "z": 109.12836939655244,
+            "y": 3.1999999361750087,
+            "yaw": -2.356196199269401,
+            "state": "walking",
+            "timer": -2.6933333333333334,
+            "targetX": 73,
+            "targetZ": 98,
+            "routineHour": 8,
+            "seed": 1085,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "tavi",
+            "x": 76.00008376712248,
+            "z": 113.00871775485575,
+            "y": 3.2000929686136077,
+            "yaw": -3.141586436773144,
+            "state": "walking",
+            "timer": -2.5233333333333334,
+            "targetX": 76,
+            "targetZ": 99,
+            "routineHour": 8,
+            "seed": 1262,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "sena",
+            "x": 67.82271399721503,
+            "z": 108.17731029167771,
+            "y": 3.200115012313181,
+            "yaw": 2.3561981128434755,
+            "state": "walking",
+            "timer": -2.3533333333333335,
+            "targetX": 72,
+            "targetZ": 104,
+            "routineHour": 8,
+            "seed": 1439,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "elio",
+            "x": 27.899602101718084,
+            "z": 7.559840840687235,
+            "y": 1.4500000000000002,
+            "yaw": 1.1902899496825319,
+            "state": "walking",
+            "timer": -2.150000000000004,
+            "targetX": 29,
+            "targetZ": 8,
+            "routineHour": 12,
+            "seed": 1616,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-0",
+            "x": -24.114562255152855,
+            "z": 55.65631323454144,
+            "y": 3.4127309049998944,
+            "yaw": 0.32175055439664285,
+            "state": "walking",
+            "timer": 2.2292658458463834,
+            "targetX": -29.276689030110695,
+            "targetZ": 59.77825318966258,
+            "routineHour": -1,
+            "seed": 164114885,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-1",
+            "x": -30,
+            "z": 54,
+            "y": 3.5236825623350843,
+            "yaw": -1.1071487177940944,
+            "state": "walking",
+            "timer": 5.540646442212163,
+            "targetX": -30.171113927866898,
+            "targetZ": 62.70850095471696,
+            "routineHour": -1,
+            "seed": 2534493446,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-2",
+            "x": -31,
+            "z": 53,
+            "y": 3.512409356425318,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 2.8520270385779427,
+            "targetX": -29.54408095217765,
+            "targetZ": 64.79240901607267,
+            "routineHour": -1,
+            "seed": 609904711,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-3",
+            "x": -34,
+            "z": 53,
+            "y": 3.6989534974590756,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 6.163407634943722,
+            "targetX": -32.28664503424439,
+            "targetZ": 56.40926930683978,
+            "routineHour": -1,
+            "seed": 2980283272,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-4",
+            "x": -25,
+            "z": 58,
+            "y": 3.6673882306248515,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 3.474788231309502,
+            "targetX": -20.84168822771241,
+            "targetZ": 61.97014800724114,
+            "routineHour": -1,
+            "seed": 1055694537,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-5",
+            "x": -28,
+            "z": 58,
+            "y": 3.7637844125084596,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 6.786168827675281,
+            "targetX": -20.98298507710159,
+            "targetZ": 61.128578943393165,
+            "routineHour": -1,
+            "seed": 3426073098,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-6",
+            "x": -31,
+            "z": 58,
+            "y": 3.8642662205309692,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 5.097549424041063,
+            "targetX": -21.411650364696825,
+            "targetZ": 58.73543975364928,
+            "routineHour": -1,
+            "seed": 1501484363,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-7",
+            "x": -34,
+            "z": 58,
+            "y": 3.9756856621155183,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 8.408930020406842,
+            "targetX": -22.856972631195738,
+            "targetZ": 54.96042433330602,
+            "routineHour": -1,
+            "seed": 3871862924,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-0",
+            "x": 34.640268716425695,
+            "z": 21.855658032791247,
+            "y": 2.969532139885405,
+            "yaw": 2.179946852542224,
+            "state": "walking",
+            "timer": 5.720310616772622,
+            "targetX": 36.055570866907516,
+            "targetZ": 20.86826515572268,
+            "routineHour": -1,
+            "seed": 1947274189,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-1",
+            "x": 37.160107681157164,
+            "z": 21.370843725077254,
+            "y": 3.7168193755361227,
+            "yaw": 2.5227978682003407,
+            "state": "walking",
+            "timer": 3.0316912131384015,
+            "targetX": 39.84352870746328,
+            "targetZ": 17.602476120696227,
+            "routineHour": -1,
+            "seed": 22685454,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-2",
+            "x": 39.54491024731575,
+            "z": 21.075663017460222,
+            "y": 4.523537495154524,
+            "yaw": 2.8656488838584577,
+            "state": "walking",
+            "timer": 6.343071809504181,
+            "targetX": 41.5955768657293,
+            "targetZ": 13.833784869431245,
+            "routineHour": -1,
+            "seed": 2393064015,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-3",
+            "x": 41.86628532433852,
+            "z": 21.004474909826303,
+            "y": 5.183284410017675,
+            "yaw": -3.0746854076630123,
+            "state": "walking",
+            "timer": 3.654452405869961,
+            "targetX": 41.169158202577925,
+            "targetZ": 10.600720380774524,
+            "routineHour": -1,
+            "seed": 468475280,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-4",
+            "x": 45,
+            "z": 23,
+            "y": 5.434876457054528,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 0.059999999999996056,
+            "targetX": 45,
+            "targetZ": 23,
+            "routineHour": -1,
+            "seed": 3917,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-5",
+            "x": 33,
+            "z": 28,
+            "y": 5.078391632904231,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 0.22999999999999643,
+            "targetX": 33,
+            "targetZ": 28,
+            "routineHour": -1,
+            "seed": 4094,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-6",
+            "x": 36,
+            "z": 28,
+            "y": 5.673656539157702,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 0.39999999999999636,
+            "targetX": 36,
+            "targetZ": 28,
+            "routineHour": -1,
+            "seed": 4271,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-7",
+            "x": 39,
+            "z": 28,
+            "y": 5.970937055775003,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 0.5699999999999963,
+            "targetX": 39,
+            "targetZ": 28,
+            "routineHour": -1,
+            "seed": 4448,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-8",
+            "x": 42,
+            "z": 28,
+            "y": 5.829917120811628,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 0.7399999999999962,
+            "targetX": 42,
+            "targetZ": 28,
+            "routineHour": -1,
+            "seed": 4625,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-9",
+            "x": 45,
+            "z": 28,
+            "y": 5.618274306525264,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 0.9099999999999961,
+            "targetX": 45,
+            "targetZ": 28,
+            "routineHour": -1,
+            "seed": 4802,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          }
+        ]
+      },
+      "activeMixers": 30,
+      "resourceTiming": [
+        {
+          "name": "ancient-waystone-arch.glb",
+          "durationMs": 2.300000000745058,
+          "transferSize": 0
+        },
+        {
+          "name": "helios-aether-spire.glb",
+          "durationMs": 3.100000001490116,
+          "transferSize": 0
+        },
+        {
+          "name": "windchime-cottage.glb",
+          "durationMs": 2,
+          "transferSize": 0
+        },
+        {
+          "name": "ar0xia-wayfarer-prototype.glb",
+          "durationMs": 6.099999997764826,
+          "transferSize": 0
+        },
+        {
+          "name": "aether-astral-blade.glb",
+          "durationMs": 1.800000000745058,
+          "transferSize": 0
+        },
+        {
+          "name": "hollow-aether-construct.glb",
+          "durationMs": 1.9000000022351742,
+          "transferSize": 0
+        },
+        {
+          "name": "windchime-civilian.glb",
+          "durationMs": 4.899999998509884,
+          "transferSize": 0
+        },
+        {
+          "name": "aurelia-moonhart.glb",
+          "durationMs": 3.5,
+          "transferSize": 0
+        },
+        {
+          "name": "crested-skyfinch.glb",
+          "durationMs": 2.800000000745058,
+          "transferSize": 0
+        }
+      ],
+      "gpuTime": "unavailable: no timestamp query instrumentation; render submission is not GPU time"
+    },
+    {
+      "preset": "low",
+      "name": "grassland",
+      "frames": 24,
+      "averageFps": 9.290442457322031,
+      "meanFrameMs": 107.63749999999997,
+      "p95FrameMs": 516.6000000000022,
+      "renderSubmissionMeanMs": 4.900000000447035,
+      "systems": {
+        "m2-floating-relic-interpolation": {
+          "ms": 0.30000000074505806,
+          "calls": 25
+        },
+        "m4-helios-kinetic-interp": {
+          "ms": 0,
+          "calls": 25
+        },
+        "character-visual-sync": {
+          "ms": 0.5000000074505806,
+          "calls": 25
+        },
+        "enemy-visual-sync-post": {
+          "ms": 0.7999999932944775,
+          "calls": 25
+        },
+        "combat-targeting": {
+          "ms": 2.900000002235174,
+          "calls": 25
+        },
+        "third-person-camera": {
+          "ms": 0,
+          "calls": 25
+        },
+        "combat-vfx-post": {
+          "ms": 0,
+          "calls": 25
+        },
+        "m6-world-presentation": {
+          "ms": 4.199999991804361,
+          "calls": 25
+        },
+        "m4-world-exploration": {
+          "ms": 0.5000000074505806,
+          "calls": 25
+        },
+        "diagnostic-camera": {
+          "ms": 0,
+          "calls": 25
+        },
+        "rpg-world-adapter": {
+          "ms": 0.09999999776482582,
+          "calls": 25
+        },
+        "m2-floating-relic-fixed": {
+          "ms": 0.30000000074505806,
+          "calls": 39
+        },
+        "m4-helios-kinetic-fixed": {
+          "ms": 0.20000000298023224,
+          "calls": 39
+        },
+        "m6-living-world": {
+          "ms": 25.50000000372529,
+          "calls": 39
+        },
+        "player-combat-fixed": {
+          "ms": 0.4000000022351742,
+          "calls": 39
+        },
+        "character-controller-fixed": {
+          "ms": 1.7999999932944775,
+          "calls": 39
+        },
+        "enemy-ai-and-combat-fixed": {
+          "ms": 8.099999997764826,
+          "calls": 39
+        },
+        "rapier-physics-world": {
+          "ms": 12.299999993294477,
+          "calls": 39
+        }
+      },
+      "renderer": {
+        "activeBackend": "webgl2",
+        "presetId": "low",
+        "drawCalls": 68,
+        "triangles": 267256,
+        "lines": 0,
+        "geometries": 46,
+        "textures": 8,
+        "programs": 64,
+        "gpuMemoryBytes": 15555227,
+        "viewport": {
+          "cssWidth": 960,
+          "cssHeight": 600,
+          "pixelRatio": 1,
+          "resolutionScale": 0.85,
+          "renderWidth": 816,
+          "renderHeight": 510,
+          "fovDeg": 55
+        }
+      },
+      "objects": 453,
+      "meshes": 76,
+      "skinnedMeshes": 30,
+      "geometryAttributeBytes": 3405256,
+      "cpuTextureDataBytes": 0,
+      "heap": {
+        "used": 53232636,
+        "total": 115106140
+      },
+      "assets": {
+        "residentCount": 89,
+        "inFlightCount": 0,
+        "accountedBytes": 3135567,
+        "totalLoadedCount": 89,
+        "totalDisposedCount": 0
+      },
+      "living": {
+        "hour": 12,
+        "day": 0,
+        "daylight": 1,
+        "weather": "clear",
+        "atmosphere": {
+          "cloud": 0,
+          "rain": 0,
+          "fog": 0,
+          "wind": 0.35,
+          "wetness": 0
+        },
+        "activeNpcs": 6,
+        "activeWildlife": 18,
+        "full": 19,
+        "simplified": 5,
+        "loadedVisuals": 24,
+        "physics": 9,
+        "pending": 0,
+        "failures": 0,
+        "chunkStates": [
+          {
+            "key": "-1:-1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:-1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:-1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "-1:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": true,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "1:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "2:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "-1:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": true,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": true,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "1:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "2:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "-1:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          }
+        ],
+        "activeChunks": [
+          "-1:-1",
+          "0:-1",
+          "1:-1",
+          "-1:0",
+          "0:0",
+          "1:0",
+          "2:0",
+          "-1:1",
+          "0:1",
+          "1:1",
+          "2:1",
+          "-1:2",
+          "0:2",
+          "1:2"
+        ],
+        "region": "aurelia-basin",
+        "residentBaseWorld": true,
+        "memoryPressure": false,
+        "distances": [
+          65,
+          135,
+          155,
+          185
+        ],
+        "events": [],
+        "save": "new-world",
+        "stepMs": 0.4000000022351742,
+        "actors": [
+          {
+            "id": "mira",
+            "x": 69.83588268159369,
+            "z": 101.83591444480007,
+            "y": 3.2,
+            "yaw": 0.7854055020567727,
+            "state": "walking",
+            "timer": -5.033333333333337,
+            "targetX": 72,
+            "targetZ": 104,
+            "routineHour": 8,
+            "seed": 731,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "oren",
+            "x": 79.13959337100596,
+            "z": 98.99999129918945,
+            "y": 3.2,
+            "yaw": -1.5707951081245748,
+            "state": "walking",
+            "timer": -4.863333333333337,
+            "targetX": 72,
+            "targetZ": 99,
+            "routineHour": 8,
+            "seed": 908,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "lumi",
+            "x": 82.14843715072877,
+            "z": 107.1484671617545,
+            "y": 3.2,
+            "yaw": -2.356196130416571,
+            "state": "walking",
+            "timer": -4.693333333333336,
+            "targetX": 73,
+            "targetZ": 98,
+            "routineHour": 8,
+            "seed": 1085,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "tavi",
+            "x": 76.00006702412378,
+            "z": 110.20871775490582,
+            "y": 3.2,
+            "yaw": -3.1415866739474065,
+            "state": "walking",
+            "timer": -4.523333333333336,
+            "targetX": 76,
+            "targetZ": 99,
+            "routineHour": 8,
+            "seed": 1262,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "sena",
+            "x": 69.80260722846941,
+            "z": 106.19740554830415,
+            "y": 3.2,
+            "yaw": 2.3561973974414676,
+            "state": "walking",
+            "timer": -4.353333333333336,
+            "targetX": 72,
+            "targetZ": 104,
+            "routineHour": 8,
+            "seed": 1439,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "elio",
+            "x": 28.267888775095344,
+            "z": 7.707162876613438,
+            "y": 1.4501006484960088,
+            "yaw": 1.1902992252239506,
+            "state": "working",
+            "timer": -4.833333333333335,
+            "targetX": 29,
+            "targetZ": 8,
+            "routineHour": 12,
+            "seed": 1616,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-0",
+            "x": -26.1069810744375,
+            "z": 57.34701515734196,
+            "y": 3.6422522021687476,
+            "yaw": -0.9166148785986233,
+            "state": "grazing",
+            "timer": 4.463776535447688,
+            "targetX": -20.098166489041002,
+            "targetZ": 52.46219374077762,
+            "routineHour": -1,
+            "seed": 1298351817,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-1",
+            "x": -29.997613423503935,
+            "z": 57.60962913930416,
+            "y": 3.797892573028803,
+            "yaw": -0.03395220759255624,
+            "state": "walking",
+            "timer": 2.8573131088788344,
+            "targetX": -30.171113927866898,
+            "targetZ": 62.70850095471696,
+            "routineHour": -1,
+            "seed": 2534493446,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-2",
+            "x": -31,
+            "z": 53,
+            "y": 3.515029491799651,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 0.16869370524460886,
+            "targetX": -29.54408095217765,
+            "targetZ": 64.79240901607267,
+            "routineHour": -1,
+            "seed": 609904711,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-3",
+            "x": -34,
+            "z": 53,
+            "y": 3.69823245989508,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 3.480074301610396,
+            "targetX": -32.28664503424439,
+            "targetZ": 56.40926930683978,
+            "routineHour": -1,
+            "seed": 2980283272,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-4",
+            "x": -25,
+            "z": 58,
+            "y": 3.667857145396993,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 0.791454897976168,
+            "targetX": -20.84168822771241,
+            "targetZ": 61.97014800724114,
+            "routineHour": -1,
+            "seed": 1055694537,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-5",
+            "x": -28,
+            "z": 58,
+            "y": 3.814323284919083,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 4.102835494341957,
+            "targetX": -20.98298507710159,
+            "targetZ": 61.128578943393165,
+            "routineHour": -1,
+            "seed": 3426073098,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-6",
+            "x": -31,
+            "z": 58,
+            "y": 3.8660736558606734,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 2.4142160907077326,
+            "targetX": -21.411650364696825,
+            "targetZ": 58.73543975364928,
+            "routineHour": -1,
+            "seed": 1501484363,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-7",
+            "x": -34,
+            "z": 58,
+            "y": 3.9743302050640343,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 5.725596687073516,
+            "targetX": -22.856972631195738,
+            "targetZ": 54.96042433330602,
+            "routineHour": -1,
+            "seed": 3871862924,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-0",
+            "x": 35.95248368956619,
+            "z": 20.940184459024277,
+            "y": 3.097009496282813,
+            "yaw": 2.1799468525421344,
+            "state": "walking",
+            "timer": 3.036977283439294,
+            "targetX": 36.055570866907516,
+            "targetZ": 20.86826515572268,
+            "routineHour": -1,
+            "seed": 1947274189,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-1",
+            "x": 39.770349963760744,
+            "z": 17.705242106501096,
+            "y": 3.653270805402763,
+            "yaw": 2.5227978682002306,
+            "state": "walking",
+            "timer": 0.3483578798050676,
+            "targetX": 39.84352870746328,
+            "targetZ": 17.602476120696227,
+            "routineHour": -1,
+            "seed": 22685454,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-2",
+            "x": 40.9889224027025,
+            "z": 15.976170013729979,
+            "y": 3.592015500140837,
+            "yaw": 2.8656488838584857,
+            "state": "walking",
+            "timer": 3.659738476170856,
+            "targetX": 41.5955768657293,
+            "targetZ": 13.833784869431245,
+            "routineHour": -1,
+            "seed": 2393064015,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-3",
+            "x": 41.51194143383569,
+            "z": 15.716333420865922,
+            "y": 3.7644367706519413,
+            "yaw": -3.074685407662992,
+            "state": "walking",
+            "timer": 0.9711190725366268,
+            "targetX": 41.169158202577925,
+            "targetZ": 10.600720380774524,
+            "routineHour": -1,
+            "seed": 468475280,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-4",
+            "x": 42.928384412370974,
+            "z": 18.230470792929964,
+            "y": 4.889394054559553,
+            "yaw": -2.731834392004902,
+            "state": "walking",
+            "timer": 4.399166335569083,
+            "targetX": 38.893694849420484,
+            "targetZ": 8.941310281264611,
+            "routineHour": -1,
+            "seed": 2838853841,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-5",
+            "x": 30.881008588655376,
+            "z": 25.73728583363946,
+            "y": 3.6175308508327944,
+            "yaw": -2.3889833763467876,
+            "state": "walking",
+            "timer": 1.8272135986015203,
+            "targetX": 30.793507377649867,
+            "targetZ": 25.643849763697943,
+            "routineHour": -1,
+            "seed": 914265106,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-6",
+            "x": 31.998874544108975,
+            "z": 25.94063235768295,
+            "y": 3.963861860376907,
+            "yaw": -2.0461323606887007,
+            "state": "walking",
+            "timer": 5.371927528300641,
+            "targetX": 30.550934952069838,
+            "targetZ": 25.195382058299,
+            "routineHour": -1,
+            "seed": 3284643667,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-7",
+            "x": 34.77072345926081,
+            "z": 27.436382766055885,
+            "y": 5.256912240693323,
+            "yaw": -1.7032813450305373,
+            "state": "walking",
+            "timer": 2.799974791333082,
+            "targetX": 30.05018647072827,
+            "targetZ": 26.807297395407083,
+            "routineHour": -1,
+            "seed": 1360054932,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-8",
+            "x": 42,
+            "z": 28,
+            "y": 5.829917120811628,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 6.344688721032198,
+            "targetX": 30.33358897824679,
+            "targetZ": 30.491071566371605,
+            "routineHour": -1,
+            "seed": 3730433493,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-9",
+            "x": 45,
+            "z": 28,
+            "y": 5.618274306525264,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 3.772735984064644,
+            "targetX": 32.38217977437313,
+            "targetZ": 35.792011957501245,
+            "routineHour": -1,
+            "seed": 1805844758,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          }
+        ]
+      },
+      "activeMixers": 30,
+      "resourceTiming": [
+        {
+          "name": "ancient-waystone-arch.glb",
+          "durationMs": 2.300000000745058,
+          "transferSize": 0
+        },
+        {
+          "name": "helios-aether-spire.glb",
+          "durationMs": 3.100000001490116,
+          "transferSize": 0
+        },
+        {
+          "name": "windchime-cottage.glb",
+          "durationMs": 2,
+          "transferSize": 0
+        },
+        {
+          "name": "ar0xia-wayfarer-prototype.glb",
+          "durationMs": 6.099999997764826,
+          "transferSize": 0
+        },
+        {
+          "name": "aether-astral-blade.glb",
+          "durationMs": 1.800000000745058,
+          "transferSize": 0
+        },
+        {
+          "name": "hollow-aether-construct.glb",
+          "durationMs": 1.9000000022351742,
+          "transferSize": 0
+        },
+        {
+          "name": "windchime-civilian.glb",
+          "durationMs": 4.899999998509884,
+          "transferSize": 0
+        },
+        {
+          "name": "aurelia-moonhart.glb",
+          "durationMs": 3.5,
+          "transferSize": 0
+        },
+        {
+          "name": "crested-skyfinch.glb",
+          "durationMs": 2.800000000745058,
+          "transferSize": 0
+        }
+      ],
+      "gpuTime": "unavailable: no timestamp query instrumentation; render submission is not GPU time"
+    },
+    {
+      "preset": "high",
+      "name": "hamlet",
+      "frames": 24,
+      "averageFps": 2.696750415749023,
+      "meanFrameMs": 370.8166666666666,
+      "p95FrameMs": 1983.300000000003,
+      "renderSubmissionMeanMs": 4.839999999254942,
+      "systems": {
+        "m2-floating-relic-interpolation": {
+          "ms": 0.4000000022351742,
+          "calls": 25
+        },
+        "m4-helios-kinetic-interp": {
+          "ms": 0.19999999925494194,
+          "calls": 25
+        },
+        "character-visual-sync": {
+          "ms": 0.7999999932944775,
+          "calls": 25
+        },
+        "enemy-visual-sync-post": {
+          "ms": 0.29999999329447746,
+          "calls": 25
+        },
+        "combat-targeting": {
+          "ms": 1.800000000745058,
+          "calls": 25
+        },
+        "third-person-camera": {
+          "ms": 0,
+          "calls": 25
+        },
+        "combat-vfx-post": {
+          "ms": 0,
+          "calls": 25
+        },
+        "m6-world-presentation": {
+          "ms": 2.200000010430813,
+          "calls": 25
+        },
+        "m4-world-exploration": {
+          "ms": 0.3999999947845936,
+          "calls": 25
+        },
+        "diagnostic-camera": {
+          "ms": 0,
+          "calls": 25
+        },
+        "rpg-world-adapter": {
+          "ms": 0,
+          "calls": 25
+        },
+        "m2-floating-relic-fixed": {
+          "ms": 0.29999999701976776,
+          "calls": 39
+        },
+        "m4-helios-kinetic-fixed": {
+          "ms": 0,
+          "calls": 39
+        },
+        "m6-living-world": {
+          "ms": 11.699999995529652,
+          "calls": 39
+        },
+        "player-combat-fixed": {
+          "ms": 0.30000000447034836,
+          "calls": 39
+        },
+        "character-controller-fixed": {
+          "ms": 1.4999999962747097,
+          "calls": 39
+        },
+        "enemy-ai-and-combat-fixed": {
+          "ms": 1.4000000022351742,
+          "calls": 39
+        },
+        "rapier-physics-world": {
+          "ms": 10.400000002235174,
+          "calls": 39
+        }
+      },
+      "renderer": {
+        "activeBackend": "webgl2",
+        "presetId": "high",
+        "drawCalls": 122,
+        "triangles": 919691,
+        "lines": 0,
+        "geometries": 46,
+        "textures": 10,
+        "programs": 100,
+        "gpuMemoryBytes": 52525762,
+        "viewport": {
+          "cssWidth": 960,
+          "cssHeight": 600,
+          "pixelRatio": 1,
+          "resolutionScale": 1,
+          "renderWidth": 960,
+          "renderHeight": 600,
+          "fovDeg": 55
+        }
+      },
+      "objects": 453,
+      "meshes": 76,
+      "skinnedMeshes": 30,
+      "geometryAttributeBytes": 4912840,
+      "cpuTextureDataBytes": 0,
+      "heap": {
+        "used": 46622141,
+        "total": 47363685
+      },
+      "assets": {
+        "residentCount": 89,
+        "inFlightCount": 0,
+        "accountedBytes": 4371087,
+        "totalLoadedCount": 90,
+        "totalDisposedCount": 1
+      },
+      "living": {
+        "hour": 12,
+        "day": 0,
+        "daylight": 1,
+        "weather": "clear",
+        "atmosphere": {
+          "cloud": 0,
+          "rain": 0,
+          "fog": 0,
+          "wind": 0.35,
+          "wetness": 0
+        },
+        "activeNpcs": 6,
+        "activeWildlife": 18,
+        "full": 5,
+        "simplified": 19,
+        "loadedVisuals": 24,
+        "physics": 5,
+        "pending": 0,
+        "failures": 0,
+        "chunkStates": [
+          {
+            "key": "0:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "2:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "-1:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "2:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "3:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "-1:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": true,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "2:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "3:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:3",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:3",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "2:3",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          }
+        ],
+        "activeChunks": [
+          "0:0",
+          "1:0",
+          "2:0",
+          "-1:1",
+          "0:1",
+          "1:1",
+          "2:1",
+          "3:1",
+          "-1:2",
+          "0:2",
+          "1:2",
+          "2:2",
+          "3:2",
+          "0:3",
+          "1:3",
+          "2:3"
+        ],
+        "region": "aurelia-basin",
+        "residentBaseWorld": true,
+        "memoryPressure": false,
+        "distances": [
+          65,
+          135,
+          155,
+          185
+        ],
+        "events": [],
+        "save": "new-world",
+        "stepMs": 0.19999999925494194,
+        "actors": [
+          {
+            "id": "mira",
+            "x": 71.50421449169517,
+            "z": 103.50420687906444,
+            "y": 3.2001001716588506,
+            "yaw": 0.7853926294679101,
+            "state": "working",
+            "timer": -8.28333333333333,
+            "targetX": 72,
+            "targetZ": 104,
+            "routineHour": 8,
+            "seed": 731,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "oren",
+            "x": 75.5443851519376,
+            "z": 99.00029561318843,
+            "y": 3.19976440751896,
+            "yaw": -1.5708798280116516,
+            "state": "walking",
+            "timer": -8.113333333333328,
+            "targetX": 72,
+            "targetZ": 99,
+            "routineHour": 8,
+            "seed": 908,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "lumi",
+            "x": 79.54113324917853,
+            "z": 104.54110162332654,
+            "y": 3.199999992789235,
+            "yaw": -2.356192168710182,
+            "state": "walking",
+            "timer": -7.943333333333327,
+            "targetX": 73,
+            "targetZ": 98,
+            "routineHour": 8,
+            "seed": 1085,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "tavi",
+            "x": 76.00027263011589,
+            "z": 106.52168170921504,
+            "y": 3.2001054334494983,
+            "yaw": -3.141556368183301,
+            "state": "walking",
+            "timer": -7.773333333333327,
+            "targetX": 76,
+            "targetZ": 99,
+            "routineHour": 8,
+            "seed": 1262,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "sena",
+            "x": 71.51894037611783,
+            "z": 104.48107450641692,
+            "y": 3.2000999330583726,
+            "yaw": 2.3562059153507287,
+            "state": "working",
+            "timer": -7.603333333333327,
+            "targetX": 72,
+            "targetZ": 104,
+            "routineHour": 8,
+            "seed": 1439,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "elio",
+            "x": 28.267888775095344,
+            "z": 7.707162876613438,
+            "y": 1.4501006484960088,
+            "yaw": 1.1902992252239506,
+            "state": "working",
+            "timer": -6.8333333333333375,
+            "targetX": 29,
+            "targetZ": 8,
+            "routineHour": 12,
+            "seed": 1616,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-0",
+            "x": -26.1069810744375,
+            "z": 57.34701515734196,
+            "y": 3.6422522021687476,
+            "yaw": -0.9166148785986233,
+            "state": "grazing",
+            "timer": 2.4637765354476855,
+            "targetX": -20.098166489041002,
+            "targetZ": 52.46219374077762,
+            "routineHour": -1,
+            "seed": 1298351817,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-1",
+            "x": -30.09283456860409,
+            "z": 60.408009551886735,
+            "y": 4.029894520728418,
+            "yaw": -0.034014110267866174,
+            "state": "walking",
+            "timer": 0.8573131088788317,
+            "targetX": -30.171113927866898,
+            "targetZ": 62.70850095471696,
+            "routineHour": -1,
+            "seed": 2534493446,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-2",
+            "x": -31,
+            "z": 53,
+            "y": 3.515029491799651,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 5.72266736673191,
+            "targetX": -33.88060757492254,
+            "targetZ": 63.41118146582203,
+            "routineHour": -1,
+            "seed": 2664789099,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-3",
+            "x": -34,
+            "z": 53,
+            "y": 3.69823245989508,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 1.4800743016103932,
+            "targetX": -32.28664503424439,
+            "targetZ": 56.40926930683978,
+            "routineHour": -1,
+            "seed": 2980283272,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-4",
+            "x": -25,
+            "z": 58,
+            "y": 3.667857145396993,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 7.631558198016135,
+            "targetX": -30.31608375865913,
+            "targetZ": 53.96589424114253,
+            "routineHour": -1,
+            "seed": 4031226381,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-5",
+            "x": -28,
+            "z": 58,
+            "y": 3.814323284919083,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 2.1028354943419547,
+            "targetX": -20.98298507710159,
+            "targetZ": 61.128578943393165,
+            "routineHour": -1,
+            "seed": 3426073098,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-6",
+            "x": -31,
+            "z": 58,
+            "y": 3.8660736558606734,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 0.4142160907077299,
+            "targetX": -21.411650364696825,
+            "targetZ": 58.73543975364928,
+            "routineHour": -1,
+            "seed": 1501484363,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-7",
+            "x": -34,
+            "z": 58,
+            "y": 3.9743302050640343,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 3.7255966870735127,
+            "targetX": -22.856972631195738,
+            "targetZ": 54.96042433330602,
+            "routineHour": -1,
+            "seed": 3871862924,
+            "kind": "deer",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-0",
+            "x": 35.95248368956619,
+            "z": 20.940184459024277,
+            "y": 3.097009496282813,
+            "yaw": 2.1799468525421344,
+            "state": "walking",
+            "timer": 1.0369772834392914,
+            "targetX": 36.055570866907516,
+            "targetZ": 20.86826515572268,
+            "routineHour": -1,
+            "seed": 1947274189,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-1",
+            "x": 39.770349963760744,
+            "z": 17.705242106501096,
+            "y": 3.653270805402763,
+            "yaw": 2.5227978682002306,
+            "state": "idle",
+            "timer": 6.403785276226698,
+            "targetX": 47.26471972167489,
+            "targetZ": 12.314200313744426,
+            "routineHour": -1,
+            "seed": 3152352290,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-2",
+            "x": 41.5955768657293,
+            "z": 13.833784869431245,
+            "y": 2.909387993692953,
+            "yaw": 2.8656488838584786,
+            "state": "walking",
+            "timer": 1.6597384761708533,
+            "targetX": 41.5955768657293,
+            "targetZ": 13.833784869431245,
+            "routineHour": -1,
+            "seed": 2393064015,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-3",
+            "x": 42.473028787331884,
+            "z": 19.59915598942989,
+            "y": 5.038995887156133,
+            "yaw": 0.24264588336284373,
+            "state": "walking",
+            "timer": 2.312676107510923,
+            "targetX": 45.4603975097425,
+            "targetZ": 31.668217822157303,
+            "routineHour": -1,
+            "seed": 223822276,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-4",
+            "x": 41.33483396034876,
+            "z": 14.561602172106944,
+            "y": 3.119687078972106,
+            "yaw": -2.731834392004902,
+            "state": "walking",
+            "timer": 2.39916633556908,
+            "targetX": 38.893694849420484,
+            "targetZ": 8.941310281264611,
+            "routineHour": -1,
+            "seed": 2838853841,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-5",
+            "x": 30.05896478802365,
+            "z": 27.560536773538562,
+            "y": 4.325481739775676,
+            "yaw": -0.4235747443707748,
+            "state": "walking",
+            "timer": 5.221566938795149,
+            "targetX": 29.859959426641808,
+            "targetZ": 28.001920446653752,
+            "routineHour": -1,
+            "seed": 1590259558,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-6",
+            "x": 30.550934952069838,
+            "z": 25.195382058299,
+            "y": 3.2930668726919445,
+            "yaw": -2.0461323606887007,
+            "state": "walking",
+            "timer": 3.3719275283006387,
+            "targetX": 30.550934952069838,
+            "targetZ": 25.195382058299,
+            "routineHour": -1,
+            "seed": 3284643667,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-7",
+            "x": 30.805776702317942,
+            "z": 26.90799160923337,
+            "y": 4.156082624148969,
+            "yaw": -1.7032813450305366,
+            "state": "walking",
+            "timer": 0.7999747913330792,
+            "targetX": 30.05018647072827,
+            "targetZ": 26.807297395407083,
+            "routineHour": -1,
+            "seed": 1360054932,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-8",
+            "x": 42,
+            "z": 28,
+            "y": 5.829917120811628,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 4.344688721032195,
+            "targetX": 30.33358897824679,
+            "targetZ": 30.491071566371605,
+            "routineHour": -1,
+            "seed": 3730433493,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-9",
+            "x": 45,
+            "z": 28,
+            "y": 5.618274306525264,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 1.7727359840646413,
+            "targetX": 32.38217977437313,
+            "targetZ": 35.792011957501245,
+            "routineHour": -1,
+            "seed": 1805844758,
+            "kind": "bird",
+            "tier": "simplified",
+            "loaded": true
+          }
+        ]
+      },
+      "activeMixers": 30,
+      "resourceTiming": [
+        {
+          "name": "ancient-waystone-arch.glb",
+          "durationMs": 2.300000000745058,
+          "transferSize": 0
+        },
+        {
+          "name": "helios-aether-spire.glb",
+          "durationMs": 3.100000001490116,
+          "transferSize": 0
+        },
+        {
+          "name": "windchime-cottage.glb",
+          "durationMs": 2,
+          "transferSize": 0
+        },
+        {
+          "name": "ar0xia-wayfarer-prototype.glb",
+          "durationMs": 6.099999997764826,
+          "transferSize": 0
+        },
+        {
+          "name": "aether-astral-blade.glb",
+          "durationMs": 1.800000000745058,
+          "transferSize": 0
+        },
+        {
+          "name": "hollow-aether-construct.glb",
+          "durationMs": 1.9000000022351742,
+          "transferSize": 0
+        },
+        {
+          "name": "windchime-civilian.glb",
+          "durationMs": 4.899999998509884,
+          "transferSize": 0
+        },
+        {
+          "name": "aurelia-moonhart.glb",
+          "durationMs": 3.5,
+          "transferSize": 0
+        },
+        {
+          "name": "crested-skyfinch.glb",
+          "durationMs": 2.800000000745058,
+          "transferSize": 0
+        }
+      ],
+      "gpuTime": "unavailable: no timestamp query instrumentation; render submission is not GPU time"
+    },
+    {
+      "preset": "high",
+      "name": "grassland",
+      "frames": 24,
+      "averageFps": 3.1373779363896634,
+      "meanFrameMs": 318.7374999999999,
+      "p95FrameMs": 1083.199999999997,
+      "renderSubmissionMeanMs": 3.6599999997019768,
+      "systems": {
+        "m2-floating-relic-interpolation": {
+          "ms": 0.19999999552965164,
+          "calls": 25
+        },
+        "m4-helios-kinetic-interp": {
+          "ms": 0.10000000149011612,
+          "calls": 25
+        },
+        "character-visual-sync": {
+          "ms": 0.4999999962747097,
+          "calls": 25
+        },
+        "enemy-visual-sync-post": {
+          "ms": 0.7000000104308128,
+          "calls": 25
+        },
+        "combat-targeting": {
+          "ms": 0.3999999947845936,
+          "calls": 25
+        },
+        "third-person-camera": {
+          "ms": 0,
+          "calls": 25
+        },
+        "combat-vfx-post": {
+          "ms": 0,
+          "calls": 25
+        },
+        "m6-world-presentation": {
+          "ms": 2.5000000074505806,
+          "calls": 25
+        },
+        "m4-world-exploration": {
+          "ms": 0.30000000074505806,
+          "calls": 25
+        },
+        "diagnostic-camera": {
+          "ms": 0,
+          "calls": 25
+        },
+        "rpg-world-adapter": {
+          "ms": 0,
+          "calls": 25
+        },
+        "m2-floating-relic-fixed": {
+          "ms": 0.10000000149011612,
+          "calls": 45
+        },
+        "m4-helios-kinetic-fixed": {
+          "ms": 0,
+          "calls": 45
+        },
+        "m6-living-world": {
+          "ms": 22.99999998882413,
+          "calls": 45
+        },
+        "player-combat-fixed": {
+          "ms": 1.3999999985098839,
+          "calls": 45
+        },
+        "character-controller-fixed": {
+          "ms": 1.8000000081956387,
+          "calls": 45
+        },
+        "enemy-ai-and-combat-fixed": {
+          "ms": 10.5,
+          "calls": 45
+        },
+        "rapier-physics-world": {
+          "ms": 14.899999998509884,
+          "calls": 45
+        }
+      },
+      "renderer": {
+        "activeBackend": "webgl2",
+        "presetId": "high",
+        "drawCalls": 126,
+        "triangles": 930938,
+        "lines": 0,
+        "geometries": 46,
+        "textures": 10,
+        "programs": 100,
+        "gpuMemoryBytes": 52525762,
+        "viewport": {
+          "cssWidth": 960,
+          "cssHeight": 600,
+          "pixelRatio": 1,
+          "resolutionScale": 1,
+          "renderWidth": 960,
+          "renderHeight": 600,
+          "fovDeg": 55
+        }
+      },
+      "objects": 453,
+      "meshes": 76,
+      "skinnedMeshes": 30,
+      "geometryAttributeBytes": 4912840,
+      "cpuTextureDataBytes": 0,
+      "heap": {
+        "used": 46987569,
+        "total": 48688593
+      },
+      "assets": {
+        "residentCount": 89,
+        "inFlightCount": 0,
+        "accountedBytes": 4371087,
+        "totalLoadedCount": 90,
+        "totalDisposedCount": 1
+      },
+      "living": {
+        "hour": 12,
+        "day": 0,
+        "daylight": 1,
+        "weather": "clear",
+        "atmosphere": {
+          "cloud": 0,
+          "rain": 0,
+          "fog": 0,
+          "wind": 0.35,
+          "wetness": 0
+        },
+        "activeNpcs": 6,
+        "activeWildlife": 18,
+        "full": 19,
+        "simplified": 5,
+        "loadedVisuals": 24,
+        "physics": 9,
+        "pending": 0,
+        "failures": 0,
+        "chunkStates": [
+          {
+            "key": "-1:-1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:-1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:-1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "-1:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": true,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "1:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "2:0",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "-1:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": true,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": true,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "1:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "full",
+            "wildlife": "full"
+          },
+          {
+            "key": "2:1",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "-1:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "0:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "unloaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          },
+          {
+            "key": "1:2",
+            "regionId": "aurelia-basin",
+            "visual": "resident-base",
+            "physics": true,
+            "livingVisual": "loaded",
+            "livingPhysics": false,
+            "npc": "simplified",
+            "wildlife": "simplified"
+          }
+        ],
+        "activeChunks": [
+          "-1:-1",
+          "0:-1",
+          "1:-1",
+          "-1:0",
+          "0:0",
+          "1:0",
+          "2:0",
+          "-1:1",
+          "0:1",
+          "1:1",
+          "2:1",
+          "-1:2",
+          "0:2",
+          "1:2"
+        ],
+        "region": "aurelia-basin",
+        "residentBaseWorld": true,
+        "memoryPressure": false,
+        "distances": [
+          65,
+          135,
+          155,
+          185
+        ],
+        "events": [],
+        "save": "new-world",
+        "stepMs": 0.5,
+        "actors": [
+          {
+            "id": "mira",
+            "x": 71.50421449169517,
+            "z": 103.50420687906444,
+            "y": 3.2001001716588506,
+            "yaw": 0.7853926294679101,
+            "state": "talking",
+            "timer": 4,
+            "targetX": 72,
+            "targetZ": 104,
+            "routineHour": 8,
+            "seed": 731,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "oren",
+            "x": 72.74438516167615,
+            "z": 99.00006208413072,
+            "y": 3.2,
+            "yaw": -1.570879730029894,
+            "state": "walking",
+            "timer": -10.113333333333332,
+            "targetX": 72,
+            "targetZ": 99,
+            "routineHour": 8,
+            "seed": 908,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "lumi",
+            "x": 77.56122947552441,
+            "z": 102.56120742234756,
+            "y": 3.2,
+            "yaw": -2.3561920727268046,
+            "state": "walking",
+            "timer": -9.94333333333333,
+            "targetX": 73,
+            "targetZ": 98,
+            "routineHour": 8,
+            "seed": 1085,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "tavi",
+            "x": 76.00017114159863,
+            "z": 103.72168171105432,
+            "y": 3.2,
+            "yaw": -3.141556407690763,
+            "state": "walking",
+            "timer": -9.77333333333333,
+            "targetX": 76,
+            "targetZ": 99,
+            "routineHour": 8,
+            "seed": 1262,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "sena",
+            "x": 71.51894037611783,
+            "z": 104.48107450641692,
+            "y": 3.2000999330583726,
+            "yaw": 2.3562059153507287,
+            "state": "working",
+            "timer": -9.60333333333333,
+            "targetX": 72,
+            "targetZ": 104,
+            "routineHour": 8,
+            "seed": 1439,
+            "kind": "npc",
+            "tier": "simplified",
+            "loaded": true
+          },
+          {
+            "id": "elio",
+            "x": 28.267888775095344,
+            "z": 7.707162876613438,
+            "y": 1.4501006484960088,
+            "yaw": 1.1902992252239506,
+            "state": "working",
+            "timer": -10.200000000000012,
+            "targetX": 29,
+            "targetZ": 8,
+            "routineHour": 12,
+            "seed": 1616,
+            "kind": "npc",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-0",
+            "x": -26.767336518503726,
+            "z": 58.1909362943843,
+            "y": 3.741529867257923,
+            "yaw": -1.0052948043290013,
+            "state": "walking",
+            "timer": 5.818049147011094,
+            "targetX": -28.256481731342113,
+            "targetZ": 47.64418283685701,
+            "routineHour": -1,
+            "seed": 2601830925,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-1",
+            "x": -30.10096258489648,
+            "z": 60.72569230943918,
+            "y": 4.053025271257211,
+            "yaw": -0.035253909853010565,
+            "state": "grazing",
+            "timer": 3.3182219510898054,
+            "targetX": -33.09837902690678,
+            "targetZ": 47.00892348912954,
+            "routineHour": -1,
+            "seed": 1981570458,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-2",
+            "x": -31,
+            "z": 53,
+            "y": 3.5150268833397424,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 2.356000700065246,
+            "targetX": -33.88060757492254,
+            "targetZ": 63.41118146582203,
+            "routineHour": -1,
+            "seed": 2664789099,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-3",
+            "x": -34,
+            "z": 53,
+            "y": 3.6979312859487257,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 5.810446115707364,
+            "targetX": -30.45881685781113,
+            "targetZ": 51.80340504606619,
+            "routineHour": -1,
+            "seed": 3348007740,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-4",
+            "x": -25,
+            "z": 58,
+            "y": 3.6677217134577225,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 4.264891531349478,
+            "targetX": -30.31608375865913,
+            "targetZ": 53.96589424114253,
+            "routineHour": -1,
+            "seed": 4031226381,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-5",
+            "x": -28,
+            "z": 58,
+            "y": 3.8655741757332,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 2.4193369469915824,
+            "targetX": -28.512368348941397,
+            "targetZ": 67.59531378770579,
+            "routineHour": -1,
+            "seed": 419477726,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-6",
+            "x": -31,
+            "z": 58,
+            "y": 3.8660665866857746,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 1.8571156959670296,
+            "targetX": -20.256257176577677,
+            "targetZ": 51.524102819308666,
+            "routineHour": -1,
+            "seed": 1102696367,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "moonhart-7",
+            "x": -34,
+            "z": 58,
+            "y": 3.9745464977470695,
+            "yaw": 0,
+            "state": "grazing",
+            "timer": 0.35893002040684474,
+            "targetX": -22.856972631195738,
+            "targetZ": 54.96042433330602,
+            "routineHour": -1,
+            "seed": 3871862924,
+            "kind": "deer",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-0",
+            "x": 35.95248368956619,
+            "z": 20.940184459024277,
+            "y": 3.097009496282813,
+            "yaw": 2.1799468525421344,
+            "state": "idle",
+            "timer": 4.232673193917928,
+            "targetX": 34.807702915765624,
+            "targetZ": 33.97556721520645,
+            "routineHour": -1,
+            "seed": 2469133649,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-1",
+            "x": 39.770349963760744,
+            "z": 17.705242106501096,
+            "y": 3.653270805402763,
+            "yaw": 2.5227978682002306,
+            "state": "idle",
+            "timer": 3.037118609560036,
+            "targetX": 47.26471972167489,
+            "targetZ": 12.314200313744426,
+            "routineHour": -1,
+            "seed": 3152352290,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-2",
+            "x": 41.5955768657293,
+            "z": 13.833784869431245,
+            "y": 2.909387993692953,
+            "yaw": 2.8656488838584786,
+            "state": "idle",
+            "timer": 6.724897358535482,
+            "targetX": 34.18445425760372,
+            "targetZ": 21.94349690797744,
+            "routineHour": -1,
+            "seed": 3835570931,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-3",
+            "x": 43.25791679268686,
+            "z": 22.77012775375715,
+            "y": 5.556766214169769,
+            "yaw": 0.24264588336287116,
+            "state": "idle",
+            "timer": 7.560482890158891,
+            "targetX": 47.20708198191574,
+            "targetZ": 10.04773977065896,
+            "routineHour": -1,
+            "seed": 4016140088,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-4",
+            "x": 41.940016405189056,
+            "z": 11.394277267440849,
+            "y": 2.0157220499554143,
+            "yaw": 1.5493271082642157,
+            "state": "walking",
+            "timer": 3.333788189819704,
+            "targetX": 52.70162081124239,
+            "targetZ": 11.625356008769685,
+            "routineHour": -1,
+            "seed": 907040917,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-5",
+            "x": 29.908256757907836,
+            "z": 27.894799445853383,
+            "y": 4.454341056492925,
+            "yaw": -0.42357474437076686,
+            "state": "walking",
+            "timer": 1.8549002721284835,
+            "targetX": 29.859959426641808,
+            "targetZ": 28.001920446653752,
+            "routineHour": -1,
+            "seed": 1590259558,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-6",
+            "x": 30.550934952069838,
+            "z": 25.195382058299,
+            "y": 3.2930668726919445,
+            "yaw": -2.0461323606887007,
+            "state": "walking",
+            "timer": 0.005260861633970909,
+            "targetX": 30.550934952069838,
+            "targetZ": 25.195382058299,
+            "routineHour": -1,
+            "seed": 3284643667,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-7",
+            "x": 34.73327805040879,
+            "z": 23.645722633867766,
+            "y": 3.726701430101938,
+            "yaw": 2.231364652950685,
+            "state": "walking",
+            "timer": 4.563791103412717,
+            "targetX": 43.41570817038126,
+            "targetZ": 16.8993358081814,
+            "routineHour": -1,
+            "seed": 2956696840,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-8",
+            "x": 42,
+            "z": 28,
+            "y": 5.829917120811628,
+            "yaw": 0,
+            "state": "idle",
+            "timer": 0.9780220543655278,
+            "targetX": 30.33358897824679,
+            "targetZ": 30.491071566371605,
+            "routineHour": -1,
+            "seed": 3730433493,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          },
+          {
+            "id": "skyfinch-9",
+            "x": 47.30009226341917,
+            "z": 30.176546199265506,
+            "y": 5.437246409963567,
+            "yaw": 0.8129891143627389,
+            "state": "walking",
+            "timer": 1.5226819346969322,
+            "targetX": 49.17889765876941,
+            "targetZ": 31.954434333339787,
+            "routineHour": -1,
+            "seed": 28166826,
+            "kind": "bird",
+            "tier": "full",
+            "loaded": true
+          }
+        ]
+      },
+      "activeMixers": 30,
+      "resourceTiming": [
+        {
+          "name": "ancient-waystone-arch.glb",
+          "durationMs": 2.300000000745058,
+          "transferSize": 0
+        },
+        {
+          "name": "helios-aether-spire.glb",
+          "durationMs": 3.100000001490116,
+          "transferSize": 0
+        },
+        {
+          "name": "windchime-cottage.glb",
+          "durationMs": 2,
+          "transferSize": 0
+        },
+        {
+          "name": "ar0xia-wayfarer-prototype.glb",
+          "durationMs": 6.099999997764826,
+          "transferSize": 0
+        },
+        {
+          "name": "aether-astral-blade.glb",
+          "durationMs": 1.800000000745058,
+          "transferSize": 0
+        },
+        {
+          "name": "hollow-aether-construct.glb",
+          "durationMs": 1.9000000022351742,
+          "transferSize": 0
+        },
+        {
+          "name": "windchime-civilian.glb",
+          "durationMs": 4.899999998509884,
+          "transferSize": 0
+        },
+        {
+          "name": "aurelia-moonhart.glb",
+          "durationMs": 3.5,
+          "transferSize": 0
+        },
+        {
+          "name": "crested-skyfinch.glb",
+          "durationMs": 2.800000000745058,
+          "transferSize": 0
+        }
+      ],
+      "gpuTime": "unavailable: no timestamp query instrumentation; render submission is not GPU time"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "[.WebGL-0x1894003c0200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): Running out of reserved outsideRenderPass queueSerial. ending renderPass now.",
+    "[.WebGL-0x1894003c0200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): Running out of reserved outsideRenderPass queueSerial. ending renderPass now.",
+    "[.WebGL-0x1894003c0200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): Running out of reserved outsideRenderPass queueSerial. ending renderPass now.",
+    "[.WebGL-0x1894003c0200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): Running out of reserved outsideRenderPass queueSerial. ending renderPass now. (this message will no longer repeat)"
+  ]
+}

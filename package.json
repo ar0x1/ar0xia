@@ -1,0 +1,26 @@
+{
+  "name": "ar0xia",
+  "version": "0.9.0",
+  "private": true,
+  "description": "AR0XIA — Original Anime Open-World RPG (M9 Connected Regional Expansion)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "generate:assets": "node scripts/generate-m2-assets.mjs && node scripts/generate-m3-character.mjs && node scripts/generate-m4-world-assets.mjs && node scripts/generate-m5-combat-assets.mjs && node scripts/generate-m6-living-assets.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-simd-compat": "0.21.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "5.1.2"
+  }
+}
