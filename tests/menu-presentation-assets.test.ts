@@ -62,6 +62,11 @@ describe("Self-hosted title presentation assets", () => {
     expect(title).not.toContain("Sound on");
     expect(settings).toContain('toggle("Mute all audio", "muted")');
   });
+  it("does not ship orphaned sound-button icons", () => {
+    for (const name of ["volume-2", "volume-x"]) {
+      expect(existsSync(join(root, `icons/${name}.svg`))).toBe(false);
+    }
+  });
   it("loads presentation assets locally instead of relying on font CDNs or an animation service", () => {
     const css = readFileSync("src/ui/menu/cinematic.css", "utf8");
     for (const match of css.matchAll(/url\(["']?([^\s"')]+)/g)) {

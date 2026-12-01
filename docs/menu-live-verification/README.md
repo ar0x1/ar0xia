@@ -49,3 +49,16 @@ category for the removed text, checks no title Sound button, and exercises real
 FOV/mute/reduced-motion controls plus existing page navigation. Fresh results and
 title/Graphics screenshots are under `settings-cleanup/`; the earlier screenshots
 above document the preceding revision.
+
+## Follow-up: unused image audit
+
+Audited all 26 standalone runtime UI PNG/SVG files against source references,
+including dynamically selected icons. Removed only `icons/volume-2.svg` and
+`icons/volume-x.svg` (919 bytes total), orphaned by the removed title Sound button.
+All remaining 24 runtime images are referenced. Kept the save-delete trash-can
+icon, source character textures required for reimport, licensing/provenance,
+and documentation screenshots; those are not unused runtime artwork.
+
+Typecheck, 34 files / 250 tests, build, and `verify-menu-pages.cjs` PASS after
+removal; browser run reported no console, page or failed-network errors. Browser
+scratch output: `.cache/menu-redesign/unused-images/` (not committed).
