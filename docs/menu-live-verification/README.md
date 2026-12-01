@@ -1,0 +1,36 @@
+# Live-world menu revision
+
+Current menu verification, superseding the illustrated-background screenshots in
+`../menu-cinematic-verification/`.
+
+## Changes
+
+- Deleted title key art, its DOM/CSS, camera cuts/fade overlay, and both requested title lines.
+- Existing world renderer and menu clock stay live; one bounded continuous scenic camera, including Low quality. Gameplay simulation remains frozen. Reduced motion stops the camera.
+- Shared teal/gold page chrome, licensed local icons, responsive Settings categories, real Codex collection filters/search, honest empty Gallery, current/backup checkpoint cards and static manually scrollable Credits.
+- Normal Back via keyboard, pointer and controller; no Credits roll or hold-to-skip. No save schema, gameplay, combat, physics or world-generation changes.
+- Kenney Game Icons (five unmodified PNGs, CC0) and additional pinned Lucide SVGs. Local licenses and immutable archive/source provenance: `public/assets/ui/SOURCES.json`.
+
+## Executed checks
+
+- `npm run typecheck`: PASS.
+- `npm test`: 34 files, 248 tests PASS (including continuous-camera and local-asset tests).
+- `npm run build`: PASS.
+- `scripts/verify-menu-pages.cjs`: PASS, no browser/console/network errors. Actual Low-quality camera position and menu-clock changes while gameplay ticks stay zero are recorded in `pages/results.json`. All six Settings tabs, FOV/mute, reduced motion, 320/390px page widths, Codex filters/search/empty Gallery, empty saves, static/manual Credits and immediate Enter/simulated gamepad A Back checked.
+- `scripts/verify-menu-cinematic.cjs`: updated for live world; PASS, no errors. Six title viewports (320–2560px), keyboard/first focus, local fonts/icons, mute persistence, 44px title controls, readable font/150% scale, reduced motion, New Journey → real checkpoint → Continue all pass. See `title/results.json`.
+- Existing `scripts/verify-menu-data.cjs`: PASS in isolated storage, no errors. Real graphics rollback, current/backup capture, export/download, backup load/position restore, New Journey backup preservation, native JSON import, selective delete and typed reset. See `data/results.json`.
+
+Screenshots under `pages/`, `title/` and `data/` are production-build browser captures.
+Desktop Settings/Codex/Saves/Credits and portrait layouts reviewed. These are Chromium
+WebGL2/SwiftShader tests, not hardware FPS measurements, physical-controller tests,
+WebGPU coverage, or physical-phone certification. No new 100-pause-cycle claim.
+
+## Reproduce
+
+Run `npm run build` and `npm run preview` (port 4173). Browser scripts use Playwright
+and `@sparticuz/chromium` installed separately outside runtime dependencies. Set
+`AR0XIA_BROWSER_TOOLS` to their package directory (default `/tmp/ar0xia-browser`).
+This sandbox also needs `LD_LIBRARY_PATH=/tmp/al2023/lib` for bundled Chromium.
+Run each script with Node; optionally set `MENU_VERIFICATION_DIR` to a scratch
+output directory. Data verification needs that output directory created first.
+Destructive save actions run only inside fresh isolated browser storage.

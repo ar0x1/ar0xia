@@ -1,0 +1,316 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    "Direct title, six named actions, New Journey first-focus, disabled Continue, fonts/icons loaded locally, no image background or removed title lines; no removed metadata restored",
+    "Keyboard arrows skip disabled Continue and Enter opens Settings; Escape restores Title",
+    "Sound control updates the actual settings and survives reload",
+    "Six viewport layouts, 44px minimum controls, scroll reachability, 150% UI scale/readable font and both reduced-motion paths passed",
+    "Actual New Journey -> Playing -> save/Quit to Title enables and focuses primary Continue; New Journey retains backup confirmation; Continue returns to Playing"
+  ],
+  "layouts": [
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1253,
+      "clientWidth": 1253,
+      "rootCount": 1,
+      "targets": [
+        {
+          "name": "New Journey",
+          "height": 83
+        },
+        {
+          "name": "Continue",
+          "height": 48
+        },
+        {
+          "name": "Load / Saves",
+          "height": 48
+        },
+        {
+          "name": "Settings",
+          "height": 48
+        },
+        {
+          "name": "Codex / Gallery",
+          "height": 48
+        },
+        {
+          "name": "Credits",
+          "height": 48
+        },
+        {
+          "name": "Mute audio",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 960,
+      "height": 568,
+      "scrollWidth": 835,
+      "clientWidth": 835,
+      "rootCount": 1,
+      "targets": [
+        {
+          "name": "New Journey",
+          "height": 71.6875
+        },
+        {
+          "name": "Continue",
+          "height": 44
+        },
+        {
+          "name": "Load / Saves",
+          "height": 44
+        },
+        {
+          "name": "Settings",
+          "height": 44
+        },
+        {
+          "name": "Codex / Gallery",
+          "height": 44
+        },
+        {
+          "name": "Credits",
+          "height": 44
+        },
+        {
+          "name": "Mute audio",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 335,
+      "clientWidth": 335,
+      "rootCount": 1,
+      "targets": [
+        {
+          "name": "New Journey",
+          "height": 81.34375
+        },
+        {
+          "name": "Continue",
+          "height": 48
+        },
+        {
+          "name": "Load / Saves",
+          "height": 48
+        },
+        {
+          "name": "Settings",
+          "height": 48
+        },
+        {
+          "name": "Codex / Gallery",
+          "height": 48
+        },
+        {
+          "name": "Credits",
+          "height": 48
+        },
+        {
+          "name": "Mute audio",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 275,
+      "clientWidth": 275,
+      "rootCount": 1,
+      "targets": [
+        {
+          "name": "New Journey",
+          "height": 81.34375
+        },
+        {
+          "name": "Continue",
+          "height": 48
+        },
+        {
+          "name": "Load / Saves",
+          "height": 59.875
+        },
+        {
+          "name": "Settings",
+          "height": 59.875
+        },
+        {
+          "name": "Codex / Gallery",
+          "height": 59.875
+        },
+        {
+          "name": "Credits",
+          "height": 59.875
+        },
+        {
+          "name": "Mute audio",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 734,
+      "clientWidth": 734,
+      "rootCount": 1,
+      "targets": [
+        {
+          "name": "New Journey",
+          "height": 71.6875
+        },
+        {
+          "name": "Continue",
+          "height": 44
+        },
+        {
+          "name": "Load / Saves",
+          "height": 44
+        },
+        {
+          "name": "Settings",
+          "height": 44
+        },
+        {
+          "name": "Codex / Gallery",
+          "height": 44
+        },
+        {
+          "name": "Credits",
+          "height": 44
+        },
+        {
+          "name": "Mute audio",
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1080,
+      "scrollWidth": 2227,
+      "clientWidth": 2227,
+      "rootCount": 1,
+      "targets": [
+        {
+          "name": "New Journey",
+          "height": 83
+        },
+        {
+          "name": "Continue",
+          "height": 48
+        },
+        {
+          "name": "Load / Saves",
+          "height": 48
+        },
+        {
+          "name": "Settings",
+          "height": 48
+        },
+        {
+          "name": "Codex / Gallery",
+          "height": 48
+        },
+        {
+          "name": "Credits",
+          "height": 48
+        },
+        {
+          "name": "Mute audio",
+          "height": 44
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "fonts": [
+      true,
+      true
+    ],
+    "images": [
+      {
+        "src": "/assets/ui/icons/compass.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/arrow-right.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/rotate-ccw.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/arrow-right.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/folder-open.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/arrow-right.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/settings-2.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/arrow-right.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/book-open.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/arrow-right.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/scroll-text.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/arrow-right.svg",
+        "loaded": true
+      },
+      {
+        "src": "/assets/ui/icons/volume-2.svg",
+        "loaded": true
+      }
+    ]
+  },
+  "settingReducedMotion": {
+    ".menu-resonance": {
+      "animation": "none",
+      "display": "block"
+    },
+    ".menu-motes": {
+      "animation": "none",
+      "display": "none"
+    }
+  },
+  "osReducedMotion": {
+    ".menu-resonance": {
+      "animation": "none",
+      "display": "block"
+    },
+    ".menu-motes": {
+      "animation": "none",
+      "display": "none"
+    }
+  }
+}

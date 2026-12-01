@@ -10,7 +10,7 @@ const tools = createRequire(
   ),
 );
 const out =
-  process.env.MENU_VERIFICATION_DIR || "docs/menu-cinematic-verification";
+  process.env.MENU_VERIFICATION_DIR || "docs/menu-live-verification/title";
 fs.mkdirSync(out, { recursive: true });
 (async () => {
   let browser;
@@ -44,7 +44,12 @@ fs.mkdirSync(out, { recursive: true });
       );
       await p.waitForSelector(".menu-title", { timeout: 90000 });
       await p.evaluate(() => document.fonts.ready);
-      await p.locator(".menu-keyart").evaluate((i) => i.decode());
+      assert.equal(
+        await p
+          .locator(".menu-keyart,.menu-brand-overline,.menu-title-invitation")
+          .count(),
+        0,
+      );
     };
     await boot();
     assert.equal(
@@ -74,9 +79,7 @@ fs.mkdirSync(out, { recursive: true });
       fonts: ["Cinzel", "Manrope"].map((f) =>
         document.fonts.check(`16px ${f}`),
       ),
-      images: [
-        ...document.querySelectorAll(".menu-title img,.menu-keyart"),
-      ].map((i) => ({
+      images: [...document.querySelectorAll(".menu-title img")].map((i) => ({
         src: i.getAttribute("src"),
         loaded: i.complete && i.naturalWidth > 0,
       })),
@@ -85,7 +88,7 @@ fs.mkdirSync(out, { recursive: true });
     assert(assets.images.every((i) => i.loaded));
     r.assets = assets;
     r.checks.push(
-      "Direct title, six named actions, New Journey first-focus, disabled Continue, fonts/art/icons loaded locally; no removed metadata restored",
+      "Direct title, six named actions, New Journey first-focus, disabled Continue, fonts/icons loaded locally, no image background or removed title lines; no removed metadata restored",
     );
     // Roving keyboard navigation must skip Continue, including across the two-column layout.
     await p.keyboard.press("ArrowDown");
@@ -210,7 +213,7 @@ fs.mkdirSync(out, { recursive: true });
     const motion = () =>
       p.evaluate(() =>
         Object.fromEntries(
-          [".menu-keyart", ".menu-resonance", ".menu-motes"].map((s) => {
+          [".menu-resonance", ".menu-motes"].map((s) => {
             const e = document.querySelector(s),
               c = getComputedStyle(e);
             return [s, { animation: c.animationName, display: c.display }];
@@ -218,7 +221,6 @@ fs.mkdirSync(out, { recursive: true });
         ),
       );
     r.settingReducedMotion = await motion();
-    assert.equal(r.settingReducedMotion[".menu-keyart"].animation, "none");
     assert.equal(r.settingReducedMotion[".menu-resonance"].animation, "none");
     assert.equal(r.settingReducedMotion[".menu-motes"].display, "none");
     await p.evaluate(() =>
@@ -226,7 +228,6 @@ fs.mkdirSync(out, { recursive: true });
     );
     await p.emulateMedia({ reducedMotion: "reduce" });
     r.osReducedMotion = await motion();
-    assert.equal(r.osReducedMotion[".menu-keyart"].animation, "none");
     assert.equal(r.osReducedMotion[".menu-resonance"].animation, "none");
     r.checks.push(
       "Six viewport layouts, 44px minimum controls, scroll reachability, 150% UI scale/readable font and both reduced-motion paths passed",

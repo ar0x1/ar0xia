@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const root = "public/assets/ui";
@@ -21,12 +21,20 @@ describe("Self-hosted title presentation assets", () => {
     const license = readFileSync(join(root, "icons/LICENSE"), "utf8");
     expect(license).toContain("ISC License");
     expect(license).toContain("The MIT License");
-    expect(sources.art.source).toContain("not a gameplay screenshot");
+    expect(sources.kenney.license).toContain("CC0");
+    expect(readFileSync(join(root, "kenney/LICENSE.txt"), "utf8")).toContain(
+      "License (CC0)",
+    );
+    expect(sources.background.source).toContain("Live in-engine 3D world");
   });
-  it("ships compressed title artwork and keeps the entire local UI asset pack under 512 KiB", () => {
-    const art = readFileSync(join(root, "waterline-title-art.webp"));
-    expect(art.toString("ascii", 0, 4)).toBe("RIFF");
-    expect(art.toString("ascii", 8, 12)).toBe("WEBP");
+  it("ships no title background image and keeps the entire local UI asset pack under 512 KiB", () => {
+    expect(existsSync(join(root, "waterline-title-art.webp"))).toBe(false);
+    const title = readFileSync("src/ui/menu/screens/TitleScreen.ts", "utf8");
+    expect(title).not.toContain("AN ORIGINAL OPEN-WORLD ADVENTURE");
+    expect(title).not.toContain("For every road still waiting");
+    expect(readFileSync("src/ui/menu/index.ts", "utf8")).not.toContain(
+      "menu-keyart",
+    );
     const size = (dir: string): number =>
       readdirSync(dir).reduce((total, file) => {
         const p = join(dir, file),

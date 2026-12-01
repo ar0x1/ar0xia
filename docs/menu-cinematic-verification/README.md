@@ -1,3 +1,5 @@
+> Historical image-background revision. Superseded by [live-world verification](../menu-live-verification/README.md); these screenshots are not the current UI.
+
 # Cinematic Waterline menu redesign
 
 ## Delivered
