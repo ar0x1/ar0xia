@@ -1,3 +1,5 @@
+> Superseded by `../elbow-hinge-verification`: the user still observed elbow pinching and blade tilt after this attempt. Retained as historical evidence.
+
 # Neutral wrist and sword grip correction
 
 ## Why the prior attempt failed

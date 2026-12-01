@@ -1,0 +1,101 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader",
+  "errors": [],
+  "passed": true,
+  "cycles": [
+    {
+      "state": "idle",
+      "frames": 120,
+      "minGripZ": 0.1411080584460791,
+      "maxGripX": -0.33861975720174087,
+      "minBladeZ": 0.0265106385280183,
+      "maxBladeX": -0.2706288575750769,
+      "minBladeY": 0.880344797635263,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0,
+      "maxMeasuredElbowTwistRad": 0.20132586129401012,
+      "maxBladeVertical": 0.05765497744592258,
+      "minForwardDot": 0.9975779400057417
+    },
+    {
+      "state": "walk",
+      "frames": 120,
+      "minGripZ": 0.23213098231261853,
+      "maxGripX": -0.3452227794787035,
+      "minBladeZ": 0.11753356695205834,
+      "maxBladeX": -0.27790071568324937,
+      "minBladeY": 0.9699102905655119,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0,
+      "maxMeasuredElbowTwistRad": 0.20132585335274733,
+      "maxBladeVertical": 0.061268428217720584,
+      "minForwardDot": 0.9975779385587761
+    },
+    {
+      "state": "run",
+      "frames": 120,
+      "minGripZ": 0.26479657429659653,
+      "maxGripX": -0.334348723440943,
+      "minBladeZ": 0.15019915298788836,
+      "maxBladeX": -0.26602452920269803,
+      "minBladeY": 0.739474027017991,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0,
+      "maxMeasuredElbowTwistRad": 0.2013258702690219,
+      "maxBladeVertical": 0.060793979068248696,
+      "minForwardDot": 0.9975779403595681
+    },
+    {
+      "state": "sprint",
+      "frames": 120,
+      "minGripZ": 0.3827767963604529,
+      "maxGripX": -0.33542899711702034,
+      "minBladeZ": 0.2681793741501566,
+      "maxBladeX": -0.2671833372986977,
+      "minBladeY": 0.7752539375104508,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0,
+      "maxMeasuredElbowTwistRad": 0.20132586514632433,
+      "maxBladeVertical": 0.061411777115768965,
+      "minForwardDot": 0.9975779413504919
+    },
+    {
+      "state": "crouch-idle",
+      "frames": 120,
+      "minGripZ": 0.4506980566355381,
+      "maxGripX": -0.3378197429351282,
+      "minBladeZ": 0.3361006315993751,
+      "maxBladeX": -0.2697615215486339,
+      "minBladeY": 0.5018925688487105,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0,
+      "maxMeasuredElbowTwistRad": 0.20132584323658786,
+      "maxBladeVertical": 0.05735147757302184,
+      "minForwardDot": 0.9975779420985492
+    },
+    {
+      "state": "crouch-walk",
+      "frames": 120,
+      "minGripZ": 0.4509112636620216,
+      "maxGripX": -0.3364134229183833,
+      "minBladeZ": 0.33631383558922356,
+      "maxBladeX": -0.26824256257804774,
+      "minBladeY": 0.46642722381058865,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0,
+      "maxMeasuredElbowTwistRad": 0.2013258491513995,
+      "maxBladeVertical": 0.061211054919142846,
+      "minForwardDot": 0.9975779420017271
+    }
+  ],
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}

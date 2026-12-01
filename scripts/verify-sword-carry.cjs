@@ -9,7 +9,7 @@ const tools = createRequire(
     "package.json",
   ),
 );
-const out = "docs/wrist-grip-verification";
+const out = "docs/elbow-hinge-verification";
 fs.mkdirSync(out, { recursive: true });
 (async () => {
   let browser;
@@ -89,6 +89,8 @@ fs.mkdirSync(out, { recursive: true });
           maxGripError: 0,
           maxWristBendRad: 0,
           maxForearmRollRad: 0,
+          maxMeasuredElbowTwistRad: 0,
+          maxBladeVertical: 0,
           minForwardDot: 1,
         };
         for (let frame = 0; frame < 120; frame++) {
@@ -113,6 +115,20 @@ fs.mkdirSync(out, { recursive: true });
             rig.swordCarry.appliedForearmRollRad,
           );
           const hand = rig.findBoneByName("J_Bip_R_Hand");
+          const lower = rig.findBoneByName("J_Bip_R_LowerArm");
+          const bind = rig.swordCarry.bind[1];
+          const delta = lower.quaternion
+            .clone()
+            .multiply(bind.clone().invert());
+          const axis = hand.position.clone().applyQuaternion(bind).normalize();
+          const projection = Math.abs(
+            delta.x * axis.x + delta.y * axis.y + delta.z * axis.z,
+          );
+          sample.maxMeasuredElbowTwistRad = Math.max(
+            sample.maxMeasuredElbowTwistRad,
+            2 * Math.atan2(projection, Math.abs(delta.w)),
+          );
+
           sample.maxWristBendRad = Math.max(
             sample.maxWristBendRad,
             hand.quaternion.angleTo(rig.swordCarry.bind[2]),
@@ -121,6 +137,10 @@ fs.mkdirSync(out, { recursive: true });
           sample.maxGripError = Math.max(
             sample.maxGripError,
             modelGrip.distanceTo(pos),
+          );
+          sample.maxBladeVertical = Math.max(
+            sample.maxBladeVertical,
+            Math.abs(v.set(0, 1, 0).transformDirection(m).y),
           );
           sample.minForwardDot = Math.min(
             sample.minForwardDot,
@@ -154,7 +174,15 @@ fs.mkdirSync(out, { recursive: true });
         s.state + " blade must not cross between the legs",
       );
       assert(s.minBladeY > 0.25, s.state + " blade must not drag along ground");
-      assert(s.minForwardDot > 0.7);
+      assert(s.minForwardDot > 0.99);
+      assert(
+        s.maxBladeVertical < 0.08,
+        s.state + " sword should remain near-level",
+      );
+      assert(
+        s.maxMeasuredElbowTwistRad < 0.25,
+        s.state + " elbow must not axially twist",
+      );
       assert(s.maxGripError < 1e-6);
       assert(s.maxForearmRollRad <= 1.2);
       assert(
