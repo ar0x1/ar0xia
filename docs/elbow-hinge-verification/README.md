@@ -1,3 +1,5 @@
+> Superseded by `../palm-grip-verification` after user image-17: elbow-frame metrics missed the palm-axis and finger-grip problem. Retained unchanged screenshots/results as historical evidence.
+
 # Elbow-frame carry correction
 
 Supersedes the neutral-wrist / limited-roll attempt in `../wrist-grip-verification` (user still reported tilted blade and pinched arm).

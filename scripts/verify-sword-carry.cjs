@@ -9,7 +9,7 @@ const tools = createRequire(
     "package.json",
   ),
 );
-const out = "docs/elbow-hinge-verification";
+const out = process.env.SWORD_VERIFICATION_DIR || "docs/palm-grip-verification";
 fs.mkdirSync(out, { recursive: true });
 (async () => {
   let browser;
@@ -92,6 +92,10 @@ fs.mkdirSync(out, { recursive: true });
           maxMeasuredElbowTwistRad: 0,
           maxBladeVertical: 0,
           minForwardDot: 1,
+          minPalmWidthDot: 1,
+          maxPalmCenterError: 0,
+          maxFingerPoseError: 0,
+          fingerJoints: 0,
         };
         for (let frame = 0; frame < 120; frame++) {
           rig.syncTransformAndAnimation(
@@ -107,7 +111,7 @@ fs.mkdirSync(out, { recursive: true });
           root.updateWorldMatrix(true, true);
           const inverse = root.matrixWorld.clone().invert(),
             m = model.matrixWorld.clone().premultiply(inverse);
-          const pos = grip.getWorldPosition(v).applyMatrix4(inverse);
+          const pos = grip.getWorldPosition(v).applyMatrix4(inverse).clone();
           sample.minGripZ = Math.min(sample.minGripZ, pos.z);
           sample.maxGripX = Math.max(sample.maxGripX, pos.x);
           sample.maxForearmRollRad = Math.max(
@@ -116,6 +120,27 @@ fs.mkdirSync(out, { recursive: true });
           );
           const hand = rig.findBoneByName("J_Bip_R_Hand");
           const lower = rig.findBoneByName("J_Bip_R_LowerArm");
+          const palmMatrix = model.matrixWorld
+            .clone()
+            .premultiply(hand.matrixWorld.clone().invert());
+          sample.minPalmWidthDot = Math.min(
+            sample.minPalmWidthDot,
+            tmp.set(0, 1, 0).transformDirection(palmMatrix).x,
+          );
+          sample.maxPalmCenterError = Math.max(
+            sample.maxPalmCenterError,
+            tmp
+              .set(0, 0, 0)
+              .applyMatrix4(palmMatrix)
+              .distanceTo(v.set(0.008, 0.092, -0.025)),
+          );
+          sample.fingerJoints = rig.swordGrip.joints.length;
+          for (const joint of rig.swordGrip.joints)
+            sample.maxFingerPoseError = Math.max(
+              sample.maxFingerPoseError,
+              joint.bone.quaternion.angleTo(joint.target),
+            );
+
           const bind = rig.swordCarry.bind[1];
           const delta = lower.quaternion
             .clone()
@@ -175,6 +200,19 @@ fs.mkdirSync(out, { recursive: true });
       );
       assert(s.minBladeY > 0.25, s.state + " blade must not drag along ground");
       assert(s.minForwardDot > 0.99);
+      assert(
+        s.minPalmWidthDot > 0.999,
+        s.state + " hilt must cross palm width, not palm normal",
+      );
+      assert(
+        s.maxPalmCenterError < 0.0001,
+        s.state + " hilt must sit inside the curled fingers",
+      );
+      assert.equal(s.fingerJoints, 15);
+      assert(
+        s.maxFingerPoseError < 0.001,
+        s.state + " fingers must retain fitted grip throughout mixer cycle",
+      );
       assert(
         s.maxBladeVertical < 0.08,
         s.state + " sword should remain near-level",
@@ -249,7 +287,7 @@ fs.mkdirSync(out, { recursive: true });
           );
         c.position
           .copy(center)
-          .add(c.position.clone().set(side * 0.75, 0.17, 0.42));
+          .add(c.position.clone().set(side * 0.37, 0.12, 0.3));
         c.lookAt(center);
       }, side);
       await p.screenshot({
@@ -257,6 +295,29 @@ fs.mkdirSync(out, { recursive: true });
         timeout: 120000,
       });
     }
+    r.unarmed = await p.evaluate(() => {
+      const a = window.__AR0XIA_RUNTIME__.app,
+        rig = a.characterVisualRig,
+        tf = a.characterController.getTransformSnapshot();
+      rig.setSwordCarry(false);
+      for (let i = 0; i < 90; i++)
+        rig.syncTransformAndAnimation(
+          tf.currX,
+          tf.currY,
+          tf.currZ,
+          0,
+          "idle",
+          0,
+          true,
+          1 / 60,
+        );
+      return {
+        weight: rig.swordGrip.weight,
+        overridden: rig.swordGrip.overridden,
+      };
+    });
+    assert(r.unarmed.weight < 0.001);
+    assert.equal(r.unarmed.overridden, false);
     r.shutdown = await p.evaluate(async () => {
       const a = window.__AR0XIA_RUNTIME__.app;
       await a.shutdown();

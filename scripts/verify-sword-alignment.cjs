@@ -9,7 +9,8 @@ const tools = createRequire(
     "package.json",
   ),
 );
-const out = process.env.SWORD_VERIFICATION_DIR || "docs/sword-alignment-verification";
+const out =
+  process.env.SWORD_VERIFICATION_DIR || "docs/sword-alignment-verification";
 fs.mkdirSync(out, { recursive: true });
 (async () => {
   let browser;
@@ -66,7 +67,7 @@ fs.mkdirSync(out, { recursive: true });
             .transformDirection(model.matrixWorld)
             .clone(),
           grip = v.set(0, 0, 0).applyMatrix4(model.matrixWorld).clone(),
-          palm = socket.getWorldPosition(v);
+          palm = socket.getWorldPosition(v).clone();
         let meshes = 0,
           maps = 0;
         model.traverse((n) => {
@@ -75,7 +76,20 @@ fs.mkdirSync(out, { recursive: true });
             if (n.material.map?.image?.width) maps++;
           }
         });
+        const rig = a.characterVisualRig,
+          hand = rig.findBoneByName("J_Bip_R_Hand");
+        const handLocal = model.matrixWorld
+          .clone()
+          .premultiply(hand.matrixWorld.clone().invert());
+        const palmWidthDot = v.set(0, 1, 0).transformDirection(handLocal).x;
+        const fingerPoseError = Math.max(
+          ...rig.swordGrip.joints.map((j) =>
+            j.bone.quaternion.angleTo(j.target),
+          ),
+        );
         return {
+          palmWidthDot,
+          fingerPoseError,
           state: a.characterController.getStateSnapshot().state,
           clip: a.characterVisualRig.animationController.activeClipName,
           forwardDot:
@@ -133,6 +147,11 @@ fs.mkdirSync(out, { recursive: true });
     await p.keyboard.up("j");
     r.attack = await pose();
     assert(r.attack.gripErrorM < 1e-6);
+    assert(r.attack.palmWidthDot > 0.999);
+    assert(
+      r.attack.fingerPoseError < 0.001,
+      "actual attack retains the fitted finger grip",
+    );
     assert.equal(r.attack.maps, 5);
     await p.screenshot({
       path: path.join(out, "02-forward-attack.png"),
