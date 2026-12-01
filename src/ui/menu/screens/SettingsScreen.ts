@@ -52,11 +52,6 @@ export function SettingsScreen(c: ScreenContext): Screen {
     ) => Toggle(label, s[key], (v) => set({ [key]: v }));
     if (tab === "Graphics")
       content.append(
-        node(
-          "p",
-          "menu-section-note",
-          `LIVE RENDERER · ${c.ports.backend().toUpperCase()} · changes preview behind this panel`,
-        ),
         Dropdown(
           "Quality preset",
           s.preset,
@@ -92,11 +87,6 @@ export function SettingsScreen(c: ScreenContext): Screen {
           set({ forceWebGL2: v });
           c.announce("Backend saved. Relaunch the page to change renderer.");
         }),
-        node(
-          "p",
-          "menu-muted",
-          "0 = browser refresh rate. Low disables menu blur and motes. Reduce motion stops the scenic camera. Risky changes revert after ten seconds unless kept.",
-        ),
       );
     if (tab === "Audio")
       content.append(
@@ -137,11 +127,6 @@ export function SettingsScreen(c: ScreenContext): Screen {
           0.05,
           (v) => set({ ui: v }),
           pct,
-        ),
-        node(
-          "p",
-          "menu-muted",
-          "Procedural synthesis only. World ambience contains wind, forest, water, settlement and day/night wildlife layers. Music preference is reserved; it does not generate a fake soundtrack.",
         ),
       );
     if (tab === "Controls") {
@@ -193,11 +178,6 @@ export function SettingsScreen(c: ScreenContext): Screen {
           (v) => `${v} min`,
         ),
         toggle("Tutorial & navigation hints", "hints"),
-        node(
-          "p",
-          "menu-muted",
-          "Camera shake: not present in the current camera. Automatic target acquisition: Prototype, manual lock-on remains unchanged. These are not inert toggles.",
-        ),
       );
     if (tab === "Accessibility")
       content.append(
@@ -223,11 +203,6 @@ export function SettingsScreen(c: ScreenContext): Screen {
           pct,
         ),
         toggle("Readable system font", "readableFont"),
-        node(
-          "p",
-          "menu-muted",
-          "OS reduced-motion preference is always respected. Readable mode uses Verdana/system sans; it is not a claim of clinical dyslexia support.",
-        ),
       );
     if (tab === "Data") {
       content.append(

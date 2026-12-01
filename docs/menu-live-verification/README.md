@@ -34,3 +34,18 @@ This sandbox also needs `LD_LIBRARY_PATH=/tmp/al2023/lib` for bundled Chromium.
 Run each script with Node; optionally set `MENU_VERIFICATION_DIR` to a scratch
 output directory. Data verification needs that output directory created first.
 Destructive save actions run only inside fresh isolated browser storage.
+
+## Follow-up: Settings text cleanup
+
+Removed the requested Graphics renderer banner and footnote, Audio synthesis
+paragraph, Gameplay camera/prototype paragraph, Accessibility motion/font
+paragraph, and title Sound button (including its subscription and CSS).
+Settings audio/mute controls remain functional. The title browser harness now
+expects no Sound button instead of testing that removed control.
+
+Follow-up validation: typecheck, 34 files / 249 tests, and production build PASS.
+Updated `verify-menu-pages.cjs` also PASS with no browser errors: checks every
+category for the removed text, checks no title Sound button, and exercises real
+FOV/mute/reduced-motion controls plus existing page navigation. Fresh results and
+title/Graphics screenshots are under `settings-cleanup/`; the earlier screenshots
+above document the preceding revision.

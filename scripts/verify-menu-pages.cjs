@@ -88,7 +88,7 @@ fs.mkdirSync(out, { recursive: true });
     assert.equal(
       await p
         .locator(
-          ".menu-keyart,.menu-vista-fade,.menu-brand-overline,.menu-title-invitation",
+          ".menu-keyart,.menu-vista-fade,.menu-brand-overline,.menu-title-invitation,.menu-title-sound",
         )
         .count(),
       0,
@@ -126,6 +126,15 @@ fs.mkdirSync(out, { recursive: true });
       "Data",
     ]) {
       await p.getByRole("tab", { name: tab, exact: true }).click();
+      for (const text of [
+        "0 = browser refresh rate.",
+        "LIVE RENDERER",
+        "Procedural synthesis only.",
+        "Camera shake:",
+        "OS reduced-motion preference",
+      ]) {
+        assert.equal(await p.getByText(text, { exact: false }).count(), 0);
+      }
       assert.equal(
         await p.locator(".menu-settings-heading h2").textContent(),
         tab,
@@ -162,7 +171,7 @@ fs.mkdirSync(out, { recursive: true });
       .getByRole("switch", { name: "Reduce motion", exact: true })
       .uncheck();
     r.checks.push(
-      "All six Settings categories render; real FOV keyboard edit and mute toggle update settings; reduced motion stops camera",
+      "Requested Settings annotations and title Sound button absent; all six categories render; real FOV keyboard edit and mute toggle update settings; reduced motion stops camera",
     );
     for (const width of [390, 320]) {
       await p.setViewportSize({ width, height: 844 });

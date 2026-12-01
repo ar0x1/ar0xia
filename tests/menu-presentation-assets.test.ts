@@ -43,6 +43,25 @@ describe("Self-hosted title presentation assets", () => {
       }, 0);
     expect(size(root)).toBeLessThan(512 * 1024);
   });
+  it("omits removed Settings annotations and the title Sound control", () => {
+    const settings = readFileSync(
+      "src/ui/menu/screens/SettingsScreen.ts",
+      "utf8",
+    );
+    for (const text of [
+      "0 = browser refresh rate.",
+      "LIVE RENDERER",
+      "Procedural synthesis only.",
+      "Camera shake:",
+      "OS reduced-motion preference",
+    ]) {
+      expect(settings).not.toContain(text);
+    }
+    const title = readFileSync("src/ui/menu/screens/TitleScreen.ts", "utf8");
+    expect(title).not.toContain("menu-title-sound");
+    expect(title).not.toContain("Sound on");
+    expect(settings).toContain('toggle("Mute all audio", "muted")');
+  });
   it("loads presentation assets locally instead of relying on font CDNs or an animation service", () => {
     const css = readFileSync("src/ui/menu/cinematic.css", "utf8");
     for (const match of css.matchAll(/url\(["']?([^\s"')]+)/g)) {

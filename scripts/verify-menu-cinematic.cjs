@@ -105,37 +105,9 @@ fs.mkdirSync(out, { recursive: true });
     r.checks.push(
       "Keyboard arrows skip disabled Continue and Enter opens Settings; Escape restores Title",
     );
-    const mutedBefore = await p.evaluate(
-      () => window.__AR0XIA_RUNTIME__.app.menu.settings.value.muted,
-    );
-    await p
-      .getByRole("button", {
-        name: mutedBefore ? "Unmute audio" : "Mute audio",
-        exact: true,
-      })
-      .click();
-    assert.equal(
-      await p.evaluate(
-        () => window.__AR0XIA_RUNTIME__.app.menu.settings.value.muted,
-      ),
-      !mutedBefore,
-    );
-    await p.evaluate(() => window.__AR0XIA_RUNTIME__.app.menu.settings.flush());
-    await boot();
-    assert.equal(
-      await p.evaluate(
-        () => window.__AR0XIA_RUNTIME__.app.menu.settings.value.muted,
-      ),
-      !mutedBefore,
-    );
-    await p
-      .getByRole("button", {
-        name: !mutedBefore ? "Unmute audio" : "Mute audio",
-        exact: true,
-      })
-      .click();
+    assert.equal(await p.locator(".menu-title-sound").count(), 0);
     r.checks.push(
-      "Sound control updates the actual settings and survives reload",
+      "Title Sound button removed; audio controls remain in Settings",
     );
     for (const [width, height] of [
       [1440, 900],

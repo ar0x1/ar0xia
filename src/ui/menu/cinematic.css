@@ -221,25 +221,6 @@
   opacity: 0.48;
   color: #d4ded9;
 }
-.waterline-menu .menu-title-sound {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 1px solid #d8d5bd40;
-  background: #0b1b20de;
-  color: #e3e4d6;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-}
-.waterline-menu .menu-title-sound:hover {
-  background: #153035d9;
-}
 .waterline-menu .menu-footer {
   left: 6.5%;
   right: 6.5%;
@@ -311,11 +292,6 @@
   .waterline-menu .menu-title .menu-title-primary {
     font-size: calc(19px * var(--ui-scale));
   }
-  .waterline-menu .menu-title-sound {
-    top: 0;
-    font-size: 9px;
-    padding: 8px 10px;
-  }
   .waterline-menu .menu-atmosphere::after {
     background: linear-gradient(0deg, #07141af7, #07141ad9 55%, #07141a33);
   }
@@ -353,9 +329,6 @@
   }
   .waterline-menu .menu-brand-subtitle {
     margin-bottom: 18px;
-  }
-  .waterline-menu .menu-title-sound span {
-    display: none;
   }
 }
 html[data-readable-font="true"] .waterline-menu .menu-wordmark {

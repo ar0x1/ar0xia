@@ -85,22 +85,7 @@ export function TitleScreen(c: ScreenContext): Screen {
     b.tabIndex = !b.disabled && firstEnabled ? 0 : -1;
     if (!b.disabled) firstEnabled = false;
   });
-  const sound = node("button", "menu-title-sound"),
-    soundIcon = icon("volume-2"),
-    soundLabel = node("span");
-  sound.type = "button";
-  sound.append(soundIcon, soundLabel);
-  const updateSound = () => {
-    const muted = c.settings.value.muted;
-    sound.setAttribute("aria-label", muted ? "Unmute audio" : "Mute audio");
-    sound.setAttribute("aria-pressed", String(muted));
-    soundIcon.src = `/assets/ui/icons/${muted ? "volume-x" : "volume-2"}.svg`;
-    soundLabel.textContent = muted ? "Sound off" : "Sound on";
-  };
-  sound.onclick = () => c.settings.set({ muted: !c.settings.value.muted });
-  updateSound();
-  const off = c.settings.subscribe(updateSound);
   composition.append(brand, nav);
-  root.append(composition, sound);
-  return { root, dispose: off };
+  root.append(composition);
+  return { root, dispose() {} };
 }
