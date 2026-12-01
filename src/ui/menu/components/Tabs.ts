@@ -1,3 +1,4 @@
+import { MenuIcon } from "./PageChrome";
 import { node } from "./Button";
 export function Tabs(
   labels: readonly string[],
@@ -7,7 +8,17 @@ export function Tabs(
   nav.setAttribute("role", "tablist");
   nav.setAttribute("aria-label", "Settings categories");
   labels.forEach((label, index) => {
-    const b = node("button", "", label);
+    const b = node("button");
+    const icons: Record<string, string> = {
+      Graphics: "monitor",
+      Audio: "speaker",
+      Controls: "gamepad-2",
+      Gameplay: "sliders-horizontal",
+      Accessibility: "eye",
+      Data: "database",
+    };
+    if (icons[label]) b.append(MenuIcon(icons[label]!));
+    b.append(node("span", "", label));
     b.type = "button";
     b.id = `menu-tab-${label}`;
     b.setAttribute("role", "tab");
@@ -26,6 +37,8 @@ export function Tabs(
   nav.onkeydown = (e) => {
     if (
       ![
+        "ArrowUp",
+        "ArrowDown",
         "ArrowLeft",
         "ArrowRight",
         "KeyQ",
@@ -39,7 +52,9 @@ export function Tabs(
     e.stopPropagation();
     const items = [...nav.querySelectorAll<HTMLButtonElement>("button")],
       i = items.indexOf(document.activeElement as HTMLButtonElement),
-      d = ["ArrowLeft", "KeyQ", "BracketLeft"].includes(e.code) ? -1 : 1;
+      d = ["ArrowUp", "ArrowLeft", "KeyQ", "BracketLeft"].includes(e.code)
+        ? -1
+        : 1;
     const next = items[(i + d + items.length) % items.length];
     next?.click();
     next?.focus();

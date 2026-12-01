@@ -1,5 +1,6 @@
 import "./menu.css";
 import "./cinematic.css";
+import "./pages.css";
 import type { EventBus } from "../../core/EventBus";
 import type { EngineEventMap } from "../../core/EngineEvents";
 import type { InputManager } from "../../core/input/InputManager";
@@ -35,7 +36,6 @@ export class MenuSystem {
   private content = node("main", "menu-screen");
   private footer = node("footer", "menu-footer");
   private status = node("div", "menu-announcement");
-  private flash = node("div", "menu-vista-fade");
   private audio = new MenuAudio();
   private screen: Screen | null = null;
   private checkpoint: MenuCheckpoint | null = null;
@@ -51,7 +51,6 @@ export class MenuSystem {
   private gamepadNext = 0;
   private gamepadHeld = false;
   private announcementTimer: ReturnType<typeof setTimeout> | null = null;
-  private lastFade = -1;
   private resumeHint = node(
     "div",
     "menu-resume-hint",
@@ -80,11 +79,6 @@ export class MenuSystem {
     atmosphere.setAttribute("aria-hidden", "true");
     atmosphere.innerHTML =
       '<svg class="menu-grain" width="100%" height="100%"><filter id="menu-grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#menu-grain)"/></svg>';
-    const keyArt = node("img", "menu-keyart");
-    keyArt.src = "/assets/ui/waterline-title-art.webp";
-    keyArt.alt = "";
-    keyArt.decoding = "async";
-    atmosphere.prepend(keyArt);
     const motes = node("div", "menu-motes");
     for (let i = 0; i < 24; i++) {
       const mote = node("i");
@@ -97,13 +91,7 @@ export class MenuSystem {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     this.footer.append(link);
-    this.root.append(
-      atmosphere,
-      this.flash,
-      this.content,
-      this.footer,
-      this.status,
-    );
+    this.root.append(atmosphere, this.content, this.footer, this.status);
     this.resumeHint.hidden = true;
     this.resumeHint.setAttribute("role", "status");
     host.append(this.root, this.resumeHint);
@@ -527,7 +515,8 @@ export class MenuSystem {
       this.state === "Boot" ||
       this.state === "Playing" ||
       this.root.hidden
-    ) return;
+    )
+      return;
     this.audio.unlock();
     this.setDevice(false);
     if (this.root.querySelector(".menu-modal-scrim")) return;
@@ -594,7 +583,6 @@ export class MenuSystem {
       return;
     }
     if (e.code === "Space" || e.code === "Enter") {
-      if (this.state === "Credits") return;
       e.preventDefault();
       e.stopImmediatePropagation();
       (document.activeElement as HTMLElement)?.click();
@@ -617,14 +605,7 @@ export class MenuSystem {
     if (this.state === "Playing") this.playSeconds += dt;
     else {
       if (this.isTitle) {
-        this.backdrop.update(
-          dt,
-          this.settings.value.preset === "low" || this.reduced(),
-        );
-        if (this.lastFade !== this.backdrop.fade) {
-          this.lastFade = this.backdrop.fade;
-          this.flash.style.opacity = String(this.backdrop.fade);
-        }
+        this.backdrop.update(dt, this.reduced());
       }
     }
     if (now >= this.gamepadNext) {
@@ -676,16 +657,7 @@ export class MenuSystem {
           if (!this.gamepadHeld) {
             if (pad.buttons[0]?.pressed) {
               const active = document.activeElement;
-              if (this.state === "Credits")
-                active?.dispatchEvent(
-                  new KeyboardEvent("keydown", {
-                    code: "Enter",
-                    key: "Enter",
-                    bubbles: true,
-                    cancelable: true,
-                  }),
-                );
-              else (active as HTMLElement | null)?.click();
+              (active as HTMLElement | null)?.click();
             }
             if (pad.buttons[1]?.pressed) {
               const dialog = this.root.querySelector(".menu-modal-scrim");
@@ -722,18 +694,6 @@ export class MenuSystem {
             }
             if (pressed) this.setDevice(true);
           }
-          if (
-            this.gamepadHeld &&
-            !pad.buttons[0]?.pressed &&
-            this.state === "Credits"
-          )
-            document.activeElement?.dispatchEvent(
-              new KeyboardEvent("keyup", {
-                code: "Enter",
-                key: "Enter",
-                bubbles: true,
-              }),
-            );
           this.gamepadHeld = !!pressed;
         } else {
           if (pad.buttons[9]?.pressed && !this.gamepadHeld) this.pause();

@@ -1,3 +1,4 @@
+import { MenuIcon } from "./PageChrome";
 import { node } from "./Button";
 import { formatSaveCard, type MenuCheckpoint } from "../SaveRepository";
 /** Blob remains in IDB; a cancellable reader avoids revoked-URL races on fast screen changes. */
@@ -35,15 +36,19 @@ export function SaveCard(value: MenuCheckpoint | null): {
         ),
       ),
     );
-  } else
+  } else {
+    const empty = node("div", "menu-save-empty-icon");
+    empty.append(MenuIcon("save", true));
+    root.append(empty);
     root.append(
-      node("small", "menu-kicker", "A BLANK PAGE"),
+      node("small", "menu-kicker", "EMPTY CHECKPOINT"),
       node(
         "p",
         "",
-        "Your journey has yet to be written.\nBegin in the Aurelia Resonance Basin.",
+        "No saved progress in this slot.\nStart a journey or import an existing checkpoint.",
       ),
     );
+  }
   return {
     root,
     dispose: () => {

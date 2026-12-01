@@ -19,21 +19,6 @@
   --menu-gold: #ebd3a4;
   --menu-muted: #c2cecc;
 }
-.waterline-menu .menu-keyart {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 65% center;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  animation: title-vista-drift 35s ease-in-out infinite alternate;
-}
-.waterline-menu[data-state="Title"] .menu-keyart,
-.waterline-menu[data-state="NewGameConfirm"] .menu-keyart {
-  opacity: 0.96;
-}
 .waterline-menu .menu-atmosphere::after {
   content: "";
   position: absolute;
@@ -86,22 +71,6 @@
 .waterline-menu .menu-brand::after {
   display: none;
 }
-.waterline-menu .menu-brand-overline {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.29em;
-  color: #b8c9c7;
-}
-.waterline-menu .menu-brand-overline > span {
-  display: block;
-  margin-left: 0;
-  height: 1px;
-  width: 27px;
-  background: var(--menu-gold);
-}
 .waterline-menu .menu-wordmark {
   display: flex;
   align-items: center;
@@ -138,14 +107,6 @@
 }
 .waterline-menu .menu-brand-subtitle i {
   background: #e8ce9955;
-}
-.waterline-menu .menu-title-invitation {
-  font-family: Georgia, serif;
-  font-size: calc(17px * var(--ui-scale));
-  font-style: italic;
-  letter-spacing: 0.02em;
-  color: #c1ccca;
-  margin: 22px 0 32px;
 }
 .waterline-menu .menu-title .menu-main-nav {
   display: grid;
@@ -302,14 +263,6 @@
 .waterline-menu .menu-tabs button[aria-selected="true"] {
   border-color: var(--menu-gold);
 }
-@keyframes title-vista-drift {
-  from {
-    transform: scale(1.015);
-  }
-  to {
-    transform: scale(1.06) translate3d(-0.5%, 0, 0);
-  }
-}
 @keyframes title-sigil-breathe {
   from {
     opacity: 0.7;
@@ -326,10 +279,6 @@
   }
   .waterline-menu .menu-wordmark {
     font-size: clamp(66px, 8.6vw, 86px);
-  }
-  .waterline-menu .menu-brand-overline {
-    font-size: 8px;
-    letter-spacing: 0.2em;
   }
   .waterline-menu .menu-brand-subtitle {
     font-size: 8px;
@@ -352,19 +301,6 @@
     font-size: clamp(55px, 14vw, 86px);
     justify-content: center;
   }
-  .waterline-menu .menu-brand-overline {
-    justify-content: center;
-    font-size: 7px;
-    letter-spacing: 0.18em;
-  }
-  .waterline-menu .menu-brand-overline > span {
-    width: 18px;
-  }
-  .waterline-menu .menu-title-invitation {
-    text-align: center;
-    font-size: 15px;
-    margin: 19px 0 25px;
-  }
   .waterline-menu .menu-title .menu-main-nav {
     width: 100%;
     gap: 2px 18px;
@@ -383,9 +319,6 @@
   .waterline-menu .menu-atmosphere::after {
     background: linear-gradient(0deg, #07141af7, #07141ad9 55%, #07141a33);
   }
-  .waterline-menu .menu-keyart {
-    object-position: 74% center;
-  }
 }
 @media (max-height: 700px) and (min-width: 601px) {
   .waterline-menu .menu-screen {
@@ -398,10 +331,6 @@
   .waterline-menu .menu-wordmark {
     font-size: clamp(58px, 7.5vw, 84px);
     margin-top: 10px;
-  }
-  .waterline-menu .menu-title-invitation {
-    margin: 14px 0 20px;
-    font-size: 15px;
   }
   .waterline-menu .menu-title .menu-title-primary {
     min-height: 65px;
@@ -419,10 +348,6 @@
   .waterline-menu .menu-title-composition {
     width: min(420px, 70%);
   }
-  .waterline-menu .menu-brand-overline,
-  .waterline-menu .menu-title-invitation {
-    display: none;
-  }
   .waterline-menu .menu-wordmark {
     font-size: 54px;
   }
@@ -432,9 +357,6 @@
   .waterline-menu .menu-title-sound span {
     display: none;
   }
-}
-html[data-menu-quality="low"] .waterline-menu .menu-keyart {
-  animation: none;
 }
 html[data-readable-font="true"] .waterline-menu .menu-wordmark {
   font-family: Verdana, sans-serif;
@@ -447,13 +369,11 @@ html[data-readable-font="true"] .waterline-menu .menu-title-primary {
 html[data-contrast="true"] .waterline-menu .menu-atmosphere::after {
   background: linear-gradient(90deg, #06121b 30%, #06121be8 60%, #06121b66);
 }
-html[data-reduce-motion="true"] .waterline-menu .menu-keyart,
 html[data-reduce-motion="true"] .waterline-menu .menu-resonance {
   animation: none;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .waterline-menu .menu-keyart,
   .waterline-menu .menu-resonance {
     animation: none;
     transform: none;

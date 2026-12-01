@@ -1,4 +1,10 @@
-import { Button, node } from "../components/Button";
+import {
+  PageHeader,
+  PageFooter,
+  MenuIcon,
+  IconButton,
+} from "../components/PageChrome";
+import { node } from "../components/Button";
 import { SaveCard } from "../components/SaveCard";
 import { Modal } from "../components/Modal";
 import type { Screen, ScreenContext } from "../MenuTypes";
@@ -40,15 +46,14 @@ export function importSave(c: ScreenContext): HTMLInputElement {
   return input;
 }
 export async function SavesScreen(c: ScreenContext): Promise<Screen> {
-  const root = node("section", "menu-page menu-glass"),
+  const root = node("section", "menu-page menu-saves menu-glass"),
     cards: (() => void)[] = [];
   root.append(
-    node("small", "menu-kicker", "PAGES KEPT IN THIS BROWSER"),
-    node("h1", "", "Your journeys"),
-    node(
-      "p",
-      "",
-      "Two local checkpoints. Exports are portable; browser storage can be cleared by your device.",
+    PageHeader(
+      "hard-drive",
+      "LOCAL CHECKPOINTS",
+      "Load & Saves",
+      "Your progress, kept on this device. Export a copy to keep it safe.",
     ),
   );
   const slots = await c.saves.list(),
@@ -58,7 +63,17 @@ export async function SavesScreen(c: ScreenContext): Promise<Screen> {
       value = slots[slot],
       card = SaveCard(value);
     cards.push(card.dispose);
+    const slotHeader = node("header", "menu-slot-header");
+    slotHeader.append(
+      MenuIcon("save", true),
+      node(
+        "small",
+        "menu-kicker",
+        slot === "current" ? "SLOT 01 · CURRENT" : "SLOT 02 · BACKUP",
+      ),
+    );
     column.append(
+      slotHeader,
       node(
         "h2",
         "",
@@ -68,37 +83,59 @@ export async function SavesScreen(c: ScreenContext): Promise<Screen> {
     );
     if (value)
       column.append(
-        Button("Load checkpoint", () => {
-          void c.start(slot);
-        }),
-        Button("Export JSON", () => {
+        IconButton(
+          "Load checkpoint",
+          "arrow-right",
+          () => {
+            void c.start(slot);
+          },
+          "primary",
+        ),
+        IconButton("Export JSON", "download", () => {
           void c.saves
             .exportJSON(slot)
             .then(downloadSave)
             .catch((e) => c.announce(String(e)));
         }),
-        Button("Delete checkpoint", () =>
-          Modal(
-            c.host,
-            "Delete checkpoint?",
-            "This removes the selected local checkpoint. Export first if you want to keep it.",
-            () => {
-              void c.saves
-                .remove(slot)
-                .then(() => {
-                  c.announce("Checkpoint deleted");
-                  c.back();
-                })
-                .catch((e) => c.announce(String(e)));
-            },
-            "Delete",
-          ),
+        IconButton(
+          "Delete checkpoint",
+          "trashcan",
+          () =>
+            Modal(
+              c.host,
+              "Delete checkpoint?",
+              "This removes the selected local checkpoint. Export first if you want to keep it.",
+              () => {
+                void c.saves
+                  .remove(slot)
+                  .then(() => {
+                    c.announce("Checkpoint deleted");
+                    c.back();
+                  })
+                  .catch((e) => c.announce(String(e)));
+              },
+              "Delete",
+            ),
+          "danger",
+          true,
         ),
       );
     else
       column.append(node("p", "menu-muted", "No valid checkpoint recorded."));
     grid.append(column);
   }
-  root.append(grid, importSave(c), Button("Back", c.back));
+  const imports = node("div", "menu-import-bar"),
+    copy = node("div");
+  copy.append(
+    node("strong", "", "Import a journey"),
+    node("p", "", "Restore a previously exported JSON checkpoint."),
+  );
+  imports.append(MenuIcon("import", true), copy, importSave(c));
+  root.append(
+    grid,
+    imports,
+    PageFooter(c.back, "Local storage · current + backup"),
+  );
+
   return { root, dispose: () => cards.forEach((fn) => fn()) };
 }

@@ -186,20 +186,6 @@
   animation: menu-sweep 1.8s ease 0.3s 1 forwards;
   pointer-events: none;
 }
-.menu-brand-overline {
-  font-size: 0.6em;
-  letter-spacing: 0.2em;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  color: #c4cebc;
-}
-.menu-brand-overline > span {
-  color: var(--menu-gold);
-}
-.menu-brand-overline > span:last-child {
-  margin-left: auto;
-}
 .menu-wordmark {
   display: block;
   width: 100%;
@@ -647,14 +633,6 @@
   position: relative;
   overflow: hidden;
 }
-.menu-credits-roll {
-  animation: menu-credits 45s linear infinite;
-  white-space: pre-line;
-  padding: 60px 0;
-}
-.menu-credits-roll p {
-  margin: 30px auto 70px;
-}
 .menu-credits > .menu-button {
   position: sticky;
   bottom: 0;
@@ -819,14 +797,6 @@ html[data-menu-quality="medium"] .menu-glass {
     opacity: 0.1;
   }
 }
-@keyframes menu-credits {
-  from {
-    transform: translateY(12%);
-  }
-  to {
-    transform: translateY(-65%);
-  }
-}
 @keyframes menu-flash {
   0% {
     opacity: 0;
@@ -985,9 +955,6 @@ html[data-reduce-motion="true"] .waterline-menu *:after {
 html[data-reduce-motion="true"] .menu-motes {
   display: none;
 }
-html[data-reduce-motion="true"] .menu-credits-roll {
-  transform: none;
-}
 .waterline-menu[data-state="Credits"] .menu-screen {
   overflow: auto;
 }
@@ -1000,9 +967,6 @@ html[data-reduce-motion="true"] .menu-credits-roll {
   }
   .menu-motes {
     display: none;
-  }
-  .menu-credits-roll {
-    transform: none;
   }
 }
 
@@ -1084,9 +1048,6 @@ html[data-reduce-motion="true"] .menu-credits-roll {
 }
 body.menu-open .menu-resume-hint {
   display: none;
-}
-.menu-credits-roll {
-  overflow: visible;
 }
 .ar0-boot-lore {
   font:

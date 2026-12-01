@@ -1,3 +1,4 @@
+import { PageHeader, PageFooter } from "../components/PageChrome";
 import { Button, node } from "../components/Button";
 import { Slider } from "../components/Slider";
 import { Toggle } from "../components/Toggle";
@@ -31,6 +32,18 @@ export function SettingsScreen(c: ScreenContext): Screen {
     const s = c.settings.value;
     content.replaceChildren();
     content.setAttribute("aria-labelledby", `menu-tab-${tab}`);
+    const descriptions: Record<string, string> = {
+      Graphics: "Balance clarity and performance for your display.",
+      Audio: "Set the sound of your journey.",
+      Controls: "Camera feel, movement and custom bindings.",
+      Gameplay: "World pacing and in-game feedback.",
+      Accessibility: "Readability, motion and visual comfort.",
+      Data: "Manage local storage and portable backups.",
+    };
+    const heading = node("header", "menu-settings-heading");
+    heading.append(node("h2", "", tab), node("p", "", descriptions[tab] ?? ""));
+    content.append(heading);
+
     const toggle = (
       label: string,
       key: {
@@ -82,7 +95,7 @@ export function SettingsScreen(c: ScreenContext): Screen {
         node(
           "p",
           "menu-muted",
-          "0 = browser refresh rate. Low disables menu blur, motes and camera motion. Risky changes revert after ten seconds unless kept.",
+          "0 = browser refresh rate. Low disables menu blur and motes. Reduce motion stops the scenic camera. Risky changes revert after ten seconds unless kept.",
         ),
       );
     if (tab === "Audio")
@@ -210,15 +223,6 @@ export function SettingsScreen(c: ScreenContext): Screen {
           pct,
         ),
         toggle("Readable system font", "readableFont"),
-        Slider(
-          "Hold-to-confirm duration",
-          s.holdConfirmMs,
-          300,
-          2000,
-          50,
-          (v) => set({ holdConfirmMs: v }),
-          (v) => `${v} ms`,
-        ),
         node(
           "p",
           "menu-muted",
@@ -287,15 +291,23 @@ export function SettingsScreen(c: ScreenContext): Screen {
       );
     }
   };
-  root.append(
-    node("small", "menu-kicker", "TUNE YOUR RESONANCE"),
-    node("h1", "", "Settings"),
+  const layout = node("div", "menu-settings-layout");
+  layout.append(
     Tabs(
       ["Graphics", "Audio", "Controls", "Gameplay", "Accessibility", "Data"],
       render,
     ),
     content,
-    Button("Back", c.back),
+  );
+  root.append(
+    PageHeader(
+      "settings-2",
+      "SYSTEM PREFERENCES",
+      "Settings",
+      "Display, audio and controls. Preferences save automatically.",
+    ),
+    layout,
+    PageFooter(c.back, "Changes saved on this device"),
   );
   render("Graphics");
   return {

@@ -14,14 +14,8 @@ export function TitleScreen(c: ScreenContext): Screen {
   const root = node("section", "menu-title"),
     composition = node("div", "menu-title-composition"),
     brand = node("header", "menu-brand");
-  brand.innerHTML = `<div class="menu-brand-overline"><span></span> AN ORIGINAL OPEN-WORLD ADVENTURE</div>
-    <h1 class="menu-wordmark" aria-label="AR0XIA"><span aria-hidden="true">AR</span><svg class="menu-resonance" viewBox="0 0 100 112" aria-hidden="true"><g fill="none" stroke="currentColor"><ellipse cx="50" cy="56" rx="32" ry="43" stroke-width="1.5"/><ellipse cx="50" cy="56" rx="40" ry="35" transform="rotate(-28 50 56)" stroke-width=".7"/><path d="M50 0v23m0 66v23M4 56h23m46 0h23" stroke-width=".7"/><path d="m50 44 6 12-6 12-6-12Z" fill="currentColor" stroke="none"/><circle cx="50" cy="56" r="49" stroke-dasharray="1 12" stroke-width=".6"/></g></svg><span aria-hidden="true">XIA</span></h1>
+  brand.innerHTML = `<h1 class="menu-wordmark" aria-label="AR0XIA"><span aria-hidden="true">AR</span><svg class="menu-resonance" viewBox="0 0 100 112" aria-hidden="true"><g fill="none" stroke="currentColor"><ellipse cx="50" cy="56" rx="32" ry="43" stroke-width="1.5"/><ellipse cx="50" cy="56" rx="40" ry="35" transform="rotate(-28 50 56)" stroke-width=".7"/><path d="M50 0v23m0 66v23M4 56h23m46 0h23" stroke-width=".7"/><path d="m50 44 6 12-6 12-6-12Z" fill="currentColor" stroke="none"/><circle cx="50" cy="56" r="49" stroke-dasharray="1 12" stroke-width=".6"/></g></svg><span aria-hidden="true">XIA</span></h1>
     <div class="menu-brand-subtitle"><i></i> THE WATERLINE TERRITORIES <i></i></div>`;
-  const invitation = node(
-    "p",
-    "menu-title-invitation",
-    "For every road still waiting.",
-  );
   const nav = node("nav", "menu-main-nav");
   nav.setAttribute("aria-label", "Main menu");
   nav.setAttribute("role", "menu");
@@ -106,7 +100,7 @@ export function TitleScreen(c: ScreenContext): Screen {
   sound.onclick = () => c.settings.set({ muted: !c.settings.value.muted });
   updateSound();
   const off = c.settings.subscribe(updateSound);
-  composition.append(brand, invitation, nav);
+  composition.append(brand, nav);
   root.append(composition, sound);
   return { root, dispose: off };
 }

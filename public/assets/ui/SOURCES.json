@@ -13,9 +13,23 @@
     "commit": "8cd4f293f21a4201395a00657497eb7a69d6dcad",
     "license": "ISC + MIT-derived Feather icons (see icons/LICENSE)"
   },
-  "art": {
-    "file": "waterline-title-art.webp",
-    "source": "Original AI-generated environment title key art for AR0XIA; not a gameplay screenshot.",
-    "runtime": "Self-hosted static artwork layered over existing live world. UI motion is original CSS, not imported animation runtime."
+  "kenney": {
+    "author": "Kenney",
+    "pack": "Game Icons",
+    "original": "https://kenney.nl/assets/game-icons",
+    "mirror": "https://github.com/sigco3111/assets-ui-icons",
+    "archiveBlob": "bbf1a3cb9fddb0248a50b8f1c478b0143838322c",
+    "sha256": "cae2cde11bc8f1b6bf5e22eaed25a669a86fbedfc765276624d4ff1ee36fcd8e",
+    "license": "CC0 1.0 (archive license retained)",
+    "files": [
+      "save",
+      "trashcan",
+      "import",
+      "locked",
+      "menuGrid"
+    ]
+  },
+  "background": {
+    "source": "Live in-engine 3D world. Continuous camera motion, no image or image transitions."
   }
 }
