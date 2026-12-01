@@ -53,6 +53,6 @@
       }
     ]
   },
-  "modifications": "User-selected sword only; retain all five embedded albedo textures, normalize to 1.12m, origin at grip y=44 source units, consolidate surfaces by material. No source vertex colors on top of painted maps. Runtime socket fit rotates +Y to +Z with the neutral-wrist carry layer; grip origin unchanged. Wrist is not world-targeted and forearm roll is bounded.",
+  "modifications": "User-selected sword only; retain all five embedded albedo textures, normalize to 1.12m, origin at grip y=44 source units, consolidate surfaces by material. No source vertex colors on top of painted maps. Runtime model fit rotates +Y to socket +Z; Sasha-specific socket rotation maps that to palm +X, across the fingers rather than through the palm. Hilt center is palm-local (.008,.092,-.025). A local distributed finger curl and opposed thumb replace overcurled retargeted fingers; carry keeps a neutral wrist. Source model grip origin unchanged.",
   "license": "User-selected asset; distribution rights not independently verified. Confirm before public/commercial release."
 }

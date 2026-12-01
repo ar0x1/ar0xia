@@ -209,11 +209,16 @@ export const AZURE_DRAGON_KATANA_WEAPON: WeaponDefinition = {
 };
 
 /** User-selected, embedded-texture sword. Offline origin is the handle center;
- * Blade +Y maps to the palm's +Z. The neutral-wrist carry layer positions the
+ * Blade +Y maps to socket +Z, then palm +X. The carry layer positions the
  * arm; never reverse the sword and force the wrist to compensate. */
 export const DARK_NIGHT_SAMURAI_WEAPON: WeaponDefinition = {
   ...AETHER_ASTRAL_BLADE_WEAPON,
   id: 'wpn:dark-night-samurai',
+  // Sasha HandR is tilted -0.18rad around X. Cancel it, then point the
+  // socket's blade axis across the palm (hand +X), not through it (+Z).
+  localRotationEuler: [0.18, Math.PI / 2, 0],
+  // Palm-local hilt center (.008, .092, -.025), transformed through HandR.
+  localPositionOffset: [0.008, -0.013685, 0.002592],
   displayName: 'Dark Night Samurai',
   modelAssetId: ENVIRONMENT_ASSET_MANIFEST.models.darkNightSamurai.id,
   modelUrl: ENVIRONMENT_ASSET_MANIFEST.models.darkNightSamurai.url,

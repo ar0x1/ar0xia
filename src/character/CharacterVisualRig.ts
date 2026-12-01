@@ -1,3 +1,4 @@
+import { SwordGripPose } from "./SwordGripPose";
 import { SwordCarryPose } from "./SwordCarryPose";
 import { disposeInstanceHierarchy } from "../assets/EnvironmentAssetPipeline";
 import * as THREE from "three/webgpu";
@@ -42,6 +43,7 @@ export class CharacterVisualRig {
   private disposed = false;
   private swordCarry: SwordCarryPose | null = null;
   private swordCarryEnabled = false;
+  private swordGrip: SwordGripPose | null = null;
 
   public constructor(
     private readonly assetManager: AssetManager,
@@ -206,10 +208,22 @@ export class CharacterVisualRig {
     const upper = this.findBoneByName("J_Bip_R_UpperArm");
     const lower = this.findBoneByName("J_Bip_R_LowerArm");
     const hand = this.findBoneByName("J_Bip_R_Hand");
-    if (upper && lower && hand)
+    if (upper && lower && hand) {
+      this.rootGroup.traverse((node) => {
+        if (!this.swordGrip && (node as THREE.SkinnedMesh).isSkinnedMesh)
+          this.swordGrip = new SwordGripPose(
+            hand,
+            (node as THREE.SkinnedMesh).skeleton,
+          );
+      });
       this.swordCarry = new SwordCarryPose(
-        this.rootGroup, upper, lower, hand, grip,
+        this.rootGroup,
+        upper,
+        lower,
+        hand,
+        grip,
       );
+    }
   }
 
   public syncTransformAndAnimation(
@@ -231,17 +245,21 @@ export class CharacterVisualRig {
       this.groundRingMesh.visible = grounded;
     }
 
+    this.swordGrip?.restore();
     this.swordCarry?.restore();
     this.animationController?.syncAndStep(state, planarSpeedMps, dtSec);
     this.swordCarry?.apply(state, dtSec, this.swordCarryEnabled);
+    this.swordGrip?.apply(dtSec, this.swordCarryEnabled);
   }
 
   public dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
 
+    this.swordGrip?.restore();
     this.swordCarry?.restore();
     this.swordCarry = null;
+    this.swordGrip = null;
     this.animationController?.dispose();
     this.animationController = null;
 

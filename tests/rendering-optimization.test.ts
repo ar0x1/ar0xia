@@ -59,7 +59,7 @@ describe("Textured sword and scenery rendering budgets", () => {
     for (const s of p.conversion.surfaces)
       expect(Math.max(...s.map)).toBeLessThanOrEqual(512);
   });
-  it("equips only the new textured model, maps the grip origin/+Y blade to the neutral palm socket +Z with the anatomical carry fit, and disposes on re-equip", async () => {
+  it("equips only the new textured model, maps the grip origin/+Y blade to the socket +Z and across palm +X with the anatomical grip fit, and disposes on re-equip", async () => {
     mockImages();
     const nativeFetch = globalThis.fetch;
     vi.stubGlobal(
@@ -85,6 +85,18 @@ describe("Textured sword and scenery rendering budgets", () => {
     expect(
       new T.Vector3(0, 1, 0).transformDirection(model.matrix).z,
     ).toBeCloseTo(1);
+    // Real Sasha HandR transform, not an identity bone: model-only axis
+    // checks previously missed a blade passing through the palm normal.
+    hand.position.set(0, 0.105, -0.03);
+    hand.rotation.set(-0.18, 0, 0);
+    hand.updateMatrixWorld(true);
+    const axis = new T.Vector3(0, 1, 0).transformDirection(model.matrixWorld);
+    expect(axis.x).toBeCloseTo(1);
+    expect(Math.abs(axis.z)).toBeLessThan(1e-6);
+    const center = new T.Vector3().applyMatrix4(model.matrixWorld);
+    expect(center.x).toBeCloseTo(0.008, 4);
+    expect(center.y).toBeCloseTo(0.092, 4);
+    expect(center.z).toBeCloseTo(-0.025, 4);
     let meshes = 0;
     model.traverse((n) => {
       if (n instanceof T.Mesh) {
