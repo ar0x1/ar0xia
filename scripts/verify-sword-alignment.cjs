@@ -87,7 +87,14 @@ fs.mkdirSync(out, { recursive: true });
             j.bone.quaternion.angleTo(j.target),
           ),
         );
+        const upper = rig.findBoneByName("J_Bip_R_UpperArm"),
+          lower = rig.findBoneByName("J_Bip_R_LowerArm");
+        const arm = lower
+          .getWorldPosition(v.clone())
+          .sub(upper.getWorldPosition(v.clone()));
         return {
+          elbowDrop: -arm.y,
+          shoulderElevationRad: Math.acos(-arm.y / arm.length()),
           palmWidthDot,
           fingerPoseError,
           state: a.characterController.getStateSnapshot().state,
@@ -163,6 +170,25 @@ fs.mkdirSync(out, { recursive: true });
     assert(r.returnedIdle.gripErrorM < 1e-6);
     r.attacks = await p.evaluate(() => window._swordAlignmentAttacks);
     assert(r.attacks.includes("sword-light-1"));
+    // Exercise the real input/controller path too, not just manually sampled clips.
+    r.keyboardLocomotion = [];
+    await p.keyboard.down("w");
+    await step(45);
+    r.keyboardLocomotion.push(await pose());
+    assert(["walk", "run", "sprint"].includes(r.keyboardLocomotion[0].state));
+    await p.keyboard.down("c");
+    await step(45);
+    r.keyboardLocomotion.push(await pose());
+    assert.equal(r.keyboardLocomotion[1].state, "crouch-walk");
+    await p.keyboard.up("w");
+    await p.keyboard.up("c");
+    await step(45);
+    for (const sample of r.keyboardLocomotion) {
+      assert(sample.elbowDrop > 0.18);
+      assert(sample.shoulderElevationRad < 0.6);
+      assert(sample.palmWidthDot > 0.999);
+      assert(sample.fingerPoseError < 0.001);
+    }
     r.shutdown = await p.evaluate(async () => {
       const a = window.__AR0XIA_RUNTIME__.app;
       window._swordAlignmentOff();

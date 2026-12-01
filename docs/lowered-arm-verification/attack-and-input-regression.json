@@ -1,0 +1,109 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader",
+  "errors": [],
+  "passed": true,
+  "idle": {
+    "elbowDrop": 0.21721981230929277,
+    "shoulderElevationRad": 0.4481448933704699,
+    "palmWidthDot": 1,
+    "fingerPoseError": 2.9802322387695312e-8,
+    "state": "idle",
+    "clip": "Idle",
+    "forwardDot": 0.9991577773835573,
+    "direction": [
+      -0.9447375269715491,
+      0.03725653910149182,
+      -0.32570378478897094
+    ],
+    "gripErrorM": 0,
+    "meshes": 5,
+    "maps": 5,
+    "parent": "HandR",
+    "model": "EquippedWeapon_wpn:dark-night-samurai"
+  },
+  "attack": {
+    "elbowDrop": 0.1385718510427556,
+    "shoulderElevationRad": 0.9582662954833204,
+    "palmWidthDot": 1,
+    "fingerPoseError": 4.2146848510894035e-8,
+    "state": "combat",
+    "clip": "Attack1",
+    "forwardDot": -0.9467141002006411,
+    "direction": [
+      0.9969923647475627,
+      0.0719019972454954,
+      0.028919326188064528
+    ],
+    "gripErrorM": 0,
+    "meshes": 5,
+    "maps": 5,
+    "parent": "HandR",
+    "model": "EquippedWeapon_wpn:dark-night-samurai"
+  },
+  "returnedIdle": {
+    "elbowDrop": 0.21721979913902434,
+    "shoulderElevationRad": 0.44814499136493857,
+    "palmWidthDot": 1,
+    "fingerPoseError": 4.2146848510894035e-8,
+    "state": "idle",
+    "clip": "Idle",
+    "forwardDot": 0.9991577759568295,
+    "direction": [
+      -0.9447374693596357,
+      0.03725665327075022,
+      -0.3257039388386557
+    ],
+    "gripErrorM": 0,
+    "meshes": 5,
+    "maps": 5,
+    "parent": "HandR",
+    "model": "EquippedWeapon_wpn:dark-night-samurai"
+  },
+  "attacks": [
+    "sword-light-1"
+  ],
+  "keyboardLocomotion": [
+    {
+      "elbowDrop": 0.21721979607012187,
+      "shoulderElevationRad": 0.4481450068576498,
+      "palmWidthDot": 1,
+      "fingerPoseError": 4.2146848510894035e-8,
+      "state": "run",
+      "clip": "Run",
+      "forwardDot": 0.9991577736035491,
+      "direction": [
+        -0.017195410486055055,
+        0.03725669477845991,
+        -0.9991577736035491
+      ],
+      "gripErrorM": 0,
+      "meshes": 5,
+      "maps": 5,
+      "parent": "HandR",
+      "model": "EquippedWeapon_wpn:dark-night-samurai"
+    },
+    {
+      "elbowDrop": 0.21721980910173366,
+      "shoulderElevationRad": 0.44814498620612264,
+      "palmWidthDot": 1,
+      "fingerPoseError": 4.2146848510894035e-8,
+      "state": "crouch-walk",
+      "clip": "CrouchWalk",
+      "forwardDot": 0.999157775105085,
+      "direction": [
+        -0.017195383244369023,
+        0.03725666708303183,
+        -0.999157775105085
+      ],
+      "gripErrorM": 0,
+      "meshes": 5,
+      "maps": 5,
+      "parent": "HandR",
+      "model": "EquippedWeapon_wpn:dark-night-samurai"
+    }
+  ],
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}

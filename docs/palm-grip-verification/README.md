@@ -1,3 +1,5 @@
+> Superseded by `../lowered-arm-verification` after user images 18/19: the whole arm posture remained wrong despite correct palm/finger metrics. Historical captures/results retained.
+
 # Palm / finger grip correction
 
 Follow-up to user image-17: the hand still looked broken after the elbow-frame fit. Prior `../elbow-hinge-verification` is historical, not acceptance of that revision.

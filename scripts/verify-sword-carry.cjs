@@ -9,7 +9,8 @@ const tools = createRequire(
     "package.json",
   ),
 );
-const out = process.env.SWORD_VERIFICATION_DIR || "docs/palm-grip-verification";
+const out =
+  process.env.SWORD_VERIFICATION_DIR || "docs/lowered-arm-verification";
 fs.mkdirSync(out, { recursive: true });
 (async () => {
   let browser;
@@ -84,6 +85,11 @@ fs.mkdirSync(out, { recursive: true });
           minGripZ: Infinity,
           maxGripX: -Infinity,
           minBladeZ: Infinity,
+          minCuttingBladeZ: Infinity,
+          minElbowDrop: Infinity,
+          maxShoulderElevationRad: 0,
+          minElbowBendRad: Infinity,
+          maxElbowBendRad: 0,
           maxBladeX: -Infinity,
           minBladeY: Infinity,
           maxGripError: 0,
@@ -141,6 +147,25 @@ fs.mkdirSync(out, { recursive: true });
               joint.bone.quaternion.angleTo(joint.target),
             );
 
+          const upper = rig.findBoneByName("J_Bip_R_UpperArm");
+          const shoulderP = upper
+              .getWorldPosition(tmp.clone())
+              .applyMatrix4(inverse),
+            elbowP = lower.getWorldPosition(tmp.clone()).applyMatrix4(inverse),
+            handP = hand.getWorldPosition(tmp.clone()).applyMatrix4(inverse),
+            upperAxis = elbowP.clone().sub(shoulderP),
+            lowerAxis = handP.clone().sub(elbowP);
+          sample.minElbowDrop = Math.min(
+            sample.minElbowDrop,
+            shoulderP.y - elbowP.y,
+          );
+          sample.maxShoulderElevationRad = Math.max(
+            sample.maxShoulderElevationRad,
+            Math.acos(-upperAxis.y / upperAxis.length()),
+          );
+          const elbowBend = upperAxis.angleTo(lowerAxis);
+          sample.minElbowBendRad = Math.min(sample.minElbowBendRad, elbowBend);
+          sample.maxElbowBendRad = Math.max(sample.maxElbowBendRad, elbowBend);
           const bind = rig.swordCarry.bind[1];
           const delta = lower.quaternion
             .clone()
@@ -173,10 +198,22 @@ fs.mkdirSync(out, { recursive: true });
           );
           model.traverse((mesh) => {
             if (!mesh.isMesh) return;
-            const matrix = mesh.matrixWorld.clone().premultiply(inverse),
+            const modelInverse = model.matrixWorld.clone().invert(),
+              matrix = mesh.matrixWorld.clone().premultiply(inverse),
               attr = mesh.geometry.attributes.position;
             for (let i = 0; i < attr.count; i += 3) {
               v.fromBufferAttribute(attr, i).applyMatrix4(matrix);
+              // Pommel is behind the fist by design; classify the cutting blade
+              // in model space rather than pulling the arm forward for its tail.
+              tmp
+                .fromBufferAttribute(attr, i)
+                .applyMatrix4(mesh.matrixWorld)
+                .applyMatrix4(modelInverse);
+              if (tmp.y > 0.16)
+                sample.minCuttingBladeZ = Math.min(
+                  sample.minCuttingBladeZ,
+                  v.z,
+                );
               sample.minBladeZ = Math.min(sample.minBladeZ, v.z);
               sample.maxBladeX = Math.max(sample.maxBladeX, v.x);
               sample.minBladeY = Math.min(sample.minBladeY, v.y);
@@ -188,12 +225,27 @@ fs.mkdirSync(out, { recursive: true });
       return result;
     });
     for (const s of r.cycles) {
-      assert(s.minGripZ > 0.12, s.state + " grip must be in front of hips");
+      assert(
+        s.minElbowDrop > 0.18,
+        s.state + " elbow must sit below shoulder, not at shoulder height",
+      );
+      assert(
+        s.maxShoulderElevationRad < 0.6,
+        s.state + " shoulder must remain comfortably lowered",
+      );
+      assert(
+        s.minElbowBendRad > 0.2 && s.maxElbowBendRad < 0.6,
+        s.state + " elbow must have a modest bend",
+      );
       assert(
         s.maxGripX < -0.24,
         s.state + " palm must remain outside right thigh",
       );
-      assert(s.minBladeZ > 0.02, s.state + " blade must not go behind hips");
+      assert(
+        s.minCuttingBladeZ > 0.02,
+        s.state +
+          " cutting blade must remain forward of hips (pommel excluded)",
+      );
       assert(
         s.maxBladeX < -0.08,
         s.state + " blade must not cross between the legs",
@@ -218,7 +270,7 @@ fs.mkdirSync(out, { recursive: true });
         s.state + " sword should remain near-level",
       );
       assert(
-        s.maxMeasuredElbowTwistRad < 0.25,
+        s.maxMeasuredElbowTwistRad < 0.01,
         s.state + " elbow must not axially twist",
       );
       assert(s.maxGripError < 1e-6);
@@ -261,6 +313,51 @@ fs.mkdirSync(out, { recursive: true });
     await capture("idle", 0, "side", "02-idle-side.png");
     await capture("walk", 2.4, "rear", "03-walk-rear.png");
     await capture("crouch-idle", 0, "rear", "04-crouch-rear.png");
+    for (const [name, offset, hour] of [
+      ["07-idle-front", [-0.1, 1.5, 2.5], 12],
+      ["08-idle-profile", [-2.6, 1.45, 0], 12],
+      ["09-idle-night-profile", [-2.6, 1.45, 0], 22],
+    ]) {
+      await p.evaluate(
+        ({ offset, hour }) => {
+          const a = window.__AR0XIA_RUNTIME__.app,
+            tf = a.characterController.getTransformSnapshot(),
+            rig = a.characterVisualRig;
+          a.livingWorld.clock.setHour(hour);
+          // Paused simulation does not apply lighting just from changing clock.
+          a.livingWorld.updateMenuAtmosphere(0, tf.currX, tf.currY, tf.currZ);
+          for (let i = 0; i < 60; i++)
+            rig.syncTransformAndAnimation(
+              tf.currX,
+              tf.currY,
+              tf.currZ,
+              0,
+              "idle",
+              0,
+              true,
+              1 / 60,
+            );
+          const c = a.rendererService.camera;
+          c.position.set(
+            tf.currX + offset[0],
+            tf.currY + offset[1],
+            tf.currZ + offset[2],
+          );
+          c.lookAt(tf.currX - 0.1, tf.currY + 0.95, tf.currZ);
+        },
+        { offset, hour },
+      );
+      await p.screenshot({
+        path: path.join(out, name + ".png"),
+        timeout: 120000,
+      });
+    }
+    await p.evaluate(() => {
+      const a = window.__AR0XIA_RUNTIME__.app,
+        tf = a.characterController.getTransformSnapshot();
+      a.livingWorld.clock.setHour(12);
+      a.livingWorld.updateMenuAtmosphere(0, tf.currX, tf.currY, tf.currZ);
+    });
     // Close-up from both sides: wrist skin/cuff and hilt, not just blade direction.
     for (const [name, side] of [
       ["05-grip-closeup", -1],
