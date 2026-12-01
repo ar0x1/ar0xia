@@ -1,5 +1,7 @@
 # Sword carry — in front, clear of the legs
 
+> Historical attempt: the world-targeted wrist introduced hand/arm twisting. Superseded by the [neutral-wrist grip correction](../wrist-grip-verification/README.md), including close-up evidence and wrist-angle/forearm-roll regressions.
+
 The rotation-only correction was insufficient: `Sword_Idle`'s retargeted right-hand grip sits about **0.35m behind the hips**, and free-arm walk/run clips turn the wrist differently. A fixed model rotation could point the tip generally forward while still running the blade inward through the leg gap. Those older screenshots/results are not clearance acceptance tests.
 
 ## Correction

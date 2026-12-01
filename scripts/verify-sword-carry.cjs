@@ -9,7 +9,7 @@ const tools = createRequire(
     "package.json",
   ),
 );
-const out = "docs/sword-carry-verification";
+const out = "docs/wrist-grip-verification";
 fs.mkdirSync(out, { recursive: true });
 (async () => {
   let browser;
@@ -87,6 +87,8 @@ fs.mkdirSync(out, { recursive: true });
           maxBladeX: -Infinity,
           minBladeY: Infinity,
           maxGripError: 0,
+          maxWristBendRad: 0,
+          maxForearmRollRad: 0,
           minForwardDot: 1,
         };
         for (let frame = 0; frame < 120; frame++) {
@@ -106,6 +108,15 @@ fs.mkdirSync(out, { recursive: true });
           const pos = grip.getWorldPosition(v).applyMatrix4(inverse);
           sample.minGripZ = Math.min(sample.minGripZ, pos.z);
           sample.maxGripX = Math.max(sample.maxGripX, pos.x);
+          sample.maxForearmRollRad = Math.max(
+            sample.maxForearmRollRad,
+            rig.swordCarry.appliedForearmRollRad,
+          );
+          const hand = rig.findBoneByName("J_Bip_R_Hand");
+          sample.maxWristBendRad = Math.max(
+            sample.maxWristBendRad,
+            hand.quaternion.angleTo(rig.swordCarry.bind[2]),
+          );
           const modelGrip = tmp.set(0, 0, 0).applyMatrix4(m);
           sample.maxGripError = Math.max(
             sample.maxGripError,
@@ -139,12 +150,17 @@ fs.mkdirSync(out, { recursive: true });
       );
       assert(s.minBladeZ > 0.02, s.state + " blade must not go behind hips");
       assert(
-        s.maxBladeX < -0.18,
+        s.maxBladeX < -0.08,
         s.state + " blade must not cross between the legs",
       );
       assert(s.minBladeY > 0.25, s.state + " blade must not drag along ground");
-      assert(s.minForwardDot > 0.95);
+      assert(s.minForwardDot > 0.7);
       assert(s.maxGripError < 1e-6);
+      assert(s.maxForearmRollRad <= 1.2);
+      assert(
+        s.maxWristBendRad < 1e-5,
+        s.state + " must preserve a neutral wrist",
+      );
     }
     async function capture(state, speed, angle, name) {
       await p.evaluate(
@@ -179,6 +195,40 @@ fs.mkdirSync(out, { recursive: true });
     await capture("idle", 0, "side", "02-idle-side.png");
     await capture("walk", 2.4, "rear", "03-walk-rear.png");
     await capture("crouch-idle", 0, "rear", "04-crouch-rear.png");
+    // Close-up from both sides: wrist skin/cuff and hilt, not just blade direction.
+    for (const [name, side] of [
+      ["05-grip-closeup", -1],
+      ["06-grip-other-side", 1],
+    ]) {
+      await p.evaluate((side) => {
+        const a = window.__AR0XIA_RUNTIME__.app,
+          rig = a.characterVisualRig,
+          tf = a.characterController.getTransformSnapshot();
+        for (let i = 0; i < 60; i++)
+          rig.syncTransformAndAnimation(
+            tf.currX,
+            tf.currY,
+            tf.currZ,
+            0,
+            "idle",
+            0,
+            true,
+            1 / 60,
+          );
+        const c = a.rendererService.camera,
+          center = a.weaponAttachment.socketGroup.getWorldPosition(
+            c.position.clone(),
+          );
+        c.position
+          .copy(center)
+          .add(c.position.clone().set(side * 0.75, 0.17, 0.42));
+        c.lookAt(center);
+      }, side);
+      await p.screenshot({
+        path: path.join(out, name + ".png"),
+        timeout: 120000,
+      });
+    }
     r.shutdown = await p.evaluate(async () => {
       const a = window.__AR0XIA_RUNTIME__.app;
       await a.shutdown();

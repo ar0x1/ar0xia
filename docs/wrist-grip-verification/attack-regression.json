@@ -1,0 +1,57 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader",
+  "errors": [],
+  "passed": true,
+  "idle": {
+    "state": "idle",
+    "clip": "Idle",
+    "forwardDot": 0.7265749791230414,
+    "direction": [
+      -0.7820773752336743,
+      0.6227089533773121,
+      0.024259813093655238
+    ],
+    "gripErrorM": 0,
+    "meshes": 5,
+    "maps": 5,
+    "parent": "HandR",
+    "model": "EquippedWeapon_wpn:dark-night-samurai"
+  },
+  "attack": {
+    "state": "combat",
+    "clip": "Attack1",
+    "forwardDot": 0.12255216032075121,
+    "direction": [
+      0.07844964926282601,
+      -0.8153497626023235,
+      -0.5736291634452299
+    ],
+    "gripErrorM": 0,
+    "meshes": 5,
+    "maps": 5,
+    "parent": "HandR",
+    "model": "EquippedWeapon_wpn:dark-night-samurai"
+  },
+  "returnedIdle": {
+    "state": "idle",
+    "clip": "Idle",
+    "forwardDot": 0.729193220069174,
+    "direction": [
+      -0.7827346599728678,
+      0.6220831364950483,
+      0.018412587152324092
+    ],
+    "gripErrorM": 0,
+    "meshes": 5,
+    "maps": 5,
+    "parent": "HandR",
+    "model": "EquippedWeapon_wpn:dark-night-samurai"
+  },
+  "attacks": [
+    "sword-light-1"
+  ],
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}
