@@ -110,7 +110,7 @@ const tools = createRequire(
           runtimeSha256: createHash("sha256").update(runtime).digest("hex"),
           conversion: report,
           modifications:
-            "User-selected sword only; retain all five embedded albedo textures, normalize to 1.12m, origin at grip y=44 source units, consolidate surfaces by material. No source vertex colors on top of painted maps. Runtime socket fit rotates +Y to -Z for Sasha's forward grip; grip origin unchanged.",
+            "User-selected sword only; retain all five embedded albedo textures, normalize to 1.12m, origin at grip y=44 source units, consolidate surfaces by material. No source vertex colors on top of painted maps. Runtime socket fit rotates +Y to +Z with the neutral-wrist carry layer; grip origin unchanged. Wrist is not world-targeted and forearm roll is bounded.",
           license:
             "User-selected asset; distribution rights not independently verified. Confirm before public/commercial release.",
         },

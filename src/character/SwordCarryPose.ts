@@ -22,12 +22,11 @@ export class SwordCarryPose {
   ];
   private overridden = false;
   private weight = 1;
-  private readonly v = Array.from({ length: 12 }, () => new T.Vector3());
+  private readonly v = Array.from({ length: 10 }, () => new T.Vector3());
   private readonly q = Array.from({ length: 6 }, () => new T.Quaternion());
-  private readonly relative = new T.Matrix4();
-  private readonly look = new T.Matrix4();
-  private readonly scale = new T.Vector3();
   private readonly bones: readonly T.Bone[];
+  private readonly bind: T.Quaternion[] = [];
+  private forearmRollRad = 0;
   public constructor(
     private readonly root: T.Object3D,
     private readonly upper: T.Bone,
@@ -36,6 +35,26 @@ export class SwordCarryPose {
     private readonly grip: T.Object3D,
   ) {
     this.bones = [upper, lower, hand];
+    let skeleton: T.Skeleton | null = null;
+    root.traverse((n) => {
+      if ((n as T.SkinnedMesh).isSkinnedMesh)
+        skeleton = (n as T.SkinnedMesh).skeleton;
+    });
+    const sk = skeleton as T.Skeleton | null;
+    for (const bone of this.bones) {
+      const index = sk?.bones.indexOf(bone) ?? -1;
+      const parentIndex = sk?.bones.indexOf(bone.parent as T.Bone) ?? -1;
+      if (sk && index >= 0 && parentIndex >= 0) {
+        const local = sk.boneInverses[parentIndex]!.clone().multiply(
+          sk.boneInverses[index]!.clone().invert(),
+        );
+        this.bind.push(new T.Quaternion().setFromRotationMatrix(local));
+      } else this.bind.push(bone.quaternion.clone());
+    }
+  }
+
+  public get appliedForearmRollRad(): number {
+    return this.forearmRollRad;
   }
 
   /** AnimationMixer must see its own previous pose, not last frame's IK result. */
@@ -54,26 +73,14 @@ export class SwordCarryPose {
     const target = enabled && carried ? 1 : 0;
     this.weight +=
       (target - this.weight) * (1 - Math.exp(-Math.max(0, dt) * 24));
+    this.forearmRollRad = 0;
     if (this.weight < 0.001) return;
     this.bones.forEach((bone, i) => this.original[i]!.copy(bone.quaternion));
     this.overridden = true;
+    this.bones.forEach((bone, i) => bone.quaternion.copy(this.bind[i]!));
     this.root.updateWorldMatrix(true, true);
-    const [
-      a,
-      b,
-      c,
-      goal,
-      pole,
-      direction,
-      elbow,
-      delta,
-      offset,
-      gripGoal,
-      up,
-      zero,
-    ] = this.v as [
-      T.Vector3,
-      T.Vector3,
+    const [a, b, c, goal, pole, direction, elbow, delta, gripGoal, up] = this
+      .v as [
       T.Vector3,
       T.Vector3,
       T.Vector3,
@@ -95,25 +102,10 @@ export class SwordCarryPose {
     // Keep the entire blade ahead of the hips, and angled slightly out/up.
     goal.copy(a);
     this.root.worldToLocal(goal);
-    gripGoal.set(-0.34, goal.y - 0.28, 0.29);
+    gripGoal.set(-0.43, goal.y - 0.3, 0.28);
     this.root.localToWorld(gripGoal);
-    direction.set(-0.12, 0.15, 1).normalize();
-    up.set(0, 1, 0);
-    zero.set(0, 0, 0);
-    this.look.lookAt(zero, direction, up); // socket -Z points along the blade
-    this.q[0]!.setFromRotationMatrix(this.look);
-    this.root.getWorldQuaternion(this.q[1]!);
-    this.q[0]!.premultiply(this.q[1]!);
-    // Hand -> actual equipped grip includes the existing palm/socket offsets.
-    this.relative
-      .copy(this.hand.matrixWorld)
-      .invert()
-      .multiply(this.grip.matrixWorld);
-    this.relative.decompose(offset, this.q[2]!, this.scale);
-    this.q[3]!.copy(this.q[0]!).multiply(this.q[2]!.invert()); // desired hand world rotation
-    this.hand.getWorldScale(this.scale);
-    offset.multiply(this.scale).applyQuaternion(this.q[3]!);
-    goal.copy(gripGoal).sub(offset);
+    // Aim the wrist; the existing socket offset keeps the hilt in the palm.
+    goal.copy(gripGoal);
     direction.copy(goal).sub(a);
     const distance = Math.min(
       l1 + l2 - 0.001,
@@ -122,7 +114,7 @@ export class SwordCarryPose {
     direction.normalize();
     goal.copy(a).addScaledVector(direction, distance);
     // Project the elbow pole onto the plane perpendicular to shoulder->wrist.
-    pole.set(-0.72, 0, 0.04);
+    pole.set(-0.78, 0, 0.55);
     this.root.worldToLocal(delta.copy(a));
     pole.y = delta.y - 0.13;
     this.root.localToWorld(pole);
@@ -140,10 +132,39 @@ export class SwordCarryPose {
     this.hand.getWorldPosition(c);
     this.aim(this.lower, delta.copy(c).sub(b), goal.sub(b));
     this.lower.updateWorldMatrix(true, true);
-    this.hand.parent!.getWorldQuaternion(this.q[4]!).invert();
-    this.q[4]!.multiply(this.q[3]!);
-    this.hand.quaternion.slerp(this.q[4]!, this.weight);
-    this.hand.updateWorldMatrix(true, true);
+    // Roll the FOREARM around its own length to present the palm forward.
+    // This is pronation/supination, not a wrist bend; the wrist stays neutral.
+    this.lower.getWorldPosition(b);
+    this.hand.getWorldPosition(c);
+    direction.copy(c).sub(b).normalize();
+    const blade = delta.set(0, 0, 1).transformDirection(this.grip.matrixWorld);
+    up.set(-0.15, 0.12, 1).transformDirection(this.root.matrixWorld);
+    blade.addScaledVector(direction, -blade.dot(direction)).normalize();
+    up.addScaledVector(direction, -up.dot(direction)).normalize();
+    this.q[4]!.setFromUnitVectors(blade, up);
+    const roll = 2 * Math.acos(Math.min(1, Math.abs(this.q[4]!.w)));
+    this.forearmRollRad = Math.min(roll, 1.2);
+    if (roll > 1.2)
+      this.q[4]!.slerpQuaternions(
+        this.q[1]!.identity(),
+        this.q[0]!.copy(this.q[4]!),
+        1.2 / roll,
+      );
+    this.lower.getWorldQuaternion(this.q[5]!);
+    this.q[4]!.multiply(this.q[5]!);
+    this.lower.parent!.getWorldQuaternion(this.q[5]!).invert();
+    this.q[5]!.multiply(this.q[4]!);
+    this.lower.quaternion.copy(this.q[5]!);
+    // Blend coherent joint rotations from the authored pose; neutral wrist has
+    // no independently forced world-space rotation.
+    this.bones.forEach((bone, i) =>
+      bone.quaternion.slerpQuaternions(
+        this.original[i]!,
+        this.q[0]!.copy(bone.quaternion),
+        this.weight,
+      ),
+    );
+    this.upper.updateWorldMatrix(true, true);
   }
 
   private aim(bone: T.Bone, from: T.Vector3, to: T.Vector3): void {
@@ -152,6 +173,6 @@ export class SwordCarryPose {
     this.q[4]!.multiply(this.q[5]!);
     bone.parent!.getWorldQuaternion(this.q[5]!).invert();
     this.q[5]!.multiply(this.q[4]!);
-    bone.quaternion.slerp(this.q[5]!, this.weight);
+    bone.quaternion.copy(this.q[5]!);
   }
 }

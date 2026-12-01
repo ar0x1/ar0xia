@@ -39,13 +39,37 @@ describe("Equipped sword carry pose", () => {
     const matrix = f.grip.matrixWorld
       .clone()
       .premultiply(f.root.matrixWorld.clone().invert());
-    const direction = new T.Vector3(0, 0, -1).transformDirection(matrix);
-    expect(direction.z).toBeGreaterThan(0.97);
-    expect(direction.x).toBeLessThan(0);
+    const direction = new T.Vector3(0, 0, 1).transformDirection(matrix);
+    expect(direction.z).toBeGreaterThan(0.7);
+    expect(Math.abs(direction.x)).toBeLessThan(0.5);
+    expect(f.hand.quaternion.angleTo(new T.Quaternion())).toBeLessThan(1e-6);
     expect(direction.y).toBeGreaterThan(0);
     expect(f.grip.parent).toBe(f.hand);
     expect(f.lower.position.length()).toBeCloseTo(0.28);
     expect(f.hand.position.length()).toBeCloseTo(0.27);
+  });
+  it("keeps the wrist in its neutral bind relation instead of forcing it toward a world-space blade target", () => {
+    const f = fixture(),
+      neutral = f.hand.quaternion.clone();
+    for (const state of [
+      "idle",
+      "walk",
+      "run",
+      "sprint",
+      "crouch-idle",
+      "crouch-walk",
+    ] as const) {
+      for (let i = 0; i < 90; i++) {
+        f.fit.restore();
+        // A changing source wrist must not become the neutral carry reference.
+        f.hand.quaternion.setFromAxisAngle(
+          new T.Vector3(1, 0, 0),
+          0.8 * Math.sin(i * 0.1),
+        );
+        f.fit.apply(state, 1 / 60, true);
+        expect(f.hand.quaternion.angleTo(neutral)).toBeLessThan(1e-6);
+      }
+    }
   });
   it("restores the mixer-owned pose before the next frame rather than accumulating an IK rotation", () => {
     const f = fixture(),
