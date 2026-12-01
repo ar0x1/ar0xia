@@ -11,7 +11,7 @@ const CARRY_STATES = new Set<CharacterActionStateId>([
   "land",
 ]);
 
-/** Visual-only two-bone fit for an equipped sword. Ordinary locomotion clips have
+/** Visual-only hinge-constrained two-bone fit for an equipped sword. Ordinary locomotion clips have
  * free-swinging arms, not a weapon carry. Keep the palm in front/outside the hip;
  * do not move the weapon away from the hand or alter gameplay hitboxes. */
 export class SwordCarryPose {
@@ -19,14 +19,16 @@ export class SwordCarryPose {
     new T.Quaternion(),
     new T.Quaternion(),
     new T.Quaternion(),
+    new T.Quaternion(),
   ];
   private overridden = false;
   private weight = 1;
-  private readonly v = Array.from({ length: 10 }, () => new T.Vector3());
-  private readonly q = Array.from({ length: 6 }, () => new T.Quaternion());
+  private readonly v = Array.from({ length: 12 }, () => new T.Vector3());
+  private readonly q = Array.from({ length: 4 }, () => new T.Quaternion());
+  private readonly fromFrame = new T.Matrix4();
+  private readonly toFrame = new T.Matrix4();
   private readonly bones: readonly T.Bone[];
   private readonly bind: T.Quaternion[] = [];
-  private forearmRollRad = 0;
   public constructor(
     private readonly root: T.Object3D,
     private readonly upper: T.Bone,
@@ -34,7 +36,12 @@ export class SwordCarryPose {
     private readonly hand: T.Bone,
     private readonly grip: T.Object3D,
   ) {
-    this.bones = [upper, lower, hand];
+    // Source locomotion also rotates the clavicle: keep that carry reference
+    // neutral, then restore it with the arm before the next mixer update.
+    this.bones =
+      upper.parent?.name === "J_Bip_R_Shoulder"
+        ? [upper, lower, hand, upper.parent as T.Bone]
+        : [upper, lower, hand];
     let skeleton: T.Skeleton | null = null;
     root.traverse((n) => {
       if ((n as T.SkinnedMesh).isSkinnedMesh)
@@ -54,7 +61,7 @@ export class SwordCarryPose {
   }
 
   public get appliedForearmRollRad(): number {
-    return this.forearmRollRad;
+    return 0; // No independent axial forearm roll in the hinge fit.
   }
 
   /** AnimationMixer must see its own previous pose, not last frame's IK result. */
@@ -73,16 +80,12 @@ export class SwordCarryPose {
     const target = enabled && carried ? 1 : 0;
     this.weight +=
       (target - this.weight) * (1 - Math.exp(-Math.max(0, dt) * 24));
-    this.forearmRollRad = 0;
     if (this.weight < 0.001) return;
     this.bones.forEach((bone, i) => this.original[i]!.copy(bone.quaternion));
     this.overridden = true;
     this.bones.forEach((bone, i) => bone.quaternion.copy(this.bind[i]!));
     this.root.updateWorldMatrix(true, true);
-    const [a, b, c, goal, pole, direction, elbow, delta, gripGoal, up] = this
-      .v as [
-      T.Vector3,
-      T.Vector3,
+    const [a, b, c, elbow, wrist, forward, oldDirection, palm] = this.v as [
       T.Vector3,
       T.Vector3,
       T.Vector3,
@@ -92,71 +95,52 @@ export class SwordCarryPose {
       T.Vector3,
       T.Vector3,
     ];
-    this.upper.getWorldPosition(a);
-    this.lower.getWorldPosition(b);
-    this.hand.getWorldPosition(c);
+    this.root.worldToLocal(this.upper.getWorldPosition(a));
+    this.root.worldToLocal(this.lower.getWorldPosition(b));
+    this.root.worldToLocal(this.hand.getWorldPosition(c));
     const l1 = a.distanceTo(b),
       l2 = b.distanceTo(c);
     if (l1 < 0.001 || l2 < 0.001) return;
-    // Root-local +Z is character forward; right hand is on root-local -X.
-    // Keep the entire blade ahead of the hips, and angled slightly out/up.
-    goal.copy(a);
-    this.root.worldToLocal(goal);
-    gripGoal.set(-0.43, goal.y - 0.3, 0.28);
-    this.root.localToWorld(gripGoal);
-    // Aim the wrist; the existing socket offset keeps the hilt in the palm.
-    goal.copy(gripGoal);
-    direction.copy(goal).sub(a);
-    const distance = Math.min(
-      l1 + l2 - 0.001,
-      Math.max(0.01, direction.length()),
+    // A true elbow hinge: wrist and elbow share their forward coordinate.
+    // The forearm stays perpendicular to the blade; no axial forearm roll is
+    // added to aim the sword, and the wrist remains in its neutral bind pose.
+    wrist.set(-0.34, a.y - 0.32, a.z + Math.min(0.215, l1 * 0.94));
+    const dz = wrist.z - a.z,
+      upperXY = Math.sqrt(Math.max(0.0001, l1 * l1 - dz * dz));
+    let dx = wrist.x - a.x,
+      dy = wrist.y - a.y;
+    const d = Math.min(
+      upperXY + l2 - 0.002,
+      Math.max(Math.abs(upperXY - l2) + 0.002, Math.hypot(dx, dy)),
     );
-    direction.normalize();
-    goal.copy(a).addScaledVector(direction, distance);
-    // Project the elbow pole onto the plane perpendicular to shoulder->wrist.
-    pole.set(-0.78, 0, 0.55);
-    this.root.worldToLocal(delta.copy(a));
-    pole.y = delta.y - 0.13;
-    this.root.localToWorld(pole);
-    pole.sub(a);
-    pole.addScaledVector(direction, -pole.dot(direction)).normalize();
-    const along = (l1 * l1 - l2 * l2 + distance * distance) / (2 * distance),
-      height = Math.sqrt(Math.max(0, l1 * l1 - along * along));
-    elbow
-      .copy(a)
-      .addScaledVector(direction, along)
-      .addScaledVector(pole, height);
-    this.aim(this.upper, delta.copy(b).sub(a), elbow.sub(a));
+    const length = Math.max(0.0001, Math.hypot(dx, dy));
+    dx /= length;
+    dy /= length;
+    wrist.x = a.x + dx * d;
+    wrist.y = a.y + dy * d;
+    const along = (upperXY * upperXY - l2 * l2 + d * d) / (2 * d),
+      height = Math.sqrt(Math.max(0, upperXY * upperXY - along * along));
+    // Choose the outside elbow intersection, never the inward/torso branch.
+    const sign = dy > 0 ? 1 : -1;
+    elbow.set(
+      a.x + dx * along - sign * dy * height,
+      a.y + dy * along + sign * dx * height,
+      wrist.z,
+    );
+    this.root.localToWorld(a);
+    this.root.localToWorld(elbow);
+    this.root.localToWorld(wrist);
+    forward.set(0, 0, 1).transformDirection(this.root.matrixWorld);
+    this.lower.getWorldPosition(b);
+    oldDirection.copy(b).sub(a);
+    palm.set(0, 0, 1).transformDirection(this.grip.matrixWorld);
+    this.alignFrame(this.upper, oldDirection, palm, elbow.sub(a), forward);
     this.upper.updateWorldMatrix(true, true);
     this.lower.getWorldPosition(b);
     this.hand.getWorldPosition(c);
-    this.aim(this.lower, delta.copy(c).sub(b), goal.sub(b));
-    this.lower.updateWorldMatrix(true, true);
-    // Roll the FOREARM around its own length to present the palm forward.
-    // This is pronation/supination, not a wrist bend; the wrist stays neutral.
-    this.lower.getWorldPosition(b);
-    this.hand.getWorldPosition(c);
-    direction.copy(c).sub(b).normalize();
-    const blade = delta.set(0, 0, 1).transformDirection(this.grip.matrixWorld);
-    up.set(-0.15, 0.12, 1).transformDirection(this.root.matrixWorld);
-    blade.addScaledVector(direction, -blade.dot(direction)).normalize();
-    up.addScaledVector(direction, -up.dot(direction)).normalize();
-    this.q[4]!.setFromUnitVectors(blade, up);
-    const roll = 2 * Math.acos(Math.min(1, Math.abs(this.q[4]!.w)));
-    this.forearmRollRad = Math.min(roll, 1.2);
-    if (roll > 1.2)
-      this.q[4]!.slerpQuaternions(
-        this.q[1]!.identity(),
-        this.q[0]!.copy(this.q[4]!),
-        1.2 / roll,
-      );
-    this.lower.getWorldQuaternion(this.q[5]!);
-    this.q[4]!.multiply(this.q[5]!);
-    this.lower.parent!.getWorldQuaternion(this.q[5]!).invert();
-    this.q[5]!.multiply(this.q[4]!);
-    this.lower.quaternion.copy(this.q[5]!);
-    // Blend coherent joint rotations from the authored pose; neutral wrist has
-    // no independently forced world-space rotation.
+    oldDirection.copy(c).sub(b);
+    palm.set(0, 0, 1).transformDirection(this.grip.matrixWorld);
+    this.alignFrame(this.lower, oldDirection, palm, wrist.sub(b), forward);
     this.bones.forEach((bone, i) =>
       bone.quaternion.slerpQuaternions(
         this.original[i]!,
@@ -167,12 +151,32 @@ export class SwordCarryPose {
     this.upper.updateWorldMatrix(true, true);
   }
 
-  private aim(bone: T.Bone, from: T.Vector3, to: T.Vector3): void {
-    this.q[4]!.setFromUnitVectors(from.normalize(), to.normalize());
-    bone.getWorldQuaternion(this.q[5]!);
-    this.q[4]!.multiply(this.q[5]!);
-    bone.parent!.getWorldQuaternion(this.q[5]!).invert();
-    this.q[5]!.multiply(this.q[4]!);
-    bone.quaternion.copy(this.q[5]!);
+  /** Match a whole bone frame, sharing a hinge normal at the elbow. Independent
+   * shortest-arc aiming plus axial roll was pinching the elbow skin. */
+  private alignFrame(
+    bone: T.Bone,
+    from: T.Vector3,
+    normal: T.Vector3,
+    to: T.Vector3,
+    targetNormal: T.Vector3,
+  ): void {
+    const x = this.v[8]!,
+      y = this.v[9]!,
+      z = this.v[10]!;
+    x.copy(from).normalize();
+    y.copy(normal).addScaledVector(x, -normal.dot(x)).normalize();
+    z.crossVectors(x, y).normalize();
+    this.fromFrame.makeBasis(x, y, z);
+    x.copy(to).normalize();
+    y.copy(targetNormal).addScaledVector(x, -targetNormal.dot(x)).normalize();
+    z.crossVectors(x, y).normalize();
+    this.toFrame.makeBasis(x, y, z);
+    this.q[0]!.setFromRotationMatrix(this.toFrame);
+    this.q[1]!.setFromRotationMatrix(this.fromFrame).invert();
+    this.q[0]!.multiply(this.q[1]!);
+    bone.getWorldQuaternion(this.q[1]!);
+    this.q[0]!.multiply(this.q[1]!);
+    bone.parent!.getWorldQuaternion(this.q[1]!).invert();
+    bone.quaternion.copy(this.q[1]!.multiply(this.q[0]!));
   }
 }
