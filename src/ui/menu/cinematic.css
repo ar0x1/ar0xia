@@ -1,0 +1,473 @@
+/* Original cinematic title composition. Local OFL fonts + ISC Lucide assets.
+   This layer does not change gameplay/HUD or the menu state machine. */
+@font-face {
+  font-family: "Cinzel";
+  src: url("/assets/ui/fonts/cinzel.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/assets/ui/fonts/manrope.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+.waterline-menu {
+  font-family: "Manrope", system-ui, sans-serif;
+  --menu-gold: #ebd3a4;
+  --menu-muted: #c2cecc;
+}
+.waterline-menu .menu-keyart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: title-vista-drift 35s ease-in-out infinite alternate;
+}
+.waterline-menu[data-state="Title"] .menu-keyart,
+.waterline-menu[data-state="NewGameConfirm"] .menu-keyart {
+  opacity: 0.96;
+}
+.waterline-menu .menu-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #07141aed 0%,
+      #08171dcc 28%,
+      #08171d38 56%,
+      transparent 80%
+    ),
+    linear-gradient(
+      0deg,
+      #061117ed,
+      transparent 25%,
+      transparent 80%,
+      #06111755
+    );
+}
+.waterline-menu .menu-grain {
+  display: none;
+}
+.waterline-menu .menu-motes {
+  z-index: 1;
+}
+.waterline-menu .menu-screen {
+  inset: 48px 6.5% 82px;
+}
+.waterline-menu .menu-screen h1,
+.waterline-menu .menu-screen h2 {
+  font-family: "Cinzel", Georgia, serif;
+}
+.waterline-menu .menu-title {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex-direction: row;
+  min-height: 100%;
+  padding: 26px 0;
+}
+.waterline-menu .menu-title-composition {
+  width: min(470px, 49%);
+  position: relative;
+}
+.waterline-menu .menu-brand {
+  width: 100%;
+  max-width: none;
+}
+.waterline-menu .menu-brand::after {
+  display: none;
+}
+.waterline-menu .menu-brand-overline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.29em;
+  color: #b8c9c7;
+}
+.waterline-menu .menu-brand-overline > span {
+  display: block;
+  margin-left: 0;
+  height: 1px;
+  width: 27px;
+  background: var(--menu-gold);
+}
+.waterline-menu .menu-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  width: 100%;
+  margin: 16px 0 6px;
+  font-size: clamp(66px, 7.8vw, 112px);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  color: #f3dfb8;
+  filter: drop-shadow(0 2px 18px #ead3a315);
+}
+.waterline-menu .menu-wordmark > span {
+  background: linear-gradient(165deg, #fff5dd, #dfbf85 65%, #a3b5ac);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.waterline-menu .menu-resonance {
+  width: 0.82em;
+  height: 1.05em;
+  flex: 0 0 0.82em;
+  transform-origin: center;
+  color: #ead5a9;
+  animation: title-sigil-breathe 8s ease-in-out infinite alternate;
+}
+.waterline-menu .menu-brand-subtitle {
+  gap: 16px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  white-space: nowrap;
+}
+.waterline-menu .menu-brand-subtitle i {
+  background: #e8ce9955;
+}
+.waterline-menu .menu-title-invitation {
+  font-family: Georgia, serif;
+  font-size: calc(17px * var(--ui-scale));
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #c1ccca;
+  margin: 22px 0 32px;
+}
+.waterline-menu .menu-title .menu-main-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-self: auto;
+  padding: 0;
+  width: min(100%, 416px);
+  max-width: none;
+  gap: 2px 24px;
+}
+.waterline-menu .menu-title .menu-button {
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #c8cfbd26;
+  gap: 12px;
+  font-size: calc(14px * var(--ui-scale));
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  background: transparent;
+  transition:
+    transform 0.2s var(--menu-ease),
+    opacity 0.2s;
+}
+.waterline-menu .menu-title .menu-button::before {
+  display: none;
+}
+.waterline-menu .menu-title .menu-button::after {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--menu-gold);
+}
+.waterline-menu .menu-title .menu-button:hover:not(:disabled) {
+  transform: translateX(4px);
+}
+.waterline-menu .menu-title .menu-button-mark {
+  display: flex;
+  width: 20px;
+  font-size: 1em;
+}
+.waterline-menu .menu-title-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  opacity: 0.85;
+  filter: invert(89%) sepia(15%) saturate(540%) hue-rotate(349deg);
+}
+.waterline-menu .menu-title .menu-button-arrow {
+  display: flex;
+}
+.waterline-menu .menu-title .menu-button-arrow img {
+  width: 14px;
+  height: 14px;
+}
+.waterline-menu .menu-title .menu-title-primary {
+  grid-column: 1 / -1;
+  min-height: 76px;
+  padding: 14px 22px;
+  margin-bottom: 10px;
+  border: 1px solid #efd4a4;
+  background: linear-gradient(115deg, #e7d0a3, #c9ad79);
+  color: #172326;
+  box-shadow:
+    0 6px 35px #0003,
+    inset 0 0 0 4px #1723260c;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: calc(20px * var(--ui-scale));
+  letter-spacing: 0.02em;
+}
+.waterline-menu .menu-title .menu-title-primary:hover,
+.waterline-menu .menu-title .menu-title-primary:focus-visible {
+  background: linear-gradient(115deg, #f4e2bd, #dcc18b);
+  color: #101f22;
+}
+.waterline-menu .menu-title .menu-title-primary .menu-button-label {
+  display: block;
+}
+.waterline-menu .menu-title-primary .menu-title-icon {
+  filter: none;
+  opacity: 0.85;
+}
+.waterline-menu .menu-title .menu-title-primary .menu-button-mark {
+  width: 24px;
+  margin-right: 5px;
+}
+.waterline-menu .menu-title-primary .menu-button-mark .menu-title-icon {
+  width: 24px;
+  height: 24px;
+}
+.waterline-menu .menu-title .menu-title-primary .menu-button-arrow {
+  opacity: 1;
+  transform: none;
+}
+.waterline-menu .menu-title-action-note {
+  display: block;
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  margin-top: 3px;
+  color: #293c3d;
+}
+.waterline-menu .menu-title .menu-title-continue:not(.menu-title-primary),
+.waterline-menu .menu-title .menu-title-new:not(.menu-title-primary) {
+  grid-column: 1 / -1;
+  margin-bottom: 10px;
+}
+.waterline-menu .menu-title .menu-button:disabled {
+  opacity: 0.48;
+  color: #d4ded9;
+}
+.waterline-menu .menu-title-sound {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #d8d5bd40;
+  background: #0b1b20de;
+  color: #e3e4d6;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.waterline-menu .menu-title-sound:hover {
+  background: #153035d9;
+}
+.waterline-menu .menu-footer {
+  left: 6.5%;
+  right: 6.5%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  padding-top: 16px;
+  border-color: #d8d5bd38;
+  font-size: 9px;
+}
+.waterline-menu .menu-support {
+  color: #c5cfca;
+  letter-spacing: 0.08em;
+}
+.waterline-menu .menu-support:hover {
+  color: var(--menu-gold);
+}
+.waterline-menu .menu-glass {
+  border-color: #c9ba913b;
+  background: linear-gradient(135deg, #0b1b23f7, #10252bf5);
+  box-shadow: 0 24px 80px #0005;
+}
+.waterline-menu .menu-tabs button[aria-selected="true"] {
+  border-color: var(--menu-gold);
+}
+@keyframes title-vista-drift {
+  from {
+    transform: scale(1.015);
+  }
+  to {
+    transform: scale(1.06) translate3d(-0.5%, 0, 0);
+  }
+}
+@keyframes title-sigil-breathe {
+  from {
+    opacity: 0.7;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (max-width: 900px) {
+  .waterline-menu .menu-title-composition {
+    width: min(440px, 58%);
+  }
+  .waterline-menu .menu-wordmark {
+    font-size: clamp(66px, 8.6vw, 86px);
+  }
+  .waterline-menu .menu-brand-overline {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+  .waterline-menu .menu-brand-subtitle {
+    font-size: 8px;
+    letter-spacing: 0.22em;
+    gap: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .waterline-menu .menu-screen {
+    inset: 32px 7% 72px;
+  }
+  .waterline-menu .menu-title {
+    padding: 60px 0 18px;
+  }
+  .waterline-menu .menu-title-composition {
+    width: min(100%, 400px);
+    margin-inline: auto;
+  }
+  .waterline-menu .menu-wordmark {
+    font-size: clamp(55px, 14vw, 86px);
+    justify-content: center;
+  }
+  .waterline-menu .menu-brand-overline {
+    justify-content: center;
+    font-size: 7px;
+    letter-spacing: 0.18em;
+  }
+  .waterline-menu .menu-brand-overline > span {
+    width: 18px;
+  }
+  .waterline-menu .menu-title-invitation {
+    text-align: center;
+    font-size: 15px;
+    margin: 19px 0 25px;
+  }
+  .waterline-menu .menu-title .menu-main-nav {
+    width: 100%;
+    gap: 2px 18px;
+  }
+  .waterline-menu .menu-title .menu-button {
+    font-size: calc(13px * var(--ui-scale));
+  }
+  .waterline-menu .menu-title .menu-title-primary {
+    font-size: calc(19px * var(--ui-scale));
+  }
+  .waterline-menu .menu-title-sound {
+    top: 0;
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+  .waterline-menu .menu-atmosphere::after {
+    background: linear-gradient(0deg, #07141af7, #07141ad9 55%, #07141a33);
+  }
+  .waterline-menu .menu-keyart {
+    object-position: 74% center;
+  }
+}
+@media (max-height: 700px) and (min-width: 601px) {
+  .waterline-menu .menu-screen {
+    top: 28px;
+    bottom: 67px;
+  }
+  .waterline-menu .menu-title {
+    padding-block: 12px;
+  }
+  .waterline-menu .menu-wordmark {
+    font-size: clamp(58px, 7.5vw, 84px);
+    margin-top: 10px;
+  }
+  .waterline-menu .menu-title-invitation {
+    margin: 14px 0 20px;
+    font-size: 15px;
+  }
+  .waterline-menu .menu-title .menu-title-primary {
+    min-height: 65px;
+    padding-block: 10px;
+    font-size: calc(18px * var(--ui-scale));
+  }
+  .waterline-menu .menu-title .menu-button {
+    min-height: 44px;
+  }
+}
+@media (max-height: 450px) {
+  .waterline-menu .menu-title {
+    align-items: flex-start;
+  }
+  .waterline-menu .menu-title-composition {
+    width: min(420px, 70%);
+  }
+  .waterline-menu .menu-brand-overline,
+  .waterline-menu .menu-title-invitation {
+    display: none;
+  }
+  .waterline-menu .menu-wordmark {
+    font-size: 54px;
+  }
+  .waterline-menu .menu-brand-subtitle {
+    margin-bottom: 18px;
+  }
+  .waterline-menu .menu-title-sound span {
+    display: none;
+  }
+}
+html[data-menu-quality="low"] .waterline-menu .menu-keyart {
+  animation: none;
+}
+html[data-readable-font="true"] .waterline-menu .menu-wordmark {
+  font-family: Verdana, sans-serif;
+  font-size: clamp(40px, 6vw, 70px);
+}
+html[data-readable-font="true"] .waterline-menu .menu-title-primary {
+  font-family: Verdana, sans-serif;
+  font-size: calc(18px * var(--ui-scale));
+}
+html[data-contrast="true"] .waterline-menu .menu-atmosphere::after {
+  background: linear-gradient(90deg, #06121b 30%, #06121be8 60%, #06121b66);
+}
+html[data-reduce-motion="true"] .waterline-menu .menu-keyart,
+html[data-reduce-motion="true"] .waterline-menu .menu-resonance {
+  animation: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .waterline-menu .menu-keyart,
+  .waterline-menu .menu-resonance {
+    animation: none;
+    transform: none;
+  }
+  .waterline-menu .menu-title .menu-button {
+    transition: none;
+  }
+}
+
+.waterline-menu .menu-title .menu-button-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.waterline-menu[data-state="Title"] .menu-vista-fade,
+.waterline-menu[data-state="NewGameConfirm"] .menu-vista-fade {
+  display: none;
+}

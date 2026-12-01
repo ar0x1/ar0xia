@@ -31,12 +31,22 @@ export function CreditsScreen(c: ScreenContext): Screen {
       "Retargeted motion · Quaternius\nUniversal Animation Library Standard · CC0 1.0",
     ),
     node("h2", "", "Imported biome scenery"),
-    node("p", "", "Trees, shrubs, rocks and flowers · user-selected tree.fbx\nar0x1/ar0x-assets on GitHub\nModel distribution rights not independently verified."),
+    node(
+      "p",
+      "",
+      "Trees, shrubs, rocks and flowers · user-selected tree.fbx\nar0x1/ar0x-assets on GitHub\nModel distribution rights not independently verified.",
+    ),
     node("h2", "", "Imported weapon visual"),
     node(
       "p",
       "",
       "Dark Night Samurai · user-selected textured FBX\nar0x1/ar0x-assets on GitHub",
+    ),
+    node("h2", "", "Title screen art & design"),
+    node(
+      "p",
+      "",
+      "Original AI-generated Waterline environment key art (illustration, not gameplay).\nCinzel · The Cinzel Project Authors · SIL Open Font License 1.1\nManrope · The Manrope Project Authors · SIL Open Font License 1.1\nLucide icons · Lucide Contributors · ISC / MIT (see asset license).\nOriginal DOM/CSS components and motion; no animation framework.",
     ),
     node("h2", "", "For every road still waiting."),
     node("p", "", "Thank you for returning to the light."),

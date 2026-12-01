@@ -1,4 +1,5 @@
 import "./menu.css";
+import "./cinematic.css";
 import type { EventBus } from "../../core/EventBus";
 import type { EngineEventMap } from "../../core/EngineEvents";
 import type { InputManager } from "../../core/input/InputManager";
@@ -79,6 +80,11 @@ export class MenuSystem {
     atmosphere.setAttribute("aria-hidden", "true");
     atmosphere.innerHTML =
       '<svg class="menu-grain" width="100%" height="100%"><filter id="menu-grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#menu-grain)"/></svg>';
+    const keyArt = node("img", "menu-keyart");
+    keyArt.src = "/assets/ui/waterline-title-art.webp";
+    keyArt.alt = "";
+    keyArt.decoding = "async";
+    atmosphere.prepend(keyArt);
     const motes = node("div", "menu-motes");
     for (let i = 0; i < 24; i++) {
       const mote = node("i");

@@ -1,0 +1,21 @@
+{
+  "fonts": {
+    "repository": "https://github.com/google/fonts",
+    "commit": "3be84ecb1cb6f259e6766badc72d86fcb28f5232",
+    "families": [
+      "Cinzel",
+      "Manrope"
+    ],
+    "license": "SIL OFL 1.1"
+  },
+  "icons": {
+    "repository": "https://github.com/lucide-icons/lucide",
+    "commit": "8cd4f293f21a4201395a00657497eb7a69d6dcad",
+    "license": "ISC + MIT-derived Feather icons (see icons/LICENSE)"
+  },
+  "art": {
+    "file": "waterline-title-art.webp",
+    "source": "Original AI-generated environment title key art for AR0XIA; not a gameplay screenshot.",
+    "runtime": "Self-hosted static artwork layered over existing live world. UI motion is original CSS, not imported animation runtime."
+  }
+}
