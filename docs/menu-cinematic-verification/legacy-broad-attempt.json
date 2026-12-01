@@ -1,0 +1,117 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader, 1280×800, not a hardware benchmark",
+  "errors": [],
+  "checks": [
+    "fresh title has no Continue checkpoint",
+    "Title: gameplay ticks frozen, renderer and world clock live",
+    "quality, resolution and mute persist through IndexedDB reload"
+  ],
+  "screenshots": [
+    "01-title-fresh",
+    "02-settings-graphics",
+    "03-settings-audio",
+    "04-settings-controls",
+    "05-settings-gameplay",
+    "06-settings-accessibility",
+    "07-settings-data",
+    "08-codex",
+    "09-credits",
+    "10-saves-empty"
+  ],
+  "settings": {
+    "version": 2,
+    "preset": "medium",
+    "resolutionScale": 0.95,
+    "forceWebGL2": false,
+    "fov": 55,
+    "fpsCap": 0,
+    "diagnostics": false,
+    "master": 0.8,
+    "music": 0.7,
+    "sfx": 0.8,
+    "ambience": 0.5,
+    "ui": 0.6,
+    "muted": true,
+    "sensitivity": 1,
+    "invertY": false,
+    "lockHold": false,
+    "walkHold": false,
+    "bindings": {
+      "moveForward": [
+        "KeyW",
+        "ArrowUp"
+      ],
+      "moveBackward": [
+        "KeyS",
+        "ArrowDown"
+      ],
+      "moveLeft": [
+        "KeyA",
+        "ArrowLeft"
+      ],
+      "moveRight": [
+        "KeyD",
+        "ArrowRight"
+      ],
+      "walkHold": [
+        "AltLeft",
+        "AltRight",
+        "KeyZ"
+      ],
+      "walkToggle": [
+        "CapsLock"
+      ],
+      "crouch": [
+        "KeyC"
+      ],
+      "sprint": [
+        "ShiftLeft",
+        "ShiftRight"
+      ],
+      "jump": [
+        "Space"
+      ],
+      "interact": [
+        "KeyF"
+      ],
+      "basicAttack": [
+        "Mouse0",
+        "KeyJ"
+      ],
+      "heavyAttack": [
+        "KeyE",
+        "KeyK"
+      ],
+      "dodge": [
+        "KeyQ",
+        "KeyX"
+      ],
+      "lockOn": [
+        "Mouse2",
+        "Mouse1",
+        "KeyU"
+      ],
+      "switchTarget": [
+        "Tab",
+        "KeyN"
+      ],
+      "resetCamera": [
+        "KeyR"
+      ],
+      "toggleCameraMode": [
+        "KeyM"
+      ]
+    },
+    "damageNumbers": true,
+    "dayMinutes": 24,
+    "hints": true,
+    "uiScale": 1,
+    "reduceMotion": false,
+    "highContrast": false,
+    "safeAccent": false,
+    "subtitleSize": 1,
+    "readableFont": false,
+    "holdConfirmMs": 650
+  },
+  "failure": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.menu-dialog') to be visible\n\n    at keepGraphics (/home/user/ar0xia/scripts/verify-menu-browser.cjs:96:18)\n    at /home/user/ar0xia/scripts/verify-menu-browser.cjs:241:11"
+}
