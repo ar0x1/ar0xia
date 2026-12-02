@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "Requested status/build/key-hint, checkpoint and story/location title overlays removed",
+    "Fresh reload returns to a functioning title menu",
+    "Settings: all six tabs; Codex/Gallery and Credits open and return twice, including after reload",
+    "Load / Saves, New Journey, Pause and Pause → Settings → Pause remain functional",
+    "No separate screen chunks requested, even with failed-screen-download interception enabled"
+  ],
+  "screenChunkRequests": [],
+  "errors": [],
+  "passed": true
+}

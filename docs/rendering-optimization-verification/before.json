@@ -1,0 +1,147 @@
+{
+  "renderer": {
+    "activeBackend": "webgl2",
+    "presetId": "low",
+    "drawCalls": 48,
+    "triangles": 5166540,
+    "lines": 0,
+    "geometries": 202,
+    "textures": 11,
+    "programs": 47,
+    "gpuMemoryBytes": 91121106,
+    "viewport": {
+      "cssWidth": 960,
+      "cssHeight": 540,
+      "pixelRatio": 1,
+      "resolutionScale": 1,
+      "renderWidth": 960,
+      "renderHeight": 540,
+      "fovDeg": 55
+    }
+  },
+  "intervals": [
+    2736.2999999970198,
+    2738.800000000745,
+    2456.400000002235,
+    25.799999997019768,
+    2925.5,
+    2782.900000002235,
+    2538.599999997765,
+    2613.400000002235,
+    95.59999999776483,
+    2437.5,
+    2492.60000000149,
+    105.60000000149012,
+    4759.29999999702,
+    2570.400000002235,
+    2511.099999997765,
+    2361,
+    2843.60000000149,
+    2598,
+    2752.800000000745,
+    2648.5,
+    45.80000000074506,
+    5373.599999997765,
+    2779,
+    2675.800000000745,
+    2577.5,
+    2654.699999999255,
+    2514.699999999255,
+    2439.10000000149,
+    2408.800000000745,
+    2419.800000000745
+  ],
+  "largest": [
+    {
+      "name": "ImportedScenery_meadowFlower",
+      "triangles": 1830465,
+      "count": 149,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_blossom",
+      "triangles": 784890,
+      "count": 81,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_broadleafA",
+      "triangles": 603720,
+      "count": 86,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_bushA",
+      "triangles": 567500,
+      "count": 250,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_autumn",
+      "triangles": 238560,
+      "count": 60,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_whiteFlower",
+      "triangles": 153260,
+      "count": 158,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_redFlower",
+      "triangles": 151320,
+      "count": 156,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_purpleFlower",
+      "triangles": 145500,
+      "count": 150,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_yellowFlower",
+      "triangles": 142590,
+      "count": 147,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_bushB",
+      "triangles": 120813,
+      "count": 231,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_broadleafB",
+      "triangles": 87472,
+      "count": 22,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_rockC",
+      "triangles": 49416,
+      "count": 87,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_rockA",
+      "triangles": 39204,
+      "count": 81,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_coniferB",
+      "triangles": 34012,
+      "count": 22,
+      "draws": 1
+    },
+    {
+      "name": "Sasha_Outline",
+      "triangles": 32416,
+      "count": 1,
+      "draws": 1
+    }
+  ],
+  "weapon": "Azure Dragon Katana"
+}

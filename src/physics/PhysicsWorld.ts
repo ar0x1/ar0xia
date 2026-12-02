@@ -66,7 +66,9 @@ export interface GroundProbeResult {
  */
 export class CharacterPhysicsController {
   public readonly radius: number;
-  public readonly halfHeight: number;
+  public halfHeight: number;
+  private readonly standingHalfHeight: number;
+  private crouched = false;
   public readonly skinOffset: number;
   public readonly snapDistance: number;
 
@@ -114,9 +116,44 @@ export class CharacterPhysicsController {
   ) {
     this.radius = radius;
     this.halfHeight = halfHeight;
+    this.standingHalfHeight = halfHeight;
     this.skinOffset = skinOffset;
     this.snapDistance = snapDistance;
     void this.snapQuat;
+  }
+
+  public get isCrouched(): boolean {
+    return this.crouched;
+  }
+
+  /** Foot-preserving capsule resize; returns the resulting stance (true = crouched).
+   * Refuse standing into solid geometry; ignore our own body and sensors.
+   */
+  public setCrouched(wanted: boolean): boolean {
+    if (wanted === this.crouched || this.disposed) return this.crouched;
+    const foot = { x: 0, y: 0, z: 0 };
+    this.getFootPosition(foot);
+    const half = wanted
+      ? Math.max(0.15, (1.2 - this.radius * 2) * 0.5)
+      : this.standingHalfHeight;
+    if (!wanted) {
+      const hit = this.rapierWorld.intersectionWithShape(
+        { x: foot.x, y: foot.y + half + this.radius + this.skinOffset, z: foot.z },
+        { x: 0, y: 0, z: 0, w: 1 },
+        new RAPIER.Capsule(half, this.radius),
+        RAPIER.QueryFilterFlags.EXCLUDE_SENSORS,
+        GROUPS_PLAYER_CHARACTER,
+        this.collider,
+        this.rigidBody,
+      );
+      if (hit) return true;
+    }
+    this.halfHeight = half;
+    this.collider.setHalfHeight(half);
+    this.crouched = wanted;
+    this.teleportFootPosition(foot.x, foot.y, foot.z);
+    this.rapierWorld.propagateModifiedBodyPositionsToColliders();
+    return this.crouched;
   }
 
   /** Vertical offset from foot sole (Y = 0) to capsule center. */

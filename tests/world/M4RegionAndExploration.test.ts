@@ -1,3 +1,4 @@
+import { importedSceneryResponse } from '../assets/ImportedSceneryFixture';
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as THREE from "three/webgpu";
 import { AssetManager } from "../../src/assets/AssetManager";
@@ -274,6 +275,7 @@ describe("M4 Aurelia Resonance Basin — Open-World Region, Biomes, Audio & Expl
       "fetch",
       vi.fn(async (input: string | URL | Request) => {
         const url = String(input);
+        const scenery = importedSceneryResponse(url); if (scenery) return scenery;
         const buf = url.includes("wayfarer")
           ? wayfarerBuffer
           : url.includes("helios-aether-spire")

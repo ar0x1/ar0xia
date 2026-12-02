@@ -1,3 +1,4 @@
+import { importedSceneryResponse } from '../assets/ImportedSceneryFixture';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { EnemySystem } from '../../src/ai/enemy/EnemySystem';
@@ -81,6 +82,7 @@ describe('M5 Original Rigged Enemy AI (All 9 States), Targeting, Weapon Socket &
       'fetch',
       vi.fn(async (input: string | URL | Request) => {
         const url = String(input);
+        const scenery = importedSceneryResponse(url); if (scenery) return scenery;
         const buf = url.includes('wayfarer')
           ? wayfarerGlb
           : url.includes('blade')
@@ -124,7 +126,8 @@ describe('M5 Original Rigged Enemy AI (All 9 States), Targeting, Weapon Socket &
     physics.stepManual(1 / 60);
 
     const rig = new CharacterVisualRig(assetManager, assetPipeline, matLib);
-    await rig.init(scene);
+    // This historical integration deliberately exercises the original M5 rig.
+    await rig.init(scene, { assetId: "char:gltf:wayfarer-prototype", assetUrl: "./assets/models/ar0xia-wayfarer-prototype.glb" });
     expect(rig.isUsingFallbackPrototype).toBe(false);
     // Verify M5 combat clips exist on Wayfarer rig
     expect(rig.animationController?.hasNamedClip('Attack1')).toBe(true);
@@ -392,6 +395,7 @@ describe('M5 Original Rigged Enemy AI (All 9 States), Targeting, Weapon Socket &
       'fetch',
       vi.fn(async (input: string | URL | Request) => {
         const url = String(input);
+        const scenery = importedSceneryResponse(url); if (scenery) return scenery;
         const buf = url.includes('helios')
           ? spireGlb
           : url.includes('cottage')

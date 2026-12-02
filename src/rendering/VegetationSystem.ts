@@ -1,5 +1,6 @@
 import { GrassInstanceBuffer } from "./GrassInstanceBuffer";
 import {
+  attribute,
   cameraPosition,
   clamp,
   color,
@@ -87,7 +88,7 @@ export class VegetationSystem {
       initialPreset.grassInstanceCount,
       scatterRadiusM,
     );
-    this.buildInstancedTrees(
+    if (maxTreeCapacity > 0) this.buildInstancedTrees(
       sampler,
       maxTreeCapacity,
       initialPreset.treeInstanceCount,
@@ -187,7 +188,7 @@ export class VegetationSystem {
         "geometry",
         tuftGeo,
         {
-          bytes: 4096,
+          bytes: 4096 + capacity * 3 * Float32Array.BYTES_PER_ELEMENT,
           dispose: (g) => g.dispose(),
         },
       ),
@@ -220,11 +221,11 @@ export class VegetationSystem {
       .add(cos(gustPhase.mul(1.7)).mul(0.07));
     const swayZ = cos(gustPhase.mul(0.85)).mul(0.14);
 
-    const scaledLocal = vec3(
-      positionLocal.x.mul(distFade),
-      positionLocal.y.mul(distFade),
-      positionLocal.z.mul(distFade),
-    );
+    // Three r187 applies instanceMatrix before positionNode: positionLocal
+    // already contains the terrain translation. Fade around the instance root,
+    // never the world origin (which lifted/dragged whole clumps off the ground).
+    const root = attribute("grassRoot", "vec3");
+    const scaledLocal = root.add(positionLocal.sub(root).mul(distFade));
     const windOffset = vec3(
       swayX.mul(bendWeight).mul(this.uWindStrength).mul(distFade),
       float(0.0),
@@ -316,6 +317,16 @@ export class VegetationSystem {
       validColors.push(tint.clone());
     }
 
+    const roots = new Float32Array(validTransforms.length * 3);
+    validTransforms.forEach((matrix, i) => {
+      roots[i * 3] = matrix.elements[12]!;
+      roots[i * 3 + 1] = matrix.elements[13]!;
+      roots[i * 3 + 2] = matrix.elements[14]!;
+    });
+    tuftGeo.setAttribute(
+      "grassRoot",
+      new THREE.InstancedBufferAttribute(roots, 3),
+    );
     this.maxGrassAllocated = validTransforms.length;
     const instanced = new THREE.InstancedMesh(
       tuftGeo,

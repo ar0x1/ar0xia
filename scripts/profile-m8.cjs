@@ -29,6 +29,7 @@ const { chromium } = tools("playwright"),
     process.env.M8_URL ||
       "http://127.0.0.1:5173/?backend=webgl2&preset=low&debug=0",
   );
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.getSnapshot().lifecycleState === "running",
     {},

@@ -54,7 +54,7 @@ describe('M3 CharacterVisualRig, AnimationController & ThirdPersonCameraSystem',
     const scene = new THREE.Scene();
 
     const rig = new CharacterVisualRig(assets, pipeline, matLib);
-    await rig.init(scene);
+    await rig.init(scene, { assetId: "char:gltf:wayfarer-prototype", assetUrl: "./assets/models/ar0xia-wayfarer-prototype.glb" });
 
     expect(rig.isUsingFallbackPrototype).toBe(false);
     expect(rig.skeletonBoneCount).toBe(20);

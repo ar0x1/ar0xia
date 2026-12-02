@@ -13,6 +13,10 @@ import {
   EXPLORATION_PATHS,
 } from "../world/RegionConfig";
 export interface RpgInterfacePorts {
+  navigate?(
+    page: InterfacePage | "title",
+    source: "shortcut" | "panel",
+  ): boolean;
   pause(): void;
   resume(): void;
   isRunning(): boolean;
@@ -102,6 +106,11 @@ export class RpgInterface {
     host.append(this.root);
     this.off = [
       bus.on("rpg:interface-action", (e) => {
+        if (
+          this.page !== "dialogue" &&
+          this.ports.navigate?.(e.page, "shortcut")
+        )
+          return;
         if (this.page === "dialogue") {
           if (e.page === "menu") this.runtime.service.dialogue.close();
           return;
@@ -145,6 +154,7 @@ export class RpgInterface {
     }, 5500);
   }
   public open(page: InterfacePage | "dialogue" | "title"): void {
+    if (page !== "dialogue" && this.ports.navigate?.(page, "panel")) return;
     const first = !this.page;
     if (first) {
       this.releaseFocus = document.activeElement as HTMLElement | null;
@@ -165,6 +175,9 @@ export class RpgInterface {
     if (first) this.modal.querySelector<HTMLElement>("button")?.focus();
     if (page !== "dialogue")
       this.bus.emit("rpg:feedback", { kind: "menu", text: " " });
+  }
+  public get currentPage(): string | null {
+    return this.page;
   }
   public close(): void {
     if (!this.page) return;
@@ -235,7 +248,7 @@ export class RpgInterface {
           ? `${objective.label}  ${record?.progress[objective.id] ?? 0}/${objective.count}`
           : record?.status === "ready"
             ? `Return to ${quest?.turnIn ?? "your journal"}`
-            : "Find Mira in Windchime Hamlet • southeast of the citadel";
+            : "Find Mira in Windchime Hamlet";
     const key = `${title}|${text}|${s.progression.level}|${s.state.xp}|${distance}|${compass}|${target?.title ?? ""}`;
     if (this.lastTracker === key) return;
     this.lastTracker = key;
@@ -244,41 +257,52 @@ export class RpgInterface {
         el("div", "rpg-wordmark", "AR0XIA"),
         el("span", "rpg-region", "AURELIA BASIN"),
         this.button("Journal · Esc", () => this.open("menu")),
-        el("span", "rpg-level"),
       );
-    const level = this.hud.querySelector(".rpg-level")!;
-    const levelText = `Wayfarer / Lv. ${s.progression.level}`;
-    if (level.textContent !== levelText) level.textContent = levelText;
-    if (!this.tracker.childElementCount)
-      this.tracker.append(
-        el("small", "rpg-eyebrow"),
-        el("h2"),
-        el("p"),
+    if (!this.tracker.childElementCount) {
+      const summary = this.button(
+        "",
+        () => {
+          this.selectedQuest = this.runtime.service.state.pinned ?? "unsent";
+          this.open("quests");
+        },
+        "rpg-tracker-summary",
+      );
+      summary.append(
+        el("span", "rpg-tracker-title"),
         el("small", "rpg-bearing"),
-        this.button("Clear waypoint", () => {
+        el("span", "rpg-tracker-objective"),
+      );
+      const clear = this.button(
+        "×",
+        () => {
           this.waypoint = null;
           this.updateHud();
-        }),
+        },
+        "rpg-tracker-clear",
       );
+      clear.setAttribute("aria-label", "Clear waypoint");
+      clear.title = "Clear waypoint";
+      this.tracker.append(summary, clear);
+    }
     const setText = (selector: string, value: string) => {
       const node = this.tracker.querySelector(selector)!;
       if (node.textContent !== value) node.textContent = value;
     };
-    setText(
-      ".rpg-eyebrow",
-      quest?.category === "main" ? "MAIN SURVEY" : "WAYFARER JOURNAL",
-    );
-    setText("h2", title);
-    setText("p", text);
+    setText(".rpg-tracker-title", title);
+    setText(".rpg-tracker-objective", text);
     const bearing = this.tracker.querySelector<HTMLElement>(".rpg-bearing")!;
     bearing.hidden = !target;
-    setText(
-      ".rpg-bearing",
-      target
-        ? `${compass}  ·  ${distance} m  ·  ${this.waypoint ? this.waypoint.title : "Survey route"}`
-        : "",
-    );
-    this.tracker.querySelector("button")!.hidden = !this.waypoint;
+    const bearingText = target ? `${compass} · ${distance}m` : "";
+    setText(".rpg-bearing", bearingText);
+    bearing.title = target?.title ?? "";
+    const summary = this.tracker.querySelector<HTMLButtonElement>(
+      ".rpg-tracker-summary",
+    )!;
+    summary.title = `${title} — ${text}${target ? ` · ${bearingText} · ${target.title}` : ""} · Open quest journal (L)`;
+    summary.setAttribute("aria-label", summary.title);
+    this.tracker.querySelector<HTMLButtonElement>(
+      ".rpg-tracker-clear",
+    )!.hidden = !this.waypoint;
   }
 
   private render(): void {

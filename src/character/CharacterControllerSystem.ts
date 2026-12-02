@@ -96,6 +96,7 @@ export class CharacterControllerSystem implements ISystem, CameraFollowTarget {
       previousState: 'idle',
       stateElapsedSec: 0,
       grounded: true,
+      crouched: false,
       velX: 0,
       velY: 0,
       velZ: 0,
@@ -206,6 +207,10 @@ export class CharacterControllerSystem implements ISystem, CameraFollowTarget {
     out.z = tf.interpZ;
   }
 
+  public isCrouched(): boolean {
+    return this.physicsController.isCrouched;
+  }
+
   public isGrounded(): boolean {
     const st = this.world.getComponent(this.entityId, CharacterStateComponent);
     return st ? st.grounded : true;
@@ -232,7 +237,13 @@ export class CharacterControllerSystem implements ISystem, CameraFollowTarget {
     const inputMag = Math.min(1.0, Math.hypot(rawMoveX, rawMoveY));
     const hasMoveInput = inputMag > 0.04;
 
-    if (this.enabled && snap.jumpJustPressed) {
+    const standingAction = snap.jumpJustPressed || snap.basicAttackJustPressed ||
+      snap.heavyAttackJustPressed || snap.dodgeJustPressed;
+    st.crouched = this.physicsController.setCrouched(
+      this.enabled && st.grounded && !this.activeOverrideHandler &&
+      !standingAction && snap.crouchHeld,
+    );
+    if (this.enabled && !st.crouched && snap.jumpJustPressed) {
       st.jumpBufferTimerSec = this.config.jumpBufferSec;
     } else if (st.jumpBufferTimerSec > 0) {
       st.jumpBufferTimerSec = Math.max(0, st.jumpBufferTimerSec - dt);
@@ -286,7 +297,9 @@ export class CharacterControllerSystem implements ISystem, CameraFollowTarget {
 
       let targetSpeed = 0;
       if (hasMoveInput) {
-        if (isSprintGait) {
+        if (st.crouched) {
+          targetSpeed = this.config.crouchSpeedMps;
+        } else if (isSprintGait) {
           targetSpeed = this.config.sprintSpeedMps;
         } else if (isWalkGait) {
           targetSpeed = this.config.walkSpeedMps;
@@ -483,7 +496,9 @@ export class CharacterControllerSystem implements ISystem, CameraFollowTarget {
           this.eventBus.emit('character:landed', { impactSpeed: preMoveFallSpeed });
         } else {
           st.airborneTimeSec = 0;
-          if (st.landingTimerSec > 0) {
+          if (st.crouched) {
+            this.setState(st, hasMoveInput ? 'crouch-walk' : 'crouch-idle');
+          } else if (st.landingTimerSec > 0) {
             this.setState(st, 'land');
           } else if (!hasMoveInput && st.planarSpeedMps < 0.16) {
             this.setState(st, 'idle');

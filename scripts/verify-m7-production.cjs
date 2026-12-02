@@ -63,6 +63,7 @@ const binary = process.env.AR0XIA_SERVERLESS_CHROMIUM
     });
   }, legacy);
   await page.goto(base + "/?backend=webgl2&preset=low&debug=0");
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.getSnapshot().lifecycleState === "running",
     {},
@@ -100,13 +101,14 @@ const binary = process.env.AR0XIA_SERVERLESS_CHROMIUM
   )
     throw Error("Production or M6 compatibility assertion failed");
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Inventory", exact: true }).click();
+  await page.getByRole("menuitem", { name: /Inventory/ }).click();
   const inventory = await page.locator(".rpg-content").innerText();
   if (!inventory.includes("Dawnleaf infusion"))
     throw Error("Production inventory unavailable");
   await page.goto(
     base + "/?scene=calibration&backend=webgl2&debug=0&preset=low",
   );
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.getSnapshot().lifecycleState === "running",
     {},

@@ -59,3 +59,8 @@ Discoveries include stable landmark IDs and `region:<id>` records. Cache invento
 ## Known production limits
 
 No worker-generated terrain, horizon impostor replacement, floating-origin rebasing, full underground portal cells, seamless interior houses, ocean/swimming system, cinematic campaign or bespoke boss animation set. Shelters are small walk-in cut-and-cover spaces beneath solid roofs, not large dungeons. Most new architecture/flora and all enemy variants are replaceable original prototypes. M0 architectural ceilings remain planning, not shipped capabilities. See the catalogue, performance evidence and known issues before describing these territories as production-complete.
+
+
+## Waterline Archive interface integration
+
+The later [menu/settings architecture](menu-and-settings.md) adds the live-world title gate, unified Pause hub, versioned settings and checkpoint presentation without changing these gameplay schemas or content services. Simulation-only pause now keeps rendering alive; Title alone advances clock/weather presentation. Existing inventory/quest/map/portrait/dialogue panels remain in `RpgInterface`. Historical descriptions of a fully stopped render loop or session-local settings above are superseded by that integration. See the [menu report](../menu-completion-report.md) for actual tests and remaining prototype/hardware gates.

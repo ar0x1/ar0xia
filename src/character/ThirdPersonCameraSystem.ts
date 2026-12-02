@@ -188,7 +188,7 @@ export class ThirdPersonCameraSystem implements ISystem {
     this.target.getInterpolatedFootPosition(this.rawFootScratch);
     this.smoothedPivot.set(
       this.rawFootScratch.x,
-      this.rawFootScratch.y + this.config.pivotHeightM,
+      this.rawFootScratch.y + this.config.pivotHeightM - (this.target.isCrouched?.() ? 0.46 : 0),
       this.rawFootScratch.z,
     );
 
@@ -244,7 +244,7 @@ export class ThirdPersonCameraSystem implements ISystem {
     // 4. Smooth target tracking (decoupled horizontal vs vertical damping)
     this.target.getInterpolatedFootPosition(this.rawFootScratch);
     const targetPivotX = this.rawFootScratch.x;
-    const targetPivotY = this.rawFootScratch.y + this.config.pivotHeightM;
+    const targetPivotY = this.rawFootScratch.y + this.config.pivotHeightM - (this.target.isCrouched?.() ? 0.46 : 0);
     const targetPivotZ = this.rawFootScratch.z;
 
     const hSmooth = 1 - Math.exp(-this.config.horizontalFollowSmoothing * dt);

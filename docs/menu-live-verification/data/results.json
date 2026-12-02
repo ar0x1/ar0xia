@@ -1,0 +1,24 @@
+{
+  "environment": "Isolated Chromium WebGL2 SwiftShader / 960×600, Low / 50% gameplay fixture",
+  "checks": [
+    "real key capture, conflict Swap/Cancel, secondary-label refresh, reset all",
+    "real ten-second graphics rollback restores setting, renderer and displayed slider",
+    "current and backup exist; real export download validates; backup load reloads and restores position",
+    "New Journey confirmation preserves backup, resets progress, enters gameplay after reload",
+    "real JSON file import validates then safely replaces/restores checkpoint",
+    "backup Delete removes only the selected checkpoint",
+    "type-to-confirm rejects incorrect text; AR0XIA resets journeys without silently deleting preferences"
+  ],
+  "errors": [],
+  "saved": {
+    "current": true,
+    "backup": true,
+    "thumb": 5547,
+    "position": {
+      "x": 18.5,
+      "z": 4
+    }
+  },
+  "exportBytes": 9653,
+  "passed": true
+}

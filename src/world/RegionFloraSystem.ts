@@ -1,4 +1,5 @@
 import {
+  attribute,
   cameraPosition,
   color,
   float,
@@ -602,7 +603,7 @@ export class RegionFloraSystem {
   }
 
   private buildWildflowers(hf: TerrainHeightfield): void {
-    // 3 blossom heads perched above grass blades per cluster
+    // Each blossom has a visible stem rooted in the terrain, not floating heads.
     const parts: THREE.BufferGeometry[] = [];
     for (const [ox, oy, oz, r] of [
       [0.0, 0.46, 0.0, 0.11],
@@ -612,7 +613,25 @@ export class RegionFloraSystem {
       const head = new THREE.OctahedronGeometry(r, 0);
       head.scale(1.35, 0.55, 1.35);
       head.translate(ox, oy, oz);
-      parts.push(head);
+      head.setAttribute(
+        'flowerPetal',
+        new THREE.BufferAttribute(
+          new Float32Array(head.getAttribute('position').count).fill(1),
+          1,
+        ),
+      );
+      const stemSource = new THREE.CylinderGeometry(0.012, 0.016, oy, 3);
+      const stem = stemSource.toNonIndexed();
+      stemSource.dispose();
+      stem.translate(ox, oy * 0.5, oz);
+      stem.setAttribute(
+        'flowerPetal',
+        new THREE.BufferAttribute(
+          new Float32Array(stem.getAttribute('position').count),
+          1,
+        ),
+      );
+      parts.push(stem, head);
     }
     const flowerGeo = mergeGeometries(parts, false);
     for (const p of parts) p.dispose();
@@ -621,25 +640,36 @@ export class RegionFloraSystem {
       positionWorld.x.sub(cameraPosition.x),
       positionWorld.z.sub(cameraPosition.z),
     );
-    const distFade = smoothstep(this.uFlowerMaxDist, this.uFlowerMaxDist.mul(0.68), length(horizDelta));
-    const sway = sin(time.mul(2.3).add(positionWorld.x.mul(0.2)).add(positionWorld.z.mul(0.17)))
+    const distFade = smoothstep(
+      this.uFlowerMaxDist,
+      this.uFlowerMaxDist.mul(0.68),
+      length(horizDelta),
+    );
+    const sway = sin(
+      time
+        .mul(2.3)
+        .add(positionWorld.x.mul(0.2))
+        .add(positionWorld.z.mul(0.17)),
+    )
       .mul(0.14)
       .mul(this.uWindStrength)
+      .mul(smoothstep(float(0), float(0.55), attribute('position', 'vec3').y))
       .mul(distFade);
 
     const flowerMat = new THREE.MeshStandardNodeMaterial({
       roughness: 0.55,
       metalness: 0.0,
     });
-    flowerMat.positionNode = vec3(
-      positionLocal.x.mul(distFade),
-      positionLocal.y.mul(distFade),
-      positionLocal.z.mul(distFade),
-    ).add(vec3(sway, float(0.0), sway.mul(0.7)));
-    flowerMat.colorNode = instanceColor;
-    flowerMat.emissiveNode = instanceColor.mul(0.18);
+    // Instancing is applied before positionNode in Three r187. Distance fade
+    // must shrink the plant around its own root, not move it toward world zero.
+    const root = attribute('flowerRoot', 'vec3');
+    flowerMat.positionNode = root
+      .add(positionLocal.sub(root).mul(distFade))
+      .add(vec3(sway, float(0.0), sway.mul(0.7)));
+    const petal = attribute('flowerPetal', 'float');
+    flowerMat.colorNode = mix(color(0x397343), instanceColor, petal);
+    flowerMat.emissiveNode = instanceColor.mul(petal).mul(0.18);
 
-    this.registerGeo('m4:geo:wildflower-cluster', flowerGeo, 3072);
     this.registerMat('m4:mat:wildflower-cluster', flowerMat);
 
     const dummy = new THREE.Object3D();
@@ -653,7 +683,9 @@ export class RegionFloraSystem {
       return seed / 0xffffffff;
     };
 
-    const meadowPalette = [0xffe066, 0x74c0fc, 0xffffff, 0xffa8a8, 0xd0bfff] as const;
+    const meadowPalette = [
+      0xffe066, 0x74c0fc, 0xffffff, 0xffa8a8, 0xd0bfff,
+    ] as const;
     const spiritPalette = [0x66f2ff, 0xe599f7, 0xffe066] as const;
 
     for (let i = 0; i < 14000 && mats.length < 4000; i += 1) {
@@ -662,10 +694,11 @@ export class RegionFloraSystem {
       const x = Math.cos(ang) * rad;
       const z = Math.sin(ang) * rad;
       const h = hf.sampleHeight(x, z);
-      if (hf.sampleSlope(x, z) > 0.34 || hf.isExcludedFromGrass(x, z, h)) continue;
+      if (hf.sampleSlope(x, z) > 0.34 || hf.isExcludedFromGrass(x, z, h))
+        continue;
 
       const s = 0.8 + rand() * 0.65;
-      dummy.position.set(x, h + 0.02, z);
+      dummy.position.set(x, h - 0.02, z);
       dummy.rotation.set(0, rand() * Math.PI * 2, 0);
       dummy.scale.setScalar(s);
       dummy.updateMatrix();
@@ -680,6 +713,22 @@ export class RegionFloraSystem {
       cols.push(tint.clone());
     }
 
+    const roots = new Float32Array(mats.length * 3);
+    mats.forEach((matrix, i) => {
+      roots[i * 3] = matrix.elements[12]!;
+      roots[i * 3 + 1] = matrix.elements[13]!;
+      roots[i * 3 + 2] = matrix.elements[14]!;
+    });
+    flowerGeo.setAttribute(
+      'flowerRoot',
+      new THREE.InstancedBufferAttribute(roots, 3),
+    );
+    const geometryBytes =
+      Object.values(flowerGeo.attributes).reduce(
+        (bytes, a) => bytes + a.array.byteLength,
+        0,
+      ) + (flowerGeo.index?.array.byteLength ?? 0);
+    this.registerGeo('m4:geo:wildflower-cluster', flowerGeo, geometryBytes);
     this.maxWildflowers = mats.length;
     this.wildflowersMesh = this.createInstanced(
       'InstancedWildflowers',

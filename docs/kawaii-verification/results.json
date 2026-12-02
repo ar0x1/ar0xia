@@ -1,0 +1,397 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader; not a hardware benchmark",
+  "errors": [],
+  "checks": [
+    "All three embedded textures decoded with nonblank sampled color pixels; 6 character surfaces / 116 bones",
+    "Real keyboard walk/run/sprint/jump/dodge and light/heavy attacks select the imported animation clips",
+    "Completed attacks fade to zero weight and return to Idle; all sampled skinned poses remain finite",
+    "Vendored GLB loads locally with HTTP 200; no procedural fallback",
+    "Katana mounted to HandR with 5 source-material surfaces and 5 original PBR materials",
+    "Real J/K keyboard light/heavy attacks use the unchanged sword move IDs",
+    "Unequip/re-equip preserves the katana attachment and updates visibility"
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4173/assets/models/kawaii.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/assets/models/dark-night-samurai.glb",
+      "status": 200
+    }
+  ],
+  "passed": true,
+  "character": {
+    "fallback": false,
+    "bones": 116,
+    "meshes": 6,
+    "maps": {
+      "Body": {
+        "width": 2048,
+        "height": 2048,
+        "alphaTest": 0,
+        "uniqueSampleColors": 493
+      },
+      "Hair": {
+        "width": 2048,
+        "height": 2048,
+        "alphaTest": 0,
+        "uniqueSampleColors": 62
+      },
+      "Clothes": {
+        "width": 2048,
+        "height": 2048,
+        "alphaTest": 0,
+        "uniqueSampleColors": 432
+      }
+    },
+    "clips": {
+      "crouch-idle": "CrouchIdle",
+      "crouch-walk": "CrouchWalk",
+      "idle": "Idle",
+      "walk": "Walk",
+      "run": "Run",
+      "sprint": "Sprint",
+      "jump": "JumpStart",
+      "fall": "Airborne",
+      "land": "Land",
+      "dodge": "Dodge",
+      "swim": "Swim",
+      "combat": "Attack1",
+      "ability": "Skill",
+      "interact": "Interact"
+    },
+    "gaitSpeeds": {
+      "crouch-walk": 0.6383788464724544,
+      "walk": 0.8168052556547057,
+      "run": 2.083905087676916,
+      "sprint": 2.6389388013578987
+    }
+  },
+  "visual": {
+    "model": "EquippedWeapon_wpn:dark-night-samurai",
+    "socket": "HandR",
+    "meshes": 5,
+    "materials": [
+      "Samurai_Dark red",
+      "Samurai_Blade",
+      "Samurai_Crystal",
+      "Samurai_Bloom sword",
+      "Samurai_Mid"
+    ],
+    "fallback": false,
+    "scale": 1,
+    "weaponName": "Dark Night Samurai"
+  },
+  "hud": {
+    "label": "Dark Night Samurai",
+    "gap": 87.46875
+  },
+  "grip": {
+    "hilt": [
+      0,
+      0.0720001437185136,
+      -0.014999857435963548
+    ],
+    "fingers": {
+      "Index": [
+        [
+          -0.018122563066263808,
+          0.0682220930084867,
+          -0.00669015293893338
+        ],
+        [
+          -0.01756388775072537,
+          0.08102620900191226,
+          -0.02781849046278495
+        ],
+        [
+          -0.01791915179298087,
+          0.06943969766468072,
+          -0.04631215042429915
+        ]
+      ],
+      "Middle": [
+        [
+          -0.004646898179373693,
+          0.06659218727441285,
+          -0.0009378860972404368
+        ],
+        [
+          -0.0019495975527803466,
+          0.08351607636066838,
+          -0.029242292392815727
+        ],
+        [
+          -0.004206893951547386,
+          0.06991165205218941,
+          -0.045585306507213375
+        ]
+      ],
+      "Ring": [
+        [
+          0.009572156237467766,
+          0.06439088959775319,
+          0.0029865866292730914
+        ],
+        [
+          0.012123911406369814,
+          0.0762223262204742,
+          -0.020447964194172386
+        ],
+        [
+          0.009286433424762208,
+          0.06381291758286167,
+          -0.03662087576096695
+        ]
+      ],
+      "Little": [
+        [
+          0.023650532606879437,
+          0.05913545499692319,
+          0.0009993877543479357
+        ],
+        [
+          0.027430637834349625,
+          0.07395419257765212,
+          -0.018464762395396406
+        ],
+        [
+          0.02466514051610602,
+          0.06311447903425993,
+          -0.02925402863528248
+        ]
+      ],
+      "Thumb": [
+        [
+          -0.01131670213067082,
+          0.02065487011248912,
+          -0.006987179453318504
+        ],
+        [
+          -0.00772451000486285,
+          0.04118226138528591,
+          -0.01665452327153716
+        ],
+        [
+          0.011770212707574501,
+          0.05334004731236419,
+          -0.03232808217282823
+        ]
+      ]
+    }
+  },
+  "attacks": [
+    "sword-light-1",
+    "sword-heavy-cleave"
+  ],
+  "overrideReturn": {
+    "active": "Idle",
+    "weights": [
+      {
+        "name": "Attack1",
+        "weight": 0,
+        "scheduled": true
+      },
+      {
+        "name": "HeavyAttack",
+        "weight": 0,
+        "scheduled": true
+      },
+      {
+        "name": "Attack2",
+        "weight": 0,
+        "scheduled": false
+      },
+      {
+        "name": "Attack3",
+        "weight": 0,
+        "scheduled": false
+      }
+    ]
+  },
+  "movement": [
+    {
+      "label": "walk",
+      "state": "walk",
+      "clip": "Walk",
+      "x": -26.18430665321648,
+      "y": 3.0740533808176407,
+      "z": 50.70012723840773
+    },
+    {
+      "label": "run",
+      "state": "run",
+      "clip": "Run",
+      "x": -28.14270529150963,
+      "y": 3.056936902726302,
+      "z": 48.79047955572605
+    },
+    {
+      "label": "sprint",
+      "state": "sprint",
+      "clip": "Sprint",
+      "x": -31.199571385979652,
+      "y": 3.1035846659261734,
+      "z": 45.805448196828365
+    },
+    {
+      "label": "jump",
+      "state": "jump",
+      "clip": "JumpStart",
+      "x": -32.010183058679104,
+      "y": 4.183583940267563,
+      "z": 45.018167689442635
+    },
+    {
+      "label": "airborne",
+      "state": "fall",
+      "clip": "Airborne",
+      "x": -33.92910948395729,
+      "y": 4.350250291526318,
+      "z": 43.154479429125786
+    },
+    {
+      "label": "grounded",
+      "state": "idle",
+      "clip": "Idle",
+      "x": -35.01101236859813,
+      "y": 3.1031264358726913,
+      "z": 42.10001320377887
+    }
+  ],
+  "dodge": {
+    "label": "dodge",
+    "state": "dodge",
+    "clip": "Dodge",
+    "x": -36.31023272871971,
+    "y": 3.049686126764864,
+    "z": 40.83819155395031
+  },
+  "poses": [
+    {
+      "name": "Idle",
+      "minY": 0.0016192636011220785,
+      "maxY": 1.375566299534671,
+      "nonfinite": 0
+    },
+    {
+      "name": "CrouchIdle",
+      "minY": 0.0032202611436864537,
+      "maxY": 0.9623211079655216,
+      "nonfinite": 0
+    },
+    {
+      "name": "CrouchWalk",
+      "minY": 0.0005943248052342476,
+      "maxY": 1.0190426407893631,
+      "nonfinite": 0
+    },
+    {
+      "name": "Walk",
+      "minY": 0.00012394349240762992,
+      "maxY": 1.5176047618564974,
+      "nonfinite": 0
+    },
+    {
+      "name": "Run",
+      "minY": -0.0013961503714807755,
+      "maxY": 1.3278544668691499,
+      "nonfinite": 0
+    },
+    {
+      "name": "Sprint",
+      "minY": -0.0018334310913621366,
+      "maxY": 1.347690494161169,
+      "nonfinite": 0
+    },
+    {
+      "name": "JumpStart",
+      "minY": 0.06949748458417826,
+      "maxY": 1.625348601056655,
+      "nonfinite": 0
+    },
+    {
+      "name": "Airborne",
+      "minY": 0.0965815416878324,
+      "maxY": 1.598183325441214,
+      "nonfinite": 0
+    },
+    {
+      "name": "Land",
+      "minY": -0.009233791552156312,
+      "maxY": 1.4971829672018986,
+      "nonfinite": 0
+    },
+    {
+      "name": "Dodge",
+      "minY": -0.031665439136256524,
+      "maxY": 1.4893142780397852,
+      "nonfinite": 0
+    },
+    {
+      "name": "Attack1",
+      "minY": 0.0004940897407053058,
+      "maxY": 1.4143397434316842,
+      "nonfinite": 0
+    },
+    {
+      "name": "Attack2",
+      "minY": 0.000389508370925995,
+      "maxY": 1.4134546387542946,
+      "nonfinite": 0
+    },
+    {
+      "name": "Attack3",
+      "minY": 0.0005806748633876424,
+      "maxY": 1.4146258384350965,
+      "nonfinite": 0
+    },
+    {
+      "name": "HeavyAttack",
+      "minY": 0.0005953689686157837,
+      "maxY": 1.4140128691512936,
+      "nonfinite": 0
+    },
+    {
+      "name": "HitReact",
+      "minY": 0.0007193046318838547,
+      "maxY": 1.5026689189204854,
+      "nonfinite": 0
+    },
+    {
+      "name": "Defeat",
+      "minY": 0.0016068985347841291,
+      "maxY": 1.5013328454930503,
+      "nonfinite": 0
+    },
+    {
+      "name": "Interact",
+      "minY": 0.00160275931490661,
+      "maxY": 1.501335668229907,
+      "nonfinite": 0
+    },
+    {
+      "name": "Skill",
+      "minY": 0.001596501922252358,
+      "maxY": 1.4979392738357182,
+      "nonfinite": 0
+    },
+    {
+      "name": "Swim",
+      "minY": 0.696052770565263,
+      "maxY": 1.3687612189197305,
+      "nonfinite": 0
+    }
+  ],
+  "visibility": {
+    "unequipped": false,
+    "reequipped": true,
+    "parent": "HandR",
+    "name": "Dark Night Samurai"
+  },
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}

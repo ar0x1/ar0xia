@@ -9,6 +9,9 @@ const tools = createRequire(
   ),
   { chromium } = tools("playwright"),
   bin = tools("@sparticuz/chromium").default;
+const verificationDir =
+  process.env.M9_VERIFICATION_DIR || "docs/M9-verification";
+fs.mkdirSync(verificationDir, { recursive: true });
 (async () => {
   const b = await chromium.launch({
       executablePath: await bin.executablePath(),
@@ -25,6 +28,7 @@ const tools = createRequire(
     process.env.M9_URL ||
       "http://127.0.0.1:5173/?backend=webgl2&preset=low&debug=0",
   );
+  await require("./menu-test-entry.cjs").enterJourney(p);
   await p.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},
@@ -157,7 +161,7 @@ const tools = createRequire(
     );
     a.rendererService.renderFrame();
   });
-  await p.screenshot({ path: "docs/M9-verification/boss-encounter.png" });
+  await p.screenshot({ path: `${verificationDir}/boss-encounter.png` });
   // Hold off attacks first: record actual readable boss patterns and use existing dodge input.
   for (let i = 0; i < 45; i++) {
     await p.evaluate(() => {
@@ -224,7 +228,7 @@ const tools = createRequire(
     window.__AR0XIA_RUNTIME__.app.rpg.service.quests.get("bell-warden"),
   );
   fs.writeFileSync(
-    "docs/M9-verification/combat-partial.json",
+    `${verificationDir}/combat-partial.json`,
     JSON.stringify(report, null, 2),
   );
   if (!report.checks.bossDefeat.claimed.includes("boss:nacre-warden"))
@@ -274,6 +278,7 @@ const tools = createRequire(
     await a.rpg.persistence.flush();
   });
   await p.reload();
+  await require("./menu-test-entry.cjs").enterJourney(p);
   await p.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},
@@ -335,7 +340,7 @@ const tools = createRequire(
   }
   if (errors.length) throw Error(errors.join("\n"));
   fs.writeFileSync(
-    "docs/M9-verification/combat.json",
+    `${verificationDir}/combat.json`,
     JSON.stringify(report, null, 2),
   );
   await b.close();

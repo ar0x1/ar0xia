@@ -44,9 +44,25 @@ export const ENVIRONMENT_ASSET_MANIFEST = {
       id: "env:gltf:windchime-cottage",
       url: "./assets/models/windchime-cottage.glb",
     },
+    sceneryKit: {
+      id: "env:gltf:imported-scenery-kit",
+      url: "./assets/models/scenery-kit.glb",
+    },
+    kawaii: {
+      id: "char:gltf:kawaii",
+      url: "./assets/models/kawaii.glb",
+    },
     wayfarerPrototype: {
       id: "char:gltf:wayfarer-prototype",
       url: "./assets/models/ar0xia-wayfarer-prototype.glb",
+    },
+    darkNightSamurai: {
+      id: "combat:gltf:dark-night-samurai",
+      url: "./assets/models/dark-night-samurai.glb",
+    },
+    azureDragonKatana: {
+      id: "combat:gltf:azure-dragon-katana",
+      url: "./assets/models/azure-dragon-katana.glb",
     },
     aetherAstralBlade: {
       id: "combat:gltf:aether-astral-blade",

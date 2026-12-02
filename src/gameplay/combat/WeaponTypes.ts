@@ -3,6 +3,7 @@ import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { AssetHandle, AssetManager } from '../../assets/AssetManager';
 import {
   ENVIRONMENT_ASSET_MANIFEST,
+  disposeInstanceHierarchy,
   type EnvironmentAssetPipeline,
 } from '../../assets/EnvironmentAssetPipeline';
 import type { AttackMoveDefinition } from './CombatTypes';
@@ -31,6 +32,14 @@ export interface WeaponDefinition {
   readonly localPositionOffset: readonly [number, number, number];
   readonly localRotationEuler: readonly [number, number, number];
   readonly localScale: number;
+  /** Keep imported PBR colors/metalwork instead of the prototype override. */
+  readonly preserveModelMaterials?: boolean;
+  /** Art-space correction inside the socket; does not affect combat or fallback. */
+  readonly modelTransform?: {
+    readonly position: readonly [number, number, number];
+    readonly rotation: readonly [number, number, number];
+    readonly scale: number;
+  };
   readonly baseAttackPower: number;
   readonly postComboCooldownSec: number;
   readonly lightCombo: readonly [
@@ -181,6 +190,46 @@ export const AETHER_ASTRAL_BLADE_WEAPON: WeaponDefinition = {
   },
 };
 
+/** User-supplied katana visual over the unchanged sword combat archetype.
+ * Source is Y-up with the upper grip at y=-0.11 after its authored node offset.
+ * Rotate +Y to socket +Z and place that grip at the hand before scaling.
+ */
+export const AZURE_DRAGON_KATANA_WEAPON: WeaponDefinition = {
+  ...AETHER_ASTRAL_BLADE_WEAPON,
+  id: 'wpn:azure-dragon-katana',
+  displayName: 'Azure Dragon Katana',
+  modelAssetId: ENVIRONMENT_ASSET_MANIFEST.models.azureDragonKatana.id,
+  modelUrl: ENVIRONMENT_ASSET_MANIFEST.models.azureDragonKatana.url,
+  preserveModelMaterials: true,
+  modelTransform: {
+    position: [0, 0, 0.11 * 0.85],
+    rotation: [Math.PI / 2, 0, 0],
+    scale: 0.85,
+  },
+};
+
+/** User-selected, embedded-texture sword. Offline origin is the handle center;
+ * Blade +Y maps to socket +Z, then palm +X. The carry layer positions the
+ * arm; never reverse the sword and force the wrist to compensate. */
+export const DARK_NIGHT_SAMURAI_WEAPON: WeaponDefinition = {
+  ...AETHER_ASTRAL_BLADE_WEAPON,
+  id: 'wpn:dark-night-samurai',
+  // Normalized HandR is tilted -0.18rad around X. Cancel it, then point the
+  // socket's blade axis across the palm (hand +X), not through it (+Z).
+  localRotationEuler: [0.18, Math.PI / 2, 0],
+  // Palm-local hilt center (.008, .092, -.025), transformed through HandR.
+  localPositionOffset: [0.008, -0.013685, 0.002592],
+  displayName: 'Dark Night Samurai',
+  modelAssetId: ENVIRONMENT_ASSET_MANIFEST.models.darkNightSamurai.id,
+  modelUrl: ENVIRONMENT_ASSET_MANIFEST.models.darkNightSamurai.url,
+  preserveModelMaterials: true,
+  modelTransform: {
+    position: [0, 0, 0],
+    rotation: [Math.PI / 2, 0, 0],
+    scale: 1,
+  },
+};
+
 /**
  * Enemy Melee Weapon Definition for the Hollow Aether Construct.
  */
@@ -225,6 +274,7 @@ export class WeaponVisualAttachment {
   private readonly ownedHandles: AssetHandle<unknown>[] = [];
   private activeWeapon: WeaponDefinition | null = null;
   private disposed = false;
+  private equipRevision = 0;
 
   public constructor(
     private readonly assetManager: AssetManager,
@@ -245,6 +295,7 @@ export class WeaponVisualAttachment {
     this.unequip();
     if (this.disposed) return;
 
+    const revision = this.equipRevision;
     this.activeWeapon = weapon;
     this.socketGroup.position.set(
       weapon.localPositionOffset[0],
@@ -260,18 +311,29 @@ export class WeaponVisualAttachment {
 
     if (weapon.modelAssetId && weapon.modelUrl) {
       try {
-        this.gltfHandle = await this.assetPipeline.loadGltf(
+        const handle = await this.assetPipeline.loadGltf(
           weapon.modelAssetId,
           weapon.modelUrl,
           { castShadow: true, receiveShadow: false },
         );
+        if (this.disposed || revision !== this.equipRevision) {
+          handle.release();
+          return;
+        }
+        this.gltfHandle = handle;
         const cloned = this.assetPipeline.instantiateGltfScene(
           this.gltfHandle,
-          () => bladeMaterial,
+          weapon.preserveModelMaterials ? undefined : () => bladeMaterial,
         );
         cloned.name = `EquippedWeapon_${weapon.id}`;
+        if (weapon.modelTransform) {
+          cloned.position.set(...weapon.modelTransform.position);
+          cloned.rotation.set(...weapon.modelTransform.rotation);
+          cloned.scale.setScalar(weapon.modelTransform.scale);
+        }
         this.socketGroup.add(cloned);
       } catch {
+        if (this.disposed || revision !== this.equipRevision) return;
         this.mountProceduralFallbackSword(bladeMaterial);
       }
     } else {
@@ -282,7 +344,9 @@ export class WeaponVisualAttachment {
   }
 
   public unequip(): void {
+    this.equipRevision++;
     this.socketGroup.removeFromParent();
+    for (const child of this.socketGroup.children) disposeInstanceHierarchy(child);
     this.socketGroup.clear();
     this.gltfHandle?.release();
     this.gltfHandle = null;

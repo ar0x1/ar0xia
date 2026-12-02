@@ -126,6 +126,15 @@ export function validateRpgState(v: unknown): RpgState | null {
 }
 export class RpgPersistence {
   public status = "New journey";
+  private enabled = true;
+  /** Title must not create/overwrite a journey before the player enters it. */
+  public setSavingEnabled(enabled: boolean): void {
+    this.enabled = enabled;
+    if (!enabled && this.timer) {
+      clearTimeout(this.timer);
+      this.timer = null;
+    }
+  }
   private timer: ReturnType<typeof setTimeout> | null = null;
   private writing: Promise<void> = Promise.resolve();
   private disposed = false;
@@ -153,7 +162,7 @@ export class RpgPersistence {
     return freshRpgState();
   }
   public schedule(): void {
-    if (this.disposed) return;
+    if (this.disposed || !this.enabled) return;
     if (this.timer) clearTimeout(this.timer);
     this.status = "Unsaved changes";
     this.timer = setTimeout(() => {
@@ -162,6 +171,7 @@ export class RpgPersistence {
     }, 700);
   }
   public async flush(): Promise<void> {
+    if (!this.enabled) return;
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
     const snapshot = packSave(this.state());

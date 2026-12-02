@@ -1,0 +1,89 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader",
+  "errors": [],
+  "passed": true,
+  "cycles": [
+    {
+      "state": "idle",
+      "frames": 120,
+      "minGripZ": 0.25700507857669663,
+      "maxGripX": -0.3971414385211922,
+      "minBladeZ": 0.16413927944792328,
+      "maxBladeX": -0.13084056675617417,
+      "minBladeY": 0.9155675534751969,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0.6092657084734346,
+      "minForwardDot": 0.726569848677958
+    },
+    {
+      "state": "walk",
+      "frames": 120,
+      "minGripZ": 0.3055295199781298,
+      "maxGripX": -0.44736246353994247,
+      "minBladeZ": 0.20087351649390695,
+      "maxBladeX": -0.24667372083311254,
+      "minBladeY": 0.9842013584715819,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0.7694040527702798,
+      "minForwardDot": 0.7791677950665744
+    },
+    {
+      "state": "run",
+      "frames": 120,
+      "minGripZ": 0.2916979858290887,
+      "maxGripX": -0.4371528789486092,
+      "minBladeZ": 0.17054172332802828,
+      "maxBladeX": -0.23945163879113562,
+      "minBladeY": 0.7297470583677451,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0.4961557071135202,
+      "minForwardDot": 0.8441434971553544
+    },
+    {
+      "state": "sprint",
+      "frames": 120,
+      "minGripZ": 0.27582564882206384,
+      "maxGripX": -0.45852998148066604,
+      "minBladeZ": 0.155919096564433,
+      "maxBladeX": -0.37904653550288653,
+      "minBladeY": 0.7377508215960291,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0.4107843494228773,
+      "minForwardDot": 0.9353219304532703
+    },
+    {
+      "state": "crouch-idle",
+      "frames": 120,
+      "minGripZ": 0.28840433975865665,
+      "maxGripX": -0.47583678370686044,
+      "minBladeZ": 0.1669435611383781,
+      "maxBladeX": -0.4385842385670522,
+      "minBladeY": 0.48155918757898497,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0.24835085344644287,
+      "minForwardDot": 0.9807596892269136
+    },
+    {
+      "state": "crouch-walk",
+      "frames": 120,
+      "minGripZ": 0.2797477089678182,
+      "maxGripX": -0.45976149867667004,
+      "minBladeZ": 0.15900498866675206,
+      "maxBladeX": -0.4218725545840209,
+      "minBladeY": 0.44481121427278325,
+      "maxGripError": 0,
+      "maxWristBendRad": 0,
+      "maxForearmRollRad": 0.31092500220144026,
+      "minForwardDot": 0.9789578925710029
+    }
+  ],
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}

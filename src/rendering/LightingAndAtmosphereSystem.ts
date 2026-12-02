@@ -24,6 +24,21 @@ import type {
   LightingMoodConfig,
 } from "../config/EngineConfig";
 
+/** Keep distant atmosphere without letting Low/fog weather hide nearby terrain. */
+export function atmosphereHazeDensity(
+  base: number,
+  fogAmount = 0,
+  cloud = 0,
+): number {
+  return Math.min(
+    0.0035,
+    base *
+      0.45 *
+      (1 +
+        Math.max(0, Math.min(1, fogAmount)) * 1.2 +
+        Math.max(0, Math.min(1, cloud)) * 0.2),
+  );
+}
 const ATMOSPHERE_PALETTE = {
   cffa06a: new THREE.Color(0xffa06a),
   cc8eaff: new THREE.Color(0xc8eaff),
@@ -196,7 +211,8 @@ export class LightingAndAtmosphereSystem {
     this.uSunHaloColor.value.setHex(mood.sunHaloHex);
     this.uHazeColor.value.setHex(mood.hazeColorHex);
     this.uHazeDensity.value =
-      this.currentPreset.fogDensity * mood.hazeDensityMultiplier;
+      atmosphereHazeDensity(this.currentPreset.fogDensity) *
+      mood.hazeDensityMultiplier;
 
     this.scene.background = new THREE.Color(mood.hazeColorHex);
     this.refreshEnvironmentProbeColors(mood);
@@ -244,8 +260,11 @@ export class LightingAndAtmosphereSystem {
       .setHex(0xffda9a)
       .multiplyScalar(daylight * (1 - cloud * 0.85));
     this.uCloudCover.value = cloud;
-    this.uHazeDensity.value =
-      this.currentPreset.fogDensity * (1 + fogAmount * 8 + cloud);
+    this.uHazeDensity.value = atmosphereHazeDensity(
+      this.currentPreset.fogDensity,
+      fogAmount,
+      cloud,
+    );
     (this.scene.background as THREE.Color)?.copy(this.uHazeColor.value);
     this.scene.environmentIntensity = 0.1 + daylight * 0.42;
   }
@@ -253,7 +272,8 @@ export class LightingAndAtmosphereSystem {
   public applyGraphicsPreset(preset: GraphicsPresetConfig): void {
     this.currentPreset = preset;
     this.uHazeDensity.value =
-      preset.fogDensity * this.currentMood.hazeDensityMultiplier;
+      atmosphereHazeDensity(preset.fogDensity) *
+      this.currentMood.hazeDensityMultiplier;
 
     this.sunLight.castShadow = preset.shadowsEnabled;
     if (
@@ -413,7 +433,7 @@ export class LightingAndAtmosphereSystem {
       float(14.0),
       float(-2.2),
       positionWorld.y,
-    ).mul(0.2);
+    ).mul(0.05);
     const combinedFactor = clamp(
       baseDistFactor.add(valleyMist.mul(baseDistFactor.mul(1.6).add(0.18))),
       0.0,

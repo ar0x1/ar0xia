@@ -45,6 +45,19 @@ export interface AssetLoadProgress {
 }
 
 export interface EngineEventMap {
+  "menu:opened": {
+    readonly state: import("../ui/menu/MenuController").MenuState;
+  };
+  "menu:closed": {
+    readonly previous: import("../ui/menu/MenuController").MenuState;
+  };
+  "menu:action": {
+    readonly previous: import("../ui/menu/MenuController").MenuState;
+    readonly current: import("../ui/menu/MenuController").MenuState;
+  };
+  "settings:changed": {
+    readonly settings: import("../ui/menu/SettingsStore").MenuSettings;
+  };
   "rpg:changed": Record<string, never>;
   "rpg:dialogue-changed": Record<string, never>;
   "rpg:level-up": { readonly level: number };

@@ -1,0 +1,276 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader; not a hardware benchmark",
+  "errors": [],
+  "checks": [
+    "All three embedded textures decoded with nonblank sampled color pixels; 4 character surfaces / 140 bones",
+    "Real keyboard walk/run/sprint/jump/dodge and light/heavy attacks select the imported animation clips",
+    "Completed attacks fade to zero weight and return to Idle; all sampled skinned poses remain finite",
+    "Vendored GLB loads locally with HTTP 200; no procedural fallback",
+    "Katana mounted to HandR with all 147 source meshes and 11 original PBR materials",
+    "Real J/K keyboard light/heavy attacks use the unchanged sword move IDs",
+    "Unequip/re-equip preserves the katana attachment and updates visibility"
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4173/assets/models/sasha.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/assets/models/azure-dragon-katana.glb",
+      "status": 200
+    }
+  ],
+  "passed": true,
+  "character": {
+    "fallback": false,
+    "bones": 140,
+    "meshes": 4,
+    "maps": {
+      "Body": {
+        "width": 2048,
+        "height": 2048,
+        "alphaTest": 0.45,
+        "uniqueSampleColors": 440
+      },
+      "Face": {
+        "width": 2048,
+        "height": 2048,
+        "alphaTest": 0.45,
+        "uniqueSampleColors": 295
+      },
+      "Jacket": {
+        "width": 2048,
+        "height": 2048,
+        "alphaTest": 0.45,
+        "uniqueSampleColors": 634
+      }
+    },
+    "clips": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "run": "Run",
+      "sprint": "Sprint",
+      "jump": "JumpStart",
+      "fall": "Airborne",
+      "land": "Land",
+      "dodge": "Dodge",
+      "swim": "Swim",
+      "combat": "Attack1",
+      "ability": "Skill",
+      "interact": "Interact"
+    },
+    "gaitSpeeds": {
+      "walk": 1.024266821892651,
+      "run": 2.599831105028402,
+      "sprint": 3.2837720629142457
+    }
+  },
+  "visual": {
+    "model": "EquippedWeapon_wpn:azure-dragon-katana",
+    "socket": "HandR",
+    "meshes": 147,
+    "materials": [
+      "01_Moonsteel_Blue_Titanium",
+      "02_Frosted_Sharp_Edge",
+      "12_Cyan_Crystal_Facets",
+      "06_Ice_Silver",
+      "05_Sapphire_Etching",
+      "03_Deep_Ocean_Enamel",
+      "04_Cobalt_Blue_Metal",
+      "11_Azure_Sapphire_Crystal",
+      "08_Blue_Black_Ray_Skin",
+      "09_Ice_Blue_Silk_Wrap",
+      "10_Indigo_Wrap"
+    ],
+    "fallback": false,
+    "scale": 0.85,
+    "weaponName": "Azure Dragon Katana"
+  },
+  "hud": {
+    "label": "Azure Dragon Katana",
+    "gap": 76.390625
+  },
+  "attacks": [
+    "sword-light-1",
+    "sword-heavy-cleave"
+  ],
+  "overrideReturn": {
+    "active": "Idle",
+    "weights": [
+      {
+        "name": "Attack1",
+        "weight": 0,
+        "scheduled": true
+      },
+      {
+        "name": "HeavyAttack",
+        "weight": 0,
+        "scheduled": true
+      },
+      {
+        "name": "Attack2",
+        "weight": 0,
+        "scheduled": false
+      },
+      {
+        "name": "Attack3",
+        "weight": 0,
+        "scheduled": false
+      }
+    ]
+  },
+  "movement": [
+    {
+      "label": "walk",
+      "state": "walk",
+      "clip": "Walk",
+      "x": -26.039405392017215,
+      "y": 3.0745561500126497,
+      "z": 50.811410842463374
+    },
+    {
+      "label": "run",
+      "state": "run",
+      "clip": "Run",
+      "x": -26.137285605072975,
+      "y": 3.0129503997787834,
+      "z": 49.92437864840031
+    },
+    {
+      "label": "sprint",
+      "state": "sprint",
+      "clip": "Sprint",
+      "x": -29.186914697289467,
+      "y": 3.02007898863405,
+      "z": 46.947748228907585
+    },
+    {
+      "label": "jump",
+      "state": "jump",
+      "clip": "JumpStart",
+      "x": -29.99752589315176,
+      "y": 4.100078309774399,
+      "z": 46.16047115623951
+    },
+    {
+      "label": "airborne",
+      "state": "fall",
+      "clip": "Airborne",
+      "x": -31.91645422577858,
+      "y": 4.266744661033154,
+      "z": 44.29678289592266
+    },
+    {
+      "label": "grounded",
+      "state": "idle",
+      "clip": "Idle",
+      "x": -32.99547013122674,
+      "y": 3.0760895028334927,
+      "z": 43.2407576642172
+    }
+  ],
+  "dodge": {
+    "label": "dodge",
+    "state": "dodge",
+    "clip": "Dodge",
+    "x": -34.293699376285076,
+    "y": 3.0613323603803293,
+    "z": 41.97786953300238
+  },
+  "poses": [
+    {
+      "name": "Idle",
+      "minY": 0.001524854859542124,
+      "maxY": 1.565365323980891,
+      "nonfinite": 0
+    },
+    {
+      "name": "Walk",
+      "minY": 0.0017644746990708171,
+      "maxY": 1.7100229449542654,
+      "nonfinite": 0
+    },
+    {
+      "name": "Run",
+      "minY": 0.002700606363046809,
+      "maxY": 1.5451358860418116,
+      "nonfinite": 0
+    },
+    {
+      "name": "Sprint",
+      "minY": -0.0007302344010531314,
+      "maxY": 1.5628211987765495,
+      "nonfinite": 0
+    },
+    {
+      "name": "JumpStart",
+      "minY": -0.08032056623706829,
+      "maxY": 1.659916425267899,
+      "nonfinite": 0
+    },
+    {
+      "name": "Airborne",
+      "minY": -0.08857303370227587,
+      "maxY": 1.6462453547010254,
+      "nonfinite": 0
+    },
+    {
+      "name": "Land",
+      "minY": -0.00871883037308585,
+      "maxY": 1.690751691048657,
+      "nonfinite": 0
+    },
+    {
+      "name": "Dodge",
+      "minY": -0.03037271621786619,
+      "maxY": 1.6806089708245748,
+      "nonfinite": 0
+    },
+    {
+      "name": "Attack1",
+      "minY": -0.003873899728973562,
+      "maxY": 1.5947006133520203,
+      "nonfinite": 0
+    },
+    {
+      "name": "Attack2",
+      "minY": -0.005037737474574477,
+      "maxY": 1.594759641843412,
+      "nonfinite": 0
+    },
+    {
+      "name": "Attack3",
+      "minY": 0.0009365673165335764,
+      "maxY": 1.5948578149773391,
+      "nonfinite": 0
+    },
+    {
+      "name": "HeavyAttack",
+      "minY": 0.0007532822818800966,
+      "maxY": 1.594747057145077,
+      "nonfinite": 0
+    },
+    {
+      "name": "HitReact",
+      "minY": 0.0012110877294420064,
+      "maxY": 1.6906431205931511,
+      "nonfinite": 0
+    },
+    {
+      "name": "Defeat",
+      "minY": 0.0013619043216097637,
+      "maxY": 1.6916766850340377,
+      "nonfinite": 0
+    }
+  ],
+  "visibility": {
+    "unequipped": false,
+    "reequipped": true,
+    "parent": "HandR",
+    "name": "Azure Dragon Katana"
+  },
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}

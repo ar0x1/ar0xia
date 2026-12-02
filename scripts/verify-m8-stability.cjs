@@ -29,6 +29,7 @@ const { chromium } = tools("playwright"),
   });
   const report = { checks: {}, cycles: [], errors, warnings };
   await page.goto("http://127.0.0.1:5173/?backend=webgl2&preset=low&debug=0");
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},
@@ -77,7 +78,7 @@ const { chromium } = tools("playwright"),
   }
   // Settings have real effects at each preset and persist independently of URL override.
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await require("./menu-test-entry.cjs").settings(page);
   report.checks.presets = [];
   for (let i = 0; i < 4; i++) {
     const preset = await page.evaluate(() => {
@@ -93,19 +94,21 @@ const { chromium } = tools("playwright"),
       };
     });
     report.checks.presets.push(preset);
-    await page.getByRole("button", { name: /Graphics ·/ }).click();
+    await require("./menu-test-entry.cjs").cycleQuality(page);
   }
-  await page.getByLabel("Resolution scale").selectOption("0.65");
-  await page
-    .getByRole("button", { name: "All audio · on", exact: true })
-    .click();
+  await require("./menu-test-entry.cjs").setScale(page, 0.65);
+  await require("./menu-test-entry.cjs").mute(page);
   await capture("15-persistent-settings");
   report.checks.settingsBefore = await page.evaluate(() => ({
     scale:
       window.__AR0XIA_RUNTIME__.app.rendererService.viewport.resolutionScale,
     stored: JSON.parse(localStorage.getItem("ar0xia-client-settings")),
   }));
+  await page.evaluate(() =>
+    window.__AR0XIA_RUNTIME__.app.menu.settings.flush(),
+  );
   await page.goto("http://127.0.0.1:5173/?backend=webgl2&debug=0");
+  await require("./menu-test-entry.cjs").enterJourney(page);
   await page.waitForFunction(
     () => window.__AR0XIA_RUNTIME__?.app.state === "running",
     {},
@@ -317,7 +320,7 @@ const { chromium } = tools("playwright"),
     scrollWidth: document.documentElement.scrollWidth,
     width: innerWidth,
     modal: document
-      .querySelector(".rpg-modal")
+      .querySelector(".menu-settings")
       .getBoundingClientRect()
       .toJSON(),
   }));

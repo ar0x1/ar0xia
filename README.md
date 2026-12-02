@@ -126,6 +126,15 @@ The current world consists of three connected 576 × 576 m territories, arranged
 
 </details>
 
+## Current gameplay and interface updates
+
+- **Live-world menus:** load directly into the title menu with a continuous in-engine background, persistent six-tab Settings, checkpoint current/backup management and JSON import/export, searchable Codex, and manually scrollable Credits. No title background image or slideshow. [Current verification](docs/menu-live-verification/README.md) · [Architecture](docs/architecture/menu-and-settings.md).
+- **Playable character:** Anime Girl Kawaii with embedded Body/Hair/Clothes textures, preserved facial morphs, normalized skinning and 19 retargeted Quaternius CC0 animation clips. Sasha's source/runtime models and textures have been removed. The Dark Night Samurai sword is fitted to the new hand rig. [Sources, verification and rights limitations](docs/kawaii-verification/README.md).
+- **World presentation:** full startup health, dry weather (legacy storm saves become cloudy), grounded grass/flowers, lighter fog and textured biome-distributed scenery with geometry budgets and distance LOD. [World fixes](docs/world-presentation-verification/README.md) · [Scenery/rendering verification](docs/rendering-optimization-verification/README.md).
+- **Minimal HUD:** compact quest tracking and plain-text bottom status/interaction prompts, without the player health bar, framed panel, dodge diamonds or redundant level label. [Current HUD evidence](docs/clean-hud-verification/README.md).
+
+Current local checks: strict typecheck, **34 test files / 250 tests**, production build and focused Chromium WebGL2/SwiftShader browser checks pass. These are not hardware-FPS, WebGPU, physical-controller, physical-phone or full accessibility certifications. Combat, physics and saved item identities remain compatible. No new content phase was started.
+
 ## 🎮 Controls
 
 The default playable mode uses keyboard and mouse. Some controls are context-sensitive.
@@ -136,7 +145,7 @@ The default playable mode uses keyboard and mouse. Some controls are context-sen
 | Mouse movement / left-click drag | Orbit third-person camera |
 | Mouse wheel | Zoom camera |
 | Hold `Left Alt` / `Z` | Walk |
-| `C` | Toggle walk |
+| Hold `C` | Crouch (with headroom checks) |
 | Hold `Left Shift` | Sprint |
 | `Space` | Jump |
 | `F` | Interact / inspect / attune |
@@ -153,7 +162,7 @@ The default playable mode uses keyboard and mouse. Some controls are context-sen
 | `[` / `]` | Decrease / increase camera FOV |
 | `G` | Toggle developer coordinate grid |
 | `F3` or `` ` `` | Toggle diagnostics HUD |
-| `Esc` | Release pointer lock / close active menu |
+| `Esc` | Pause / close one menu layer / release pointer lock |
 | `I` | Inventory |
 | `L` | Quest journal |
 | `B` | Character screen |
@@ -324,7 +333,7 @@ Development continues beyond these milestones. They document delivered foundatio
 
 ## 🧪 Verification and current limitations
 
-The M9 delivery records strict TypeScript verification, **24 test suites / 93 tests**, a production build, and browser-based checks covering quests, combat, encounters, boss defeat, map behaviour, historical save compatibility, region boundary traversal and repeated unload/re-entry cycles.
+The historical M9 delivery records strict TypeScript verification, **24 test suites / 93 tests**, a production build, and browser-based checks covering quests, combat, encounters, boss defeat, map behaviour, historical save compatibility, region boundary traversal and repeated unload/re-entry cycles.
 
 AR0XIA is still an actively developing prototype. The following limitations are important:
 
@@ -364,6 +373,8 @@ Please distinguish observed behaviour from assumptions so problems can be reprod
 ## 📄 Credits and licensing
 
 Project-authored gameplay, world content and generated prototype assets are developed for AR0XIA. Third-party libraries and tools retain their own licenses and notices. Review the relevant dependency licenses before redistributing builds or assets.
+
+User-selected character, sword and scenery model redistribution rights are not independently verified; confirm before public/commercial distribution. CC0 applies to the separately sourced Quaternius animations and Kenney icons, not automatically to the models. Local fonts/icons retain their licenses and provenance in `public/assets/ui/`. See the linked import reports for exact sources and limitations.
 
 ---
 

@@ -1,0 +1,41 @@
+{
+  "sourceCommit": "8f72098",
+  "checks": {
+    "typecheck": "passed",
+    "testSuites": 25,
+    "tests": 207,
+    "testDurationSeconds": 21.03,
+    "buildModules": 130,
+    "buildSeconds": 4.66
+  },
+  "assets": [
+    {
+      "file": "CodexScreen-Dc1m7NEF.js",
+      "bytes": 1802,
+      "gzipBytes": 977
+    },
+    {
+      "file": "CreditsScreen-BkDLO8F3.js",
+      "bytes": 1284,
+      "gzipBytes": 773
+    },
+    {
+      "file": "SettingsScreen-Brk8bPaL.js",
+      "bytes": 8182,
+      "gzipBytes": 3719
+    },
+    {
+      "file": "index-Ch8t3VvX.css",
+      "bytes": 39518,
+      "gzipBytes": 9633
+    },
+    {
+      "file": "index-D1HBmWlw.js",
+      "bytes": 417191,
+      "gzipBytes": 130466
+    }
+  ],
+  "baselineM9AppAndCssGzipBytesApprox": 121450,
+  "appCssAndNewLazyGrowthGzipBytesApprox": 24118,
+  "sourceMaps": 0
+}

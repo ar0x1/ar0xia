@@ -1,0 +1,35 @@
+{
+  "fonts": {
+    "repository": "https://github.com/google/fonts",
+    "commit": "3be84ecb1cb6f259e6766badc72d86fcb28f5232",
+    "families": [
+      "Cinzel",
+      "Manrope"
+    ],
+    "license": "SIL OFL 1.1"
+  },
+  "icons": {
+    "repository": "https://github.com/lucide-icons/lucide",
+    "commit": "8cd4f293f21a4201395a00657497eb7a69d6dcad",
+    "license": "ISC + MIT-derived Feather icons (see icons/LICENSE)"
+  },
+  "kenney": {
+    "author": "Kenney",
+    "pack": "Game Icons",
+    "original": "https://kenney.nl/assets/game-icons",
+    "mirror": "https://github.com/sigco3111/assets-ui-icons",
+    "archiveBlob": "bbf1a3cb9fddb0248a50b8f1c478b0143838322c",
+    "sha256": "cae2cde11bc8f1b6bf5e22eaed25a669a86fbedfc765276624d4ff1ee36fcd8e",
+    "license": "CC0 1.0 (archive license retained)",
+    "files": [
+      "save",
+      "trashcan",
+      "import",
+      "locked",
+      "menuGrid"
+    ]
+  },
+  "background": {
+    "source": "Live in-engine 3D world. Continuous camera motion, no image or image transitions."
+  }
+}

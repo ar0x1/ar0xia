@@ -1,0 +1,44 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader; not hardware/device certification",
+  "passed": true,
+  "errors": [],
+  "checks": [
+    "Removed requested title text and image/fade elements; actual camera and clock advance on Low while gameplay ticks remain frozen",
+    "Requested Settings annotations and title Sound button absent; all six categories render; real FOV keyboard edit and mute toggle update settings; reduced motion stops camera",
+    "Codex collection filters, actual search/no-results and honest prototype Gallery state work",
+    "Empty current/backup slots and native JSON importer render without fake Load buttons, including portrait layout",
+    "Credits stays still without input, scrolls manually, and Back works immediately with keyboard and simulated gamepad A (not physical-controller certification)"
+  ],
+  "layouts": [
+    {
+      "width": 390,
+      "scroll": 333,
+      "client": 333
+    },
+    {
+      "width": 320,
+      "scroll": 273,
+      "client": 273
+    }
+  ],
+  "live": {
+    "before": {
+      "camera": [
+        18.032536529407967,
+        15.002720340930907,
+        26.935069173374636
+      ],
+      "ticks": 0,
+      "hour": 18.001666666666665
+    },
+    "after": {
+      "camera": [
+        18.065445193471046,
+        15.002720340930907,
+        26.911530651071295
+      ],
+      "ticks": 0,
+      "hour": 18.005831666666666
+    }
+  }
+}

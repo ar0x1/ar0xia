@@ -269,7 +269,7 @@ export class RendererService {
 
   public setResolutionScaleOverride(scale: number | null): void {
     this.resolutionScaleOverride =
-      scale === null ? null : Math.max(0.5, Math.min(1.0, scale));
+      scale === null ? null : Math.max(0.5, Math.min(1.25, scale));
     this.updateViewportSize(true);
   }
 

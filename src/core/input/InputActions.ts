@@ -1,6 +1,6 @@
-export type InputContext = 'gameplay' | 'ui';
+export type InputContext = "gameplay" | "ui";
 
-export type InputDeviceKind = 'none' | 'keyboard-mouse' | 'touch' | 'gamepad';
+export type InputDeviceKind = "none" | "keyboard-mouse" | "touch" | "gamepad";
 
 /**
  * Configurable PC action keybindings (§8 Input System).
@@ -13,6 +13,7 @@ export interface KeyBindingsConfig {
   readonly moveRight: readonly string[];
   readonly walkHold: readonly string[];
   readonly walkToggle: readonly string[];
+  readonly crouch: readonly string[];
   readonly sprint: readonly string[];
   readonly jump: readonly string[];
   readonly interact: readonly string[];
@@ -26,22 +27,23 @@ export interface KeyBindingsConfig {
 }
 
 export const DEFAULT_KEY_BINDINGS: KeyBindingsConfig = {
-  moveForward: ['KeyW', 'ArrowUp'],
-  moveBackward: ['KeyS', 'ArrowDown'],
-  moveLeft: ['KeyA', 'ArrowLeft'],
-  moveRight: ['KeyD', 'ArrowRight'],
-  walkHold: ['AltLeft', 'AltRight', 'KeyZ'],
-  walkToggle: ['KeyC'],
-  sprint: ['ShiftLeft', 'ShiftRight'],
-  jump: ['Space'],
-  interact: ['KeyF'],
-  basicAttack: ['Mouse0', 'KeyJ'],
-  heavyAttack: ['KeyE', 'KeyK'],
-  dodge: ['KeyQ', 'KeyX'],
-  lockOn: ['Mouse2', 'Mouse1', 'KeyU'],
-  switchTarget: ['Tab', 'KeyN'],
-  resetCamera: ['KeyR'],
-  toggleCameraMode: ['KeyM'],
+  moveForward: ["KeyW", "ArrowUp"],
+  moveBackward: ["KeyS", "ArrowDown"],
+  moveLeft: ["KeyA", "ArrowLeft"],
+  moveRight: ["KeyD", "ArrowRight"],
+  walkHold: ["AltLeft", "AltRight", "KeyZ"],
+  walkToggle: ["CapsLock"],
+  crouch: ["KeyC"],
+  sprint: ["ShiftLeft", "ShiftRight"],
+  jump: ["Space"],
+  interact: ["KeyF"],
+  basicAttack: ["Mouse0", "KeyJ"],
+  heavyAttack: ["KeyE", "KeyK"],
+  dodge: ["KeyQ", "KeyX"],
+  lockOn: ["Mouse2", "Mouse1", "KeyU"],
+  switchTarget: ["Tab", "KeyN"],
+  resetCamera: ["KeyR"],
+  toggleCameraMode: ["KeyM"],
 };
 
 export interface MutableInputSnapshot {
@@ -63,8 +65,9 @@ export interface MutableInputSnapshot {
   pointerX: number;
   /** Pointer Y in viewport CSS pixels. */
   pointerY: number;
-  /** True when walk modifier is held (Alt/Z) or walk-mode toggle (C) is active. */
+  /** True when walk modifier is held (Alt/Z) or walk-mode toggle (CapsLock) is active. */
   walkModifierActive: boolean;
+  crouchHeld: boolean;
   sprintHeld: boolean;
   jumpHeld: boolean;
   jumpJustPressed: boolean;
@@ -75,6 +78,7 @@ export interface MutableInputSnapshot {
   heavyAttackHeld: boolean;
   dodgeJustPressed: boolean;
   lockOnJustPressed: boolean;
+  lockOnHeld: boolean;
   switchTargetJustPressed: boolean;
   primaryActionHeld: boolean;
   orbitCameraHeld: boolean;
@@ -105,6 +109,7 @@ export function createEmptyInputSnapshot(): MutableInputSnapshot {
     pointerX: 0,
     pointerY: 0,
     walkModifierActive: false,
+    crouchHeld: false,
     sprintHeld: false,
     jumpHeld: false,
     jumpJustPressed: false,
@@ -115,6 +120,7 @@ export function createEmptyInputSnapshot(): MutableInputSnapshot {
     heavyAttackHeld: false,
     dodgeJustPressed: false,
     lockOnJustPressed: false,
+    lockOnHeld: false,
     switchTargetJustPressed: false,
     primaryActionHeld: false,
     orbitCameraHeld: false,
@@ -126,9 +132,9 @@ export function createEmptyInputSnapshot(): MutableInputSnapshot {
     toggleDebugJustPressed: false,
     cyclePresetJustPressed: false,
     toggleGridJustPressed: false,
-    activeContext: 'gameplay',
-    activeDevice: 'none',
-    lastKeyCode: '—',
+    activeContext: "gameplay",
+    activeDevice: "none",
+    lastKeyCode: "—",
   };
 }
 
@@ -144,6 +150,7 @@ export function resetFrameInputSnapshot(
   target.zoomDelta = 0;
   target.fovStepDelta = 0;
   target.walkModifierActive = false;
+  target.crouchHeld = false;
   target.sprintHeld = false;
   target.jumpHeld = false;
   target.jumpJustPressed = false;
@@ -154,6 +161,7 @@ export function resetFrameInputSnapshot(
   target.heavyAttackHeld = false;
   target.dodgeJustPressed = false;
   target.lockOnJustPressed = false;
+  target.lockOnHeld = false;
   target.switchTargetJustPressed = false;
   target.primaryActionHeld = false;
   target.orbitCameraHeld = false;
@@ -175,6 +183,7 @@ export function resetFrameInputSnapshot(
 export interface IInputAdapter {
   readonly id: string;
   readonly deviceKind: InputDeviceKind;
+  setKeyBindings?(bindings: Partial<KeyBindingsConfig>): void;
   poll(out: MutableInputSnapshot, allowGameplayActions: boolean): boolean;
   resetState(): void;
   dispose(): void;

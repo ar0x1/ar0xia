@@ -72,7 +72,8 @@ Centralized in `DEFAULT_KEY_BINDINGS` (`KeyboardMouseAdapter.ts`) and runtime-re
 | --- | --- | --- |
 | Move Forward / Back / Left / Right | `W` / `S` / `A` / `D` (or Arrow keys) | Unit-normalized 2D vector |
 | Walk Modifier (Hold) | `Left Alt` / `Right Alt` / `Z` | Avoids browser-reserved `Ctrl+W` tab-close shortcut |
-| Walk Modifier (Toggle) | `C` | Toggles leisure walk mode on/off |
+| Walk Modifier (Toggle) | `Caps Lock` | Toggles leisure walk mode on/off |
+| Crouch (Hold) | `C` | 1.2m capsule, 1.6m/s crouch-walk; stand only with clear headroom |
 | Sprint | `Left Shift` / `Right Shift` | Overrides walk mode while moving |
 | Jump | `Space` | Edge-triggered + `120 ms` jump buffer |
 | Camera Look | Pointer Lock mouse move **or** Left-Click drag | Click viewport to lock pointer; `Esc` unlocks |

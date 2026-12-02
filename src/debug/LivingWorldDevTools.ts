@@ -1,5 +1,5 @@
 import type { LivingWorldEngine } from '../world/living/LivingWorldEngine';
-import { WEATHER_IDS, type WeatherId } from '../world/living/WorldState';
+import { ACTIVE_WEATHER_IDS, type WeatherId } from '../world/living/WorldState';
 /** Constructed ONLY in import.meta.env.DEV; no permanent player controls. */
 export class LivingWorldDevTools {
   private readonly root = document.createElement('details');
@@ -38,7 +38,7 @@ export class LivingWorldDevTools {
     };
     const weather = document.createElement('select');
     weather.setAttribute('aria-label', 'Weather');
-    for (const id of WEATHER_IDS) {
+    for (const id of ACTIVE_WEATHER_IDS) {
       const opt = document.createElement('option');
       opt.value = id;
       opt.textContent = id;

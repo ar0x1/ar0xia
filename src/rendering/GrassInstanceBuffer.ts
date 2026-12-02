@@ -49,7 +49,8 @@ export class GrassInstanceBuffer {
     const radius = distance + 12,
       radiusSq = radius * radius;
     const destination = this.mesh.instanceMatrix.array,
-      colors = this.mesh.instanceColor?.array;
+      colors = this.mesh.instanceColor?.array,
+      roots = this.mesh.geometry.getAttribute("grassRoot");
     let count = 0;
     for (
       let cz = Math.floor((z - radius) / 32);
@@ -70,6 +71,13 @@ export class GrassInstanceBuffer {
           if (dx * dx + dz * dz > radiusSq) continue;
           for (let n = 0; n < 16; n++)
             destination[count * 16 + n] = this.matrices[i * 16 + n]!;
+          if (roots)
+            roots.setXYZ(
+              count,
+              this.matrices[i * 16 + 12]!,
+              this.matrices[i * 16 + 13]!,
+              this.matrices[i * 16 + 14]!,
+            );
           if (colors && this.colors)
             for (let n = 0; n < 3; n++)
               colors[count * 3 + n] = this.colors[i * 3 + n]!;
@@ -78,6 +86,7 @@ export class GrassInstanceBuffer {
       }
     }
     this.mesh.count = count;
+    if (roots) roots.needsUpdate = true;
     this.mesh.instanceMatrix.needsUpdate = true;
     if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
     this.mesh.computeBoundingSphere();

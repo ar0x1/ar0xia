@@ -1,3 +1,4 @@
+import type { ImportedSceneryKit } from "./ImportedSceneryKit";
 import { buildRegionalTerrainGeometry } from "./RegionalTerrainGeometry";
 import type { EnemySpawnPlacement } from "../ai/enemy/EnemyTypes";
 import * as THREE from "three/webgpu";
@@ -41,6 +42,7 @@ interface Encounter {
 }
 export interface RegionalWorldOptions {
   scene: THREE.Scene;
+  sceneryKit?: ImportedSceneryKit;
   assets: AssetManager;
   physics: PhysicsWorld;
   terrain: TerrainHeightfield;
@@ -125,6 +127,9 @@ export class RegionalWorldSystem implements ISystem {
       for (const tile of this.tiles.values())
         tile.root.traverse((n) => {
           const inst = n as THREE.InstancedMesh;
+          if (this.o.sceneryKit && inst.name.startsWith('ImportedScenery_')) {
+            this.o.sceneryKit.applyQuality(inst, quality); return;
+          }
           if (
             inst.isInstancedMesh &&
             typeof inst.userData.fullCount === "number"
@@ -231,9 +236,7 @@ export class RegionalWorldSystem implements ISystem {
     if (this.geo.size) return;
     const geometries: Record<string, THREE.BufferGeometry> = {
       box: new THREE.BoxGeometry(1, 1, 1),
-      trunk: new THREE.CylinderGeometry(0.23, 0.42, 1, 5),
       cedar: new THREE.ConeGeometry(1, 1, 7),
-      blade: new THREE.ConeGeometry(1, 1, 3),
       rock: new THREE.IcosahedronGeometry(1, 0),
       ring: new THREE.TorusGeometry(1, 0.065, 6, 48),
     };
@@ -255,8 +258,6 @@ export class RegionalWorldSystem implements ISystem {
       slate: 0x435e68,
       wood: 0x686458,
       leaf: 0x4c8378,
-      grass: 0x739b78,
-      flower: 0xc6b5d8,
       alloy: 0xadb9bf,
       dark: 0x314f63,
       light: 0x8ccfc6,
@@ -269,7 +270,7 @@ export class RegionalWorldSystem implements ISystem {
         roughness: k === "alloy" ? 0.5 : 0.88,
         metalness: k === "alloy" ? 0.3 : 0,
       });
-      if (k === "leaf" || k === "grass")
+      if (k === "leaf")
         m.positionNode = positionLocal.add(
           vec3(
             sin(time.mul(1.7).add(positionWorld.x.mul(0.13)))
@@ -393,146 +394,11 @@ export class RegionalWorldSystem implements ISystem {
     const north = t.region.id === EXPANSION_REGIONS[0]!.id;
     const height = (x: number, z: number) => this.o.terrain.sampleHeight(x, z);
     const shape = this.shape.bind(this, t);
-    // Art-directed low-poly trees/flowers share one draw per part per chunk; clear public routes.
-    const trees: { x: number; z: number; y: number; s: number }[] = [];
-    let seed = (t.x * 571 + t.z * 997) >>> 0;
-    const random = () => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-    for (let i = 0; i < (north ? 25 : 12); i++) {
-      const x = t.x - 30 + random() * 60,
-        z = t.z - 30 + random() * 60;
-      if (
-        this.o.terrain.samplePathInfo(x, z).distanceM < 6 ||
-        SETTLEMENTS.some((s) => Math.hypot(x - s.x, z - s.z) < 31) ||
-        EXPANSION_LANDMARKS.some((l) => Math.hypot(x - l.x, z - l.z) < 12) ||
-        Math.hypot(x + 20, z + 710) < 38
-      )
-        continue;
-      trees.push({ x, z, y: height(x, z), s: 0.8 + random() * 0.7 });
-    }
-    for (const part of north
-      ? ["trunk", "cedar", "cedar-upper", "flower"]
-      : ["trunk", "cedar", "flower"]) {
-      const instances = new THREE.InstancedMesh(
-        this.geo.get(
-          part === "flower" ? "rock" : part === "cedar-upper" ? "cedar" : part,
-        )!,
-        this.materials.get(
-          part === "trunk" ? "wood" : part === "flower" ? "flower" : "leaf",
-        )!,
-        trees.length,
-      );
-      const o = new THREE.Object3D();
-      trees.forEach((p, i) => {
-        o.position.set(
-          p.x,
-          p.y +
-            (part === "trunk"
-              ? 3
-              : part === "flower"
-                ? 0.35
-                : north
-                  ? part === "cedar-upper"
-                    ? 10
-                    : 7
-                  : 5) *
-              p.s,
-          p.z,
-        );
-        o.scale.set(
-          part === "trunk"
-            ? p.s
-            : part === "flower"
-              ? 0.45
-              : north
-                ? (part === "cedar-upper" ? 2.4 : 3.4) * p.s
-                : 4 * p.s,
-          part === "trunk"
-            ? 6 * p.s
-            : part === "flower"
-              ? 0.5
-              : north
-                ? (part === "cedar-upper" ? 7 : 10) * p.s
-                : 2 * p.s,
-          part === "trunk"
-            ? p.s
-            : part === "flower"
-              ? 0.45
-              : (part === "cedar-upper" ? 2.2 : 3) * p.s,
-        );
-        o.updateMatrix();
-        instances.setMatrixAt(i, o.matrix);
-      });
-      instances.userData.fullCount = trees.length;
-      instances.count = Math.ceil(
-        trees.length *
-          (this.o.quality?.() === "low"
-            ? 0.6
-            : this.o.quality?.() === "medium"
-              ? 0.8
-              : 1),
-      );
-      instances.castShadow = true;
-      instances.receiveShadow = true;
-      instances.computeBoundingSphere();
-      t.root.add(instances);
-    }
-    const grassPoints: THREE.Matrix4[] = [];
-    const dummy = new THREE.Object3D();
-    for (let i = 0; i < 230; i++) {
-      const gx = t.x - 31 + random() * 62,
-        gz = t.z - 31 + random() * 62,
-        gy = height(gx, gz);
-      if (
-        this.o.terrain.samplePathInfo(gx, gz).distanceM < 3 ||
-        SETTLEMENTS.some((s) => Math.hypot(gx - s.x, gz - s.z) < 27) ||
-        gy < 0
-      )
-        continue;
-      dummy.position.set(gx, gy + 0.22, gz);
-      dummy.rotation.y = random() * 6.28;
-      dummy.scale.set(0.12 + random() * 0.12, 0.35 + random() * 0.3, 0.12);
-      dummy.updateMatrix();
-      grassPoints.push(dummy.matrix.clone());
-    }
-    const grass = new THREE.InstancedMesh(
-      this.geo.get("blade")!,
-      this.materials.get("grass")!,
-      grassPoints.length,
+    // Shared imported kit; streamed cells own only instances and their colliders.
+    this.o.sceneryKit?.mount(
+      t.root, this.o.terrain, [t.x - 32, t.z - 32, t.x + 32, t.z + 32],
+      this.o.physics, t.colliders, this.o.quality?.() ?? 'high',
     );
-    grassPoints.forEach((m, i) => grass.setMatrixAt(i, m));
-    grass.userData.fullCount = grassPoints.length;
-    grass.count = Math.ceil(
-      grassPoints.length *
-        (this.o.quality?.() === "low"
-          ? 0.5
-          : this.o.quality?.() === "medium"
-            ? 0.75
-            : 1),
-    );
-    grass.computeBoundingSphere();
-    t.root.add(grass);
-    for (let i = 0; i < 3; i++) {
-      const rx = t.x - 25 + random() * 50,
-        rz = t.z - 25 + random() * 50;
-      if (
-        this.o.terrain.samplePathInfo(rx, rz).distanceM < 6 ||
-        SETTLEMENTS.some((s) => Math.hypot(rx - s.x, rz - s.z) < 32)
-      )
-        continue;
-      shape(
-        "rock",
-        north ? "stone" : "slate",
-        rx,
-        height(rx, rz) + 0.6,
-        rz,
-        1.5 + random() * 3,
-        1 + random() * 2,
-        2 + random() * 2,
-      );
-    }
     for (const s of SETTLEMENTS)
       if (this.owns(t, s.x, s.z)) {
         const ground = height(s.x, s.z);
@@ -906,6 +772,7 @@ export class RegionalWorldSystem implements ISystem {
     };
   }
   private unmount(t: Tile): void {
+    this.o.sceneryKit?.releaseMount(t.root);
     disposeInstanceHierarchy(t.root);
     t.root.removeFromParent();
     t.root.clear();

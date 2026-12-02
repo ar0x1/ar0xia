@@ -1,3 +1,4 @@
+import { importedSceneryResponse } from '../../assets/ImportedSceneryFixture';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { AssetManager } from '../../../src/assets/AssetManager';
@@ -39,7 +40,7 @@ describe('M6 real world / living assets / physics / streaming integration', () =
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
-  it('loads original living rigs, routes NPCs, greets, renders rain intent, unloads resources and restores persistent state with zero tracked leaks', async () => {
+  it('loads original living rigs, routes NPCs, greets, keeps legacy storms dry, unloads resources and restores persistent state with zero tracked leaks', async () => {
     const buffers = new Map<string, ArrayBuffer>();
     for (const name of [
       'ancient-waystone-arch',
@@ -53,6 +54,7 @@ describe('M6 real world / living assets / physics / streaming integration', () =
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {
+        const scenery = importedSceneryResponse(String(url)); if (scenery) return scenery;
         const name = String(url).split('/').pop()!.replace('.glb', '');
         const buffer = buffers.get(name);
         if (!buffer) return new Response('missing', { status: 404 });
@@ -163,11 +165,18 @@ describe('M6 real world / living assets / physics / streaming integration', () =
     expect(deer.record.state).toBe('fleeing');
     living.selectWeather('heavy-rain');
     step(600);
-    expect(living.precipitation.rain.visible).toBe(true);
-    expect(living.precipitation.rain.geometry.drawRange.count).toBeGreaterThan(
-      1000,
-    );
-    expect(living.ambience.weights.rain).toBeGreaterThan(0.5);
+    expect(living.weather.target).toBe('cloudy');
+    expect(living.precipitation.rain.visible).toBe(false);
+    expect(living.precipitation.rain.geometry.drawRange.count).toBe(0);
+    expect(living.ambience.weights.rain).toBe(0);
+    const legacyStorm = living.snapshot();
+    legacyStorm.weather.target = 'heavy-rain';
+    legacyStorm.weather.current.rain = 1;
+    legacyStorm.weather.current.wetness = 1;
+    living.restore(legacyStorm);
+    expect(living.weather.target).toBe('cloudy');
+    expect(living.weather.current.rain).toBe(0);
+    expect(living.weather.current.wetness).toBe(0);
     living.clock.setHour(0);
     step(16);
     expect(environment.lightingSystem.directionalSunLight.intensity).toBe(0);
@@ -245,7 +254,7 @@ describe('M6 real world / living assets / physics / streaming integration', () =
       'fetch',
       vi.fn(
         async (url: string) =>
-          new Response(
+          importedSceneryResponse(String(url)) ?? new Response(
             buffers
               .get(String(url).split('/').pop()!.replace('.glb', ''))!
               .slice(0),

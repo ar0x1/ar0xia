@@ -1,0 +1,49 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader, 960x600; not a hardware benchmark",
+  "errors": [],
+  "checks": [
+    "Fresh startup and persisted level/equipment reload start at full final max HP",
+    "Real damage and later equipment/level stat sync do not heal the player",
+    "Per-instance grass roots match compacted transforms exactly; shader compiles and renders without errors",
+    "Legacy storm save restores as dry cloudy weather immediately",
+    "Rain geometry has no draws even on a direct intensity=1 update; ambience rain gain remains zero",
+    "Maximum fog density is bounded at 0.0035"
+  ],
+  "passed": true,
+  "freshHealth": {
+    "current": 240,
+    "max": 240,
+    "statsMax": 240
+  },
+  "groundRoots": {
+    "submitted": 469,
+    "instancedRoots": true,
+    "maxError": 0
+  },
+  "damageAndStats": {
+    "damageApplied": true,
+    "added": true,
+    "equipped": true,
+    "before": 210,
+    "after": 210,
+    "max": 328
+  },
+  "restoredHealth": {
+    "current": 328,
+    "max": 328,
+    "statsMax": 328
+  },
+  "restoredWeather": {
+    "target": "cloudy",
+    "rain": 0,
+    "wetness": 0
+  },
+  "weather": {
+    "target": "cloudy",
+    "rain": 0,
+    "visible": false,
+    "drawCount": 0,
+    "fogDensity": 0.0031320000000000002,
+    "ambientRain": 0
+  }
+}

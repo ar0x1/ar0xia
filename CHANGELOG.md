@@ -1,5 +1,55 @@
 # AR0XIA — Development Changelog
 
+## Unreleased — textured Sasha playable avatar
+
+- Replace the playable Wayfarer visual with the user-selected Sasha FBX, converted offline to a self-contained GLB with all three uploaded color textures and a normalized right-hand katana socket. Preserve source files/hashes and record separate model/texture rights uncertainty.
+- Repair duplicate FBX bone chains, normalize/index/merge 14 source surfaces into 4, and bake 17 Quaternius CC0 animation clips/aliases onto the actual rig, including movement, jumps, rolls and sword attacks. The four sword aliases are timing variants of one source motion; combat/physics/save data are unchanged.
+- Smooth gait phase/rate transitions and loop endpoints; crossfade cleared attack/reaction overrides out so their clamped poses no longer compete with locomotion. Use bounded target-stride speed scaling.
+- Pass typecheck, 28 suites / 222 tests, production build, actual decoded-texture checks, keyboard movement/combat/equip and cleanup checks. [Sources, caveats and actual screenshots](docs/sasha-verification/README.md).
+
+## Unreleased — Azure Dragon Katana visual
+
+- Import the user-supplied Azure Dragon Katana GLB from ar0x1/ar0x-assets, preserving exact bytes and original PBR materials. Fit its upper grip/orientation/scale to the existing HandR socket.
+- Use the katana visual for the playable sword; rename the starter display label while keeping item IDs, stats, attacks/hitboxes and save compatibility unchanged. Preserve existing fallback and protect against pending-load teardown leaks.
+- Record source/hash/rights uncertainty and add source credit; keep the longer HUD name clear of HP/dodge controls.
+- Verify typecheck, 27 suites / 216 tests, production build and actual rendered keyboard attacks/equip/disposal. [Evidence and screenshots](docs/katana-verification/README.md).
+
+## Unreleased — grounded flowers and compact quest tracker
+
+- Fix flower distance fade moving instance translations away from the terrain. Fade around per-instance roots and add visible rooted, non-emissive green stems instead of disconnected blossom heads.
+- Replace the large quest HUD with a two-line compact title/objective and inline bearing/distance. Clicking opens full journal details; long objectives no longer enlarge the overlay, and waypoint clearing remains available.
+- Verify 26 suites / 212 tests, production build, flower rendering/quality changes, quest journal/waypoint interactions and 49px-high desktop/portrait tracker layouts. [Evidence](docs/flowers-tracker-verification/README.md).
+
+## Unreleased — startup health and world visibility fixes
+
+- Start fresh/restored journeys at full final RPG max health, rather than retaining the base combat body’s 120 HP after max HP increases to 240+. In-session stat changes still do not heal.
+- Remove rain from automatic weather, legacy restored storms, presentation and ambience. Keep legacy IDs compatible with existing save validators; normalize them to dry cloudy weather.
+- Fix instanced grass distance-fade scaling its ground translation; preserve roots through compaction and anchor regional cone-grass bottoms to their random height.
+- Reduce base/weather haze and valley mist, with a hard haze-density cap.
+- Verify 26 suites / 211 tests, production build and focused browser startup/reload/damage/weather/grass checks. [Evidence and screenshots](docs/world-presentation-verification/README.md).
+
+## Unreleased — direct-to-menu loading
+
+- Remove the ready/press-any-key screen: completing loading now opens the main menu automatically. Normal menu interaction still unlocks audio without blocking navigation.
+- Preserve session-resume handling and storage warnings; update browser harnesses to enter through the direct title flow.
+- Verify fresh load and reload with no input before Title, all six Settings tabs, Codex/Credits, Saves, New Journey and Pause Settings. Typecheck, 25 suites / 207 tests and production build pass. [Evidence](docs/menu-verification/direct-title/README.md).
+
+## Unreleased — menu cleanup and navigation fix
+
+- Remove the title checkpoint card, right-side story/location labels, top archive/live-world strip and footer build/prototype/navigation hints at user request. Keep the main logo/actions and Support link; checkpoint data remains available under Load / Saves.
+- Bundle Settings, Codex/Gallery and Credits with the menu entry instead of fetching separate hashed screen modules, eliminating the reported dynamic-import failure when opening these screens after preview rebuilds. Reload once to replace an already-open older build.
+- Verify all six Settings tabs, Codex/Gallery, Credits, reload, Saves, New Journey and Pause Settings with separate screen downloads deliberately blocked. Strict checks: 25 suites / 207 tests; responsive/reduced-motion checks pass. [Latest evidence](docs/menu-verification/navigation-fix/README.md).
+
+## Unreleased — Waterline Archive menus
+
+- Add original live-world title/gesture gate, compact pause hub, six-tab persistent Settings, checkpoint browser/thumbnail/export/import/delete/keep-backup flow, field Codex and credits.
+- Preserve RPG content panels, gameplay schemas and canonical keys; separate simulation pause from rendering, with Title-only clock/weather presentation.
+- Add typed menu FSM/events, v1→v2 settings migration, conflict-aware gameplay rebinding, graphics rollback, accessible focus/keyboard paths, responsive/reduced-motion/Low fallbacks and bounded procedural UI chimes.
+- Verify 207 unit/integration tests, keyboard tour and 100 cycles, destructive save operations, layout/reduced motion, historical saves, original Mira story and M9 regional content/combat.
+- Explicit limits: single-camera fade-through rather than true cross-dissolve; music/gallery/residents-met ledger and unsupported combat-camera options remain labelled Prototype/unavailable; no hardware/mobile/controller/a11y certification or hard 1.5ms guarantee.
+- Reports: [menu handoff](docs/menu-completion-report.md), [architecture](docs/architecture/menu-and-settings.md), [evidence](docs/menu-verification/README.md).
+
+
 All notable architectural milestones, systems, and verified changes in **AR0XIA** are recorded in this file (per Master Prompt Quality Rule #9).
 
 ---

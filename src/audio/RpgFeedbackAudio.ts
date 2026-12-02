@@ -3,6 +3,7 @@ import type { EngineEventMap } from "../core/EngineEvents";
 /** Original, bounded two-tone interface cues. No recorded or unlicensed media. */
 export class RpgFeedbackAudio {
   public muted = false;
+  public volume = 1;
   private ctx: AudioContext | null = null;
   private last = 0;
   private off: () => void;
@@ -12,8 +13,8 @@ export class RpgFeedbackAudio {
     void this.ctx?.resume().catch(() => {});
   };
   public constructor(bus: EventBus<EngineEventMap>) {
-    window.addEventListener("pointerdown", this.unlock);
-    window.addEventListener("keydown", this.unlock);
+    window.addEventListener("pointerdown", this.unlock, true);
+    window.addEventListener("keydown", this.unlock, true);
     this.off = bus.on("rpg:feedback", (e) => {
       if (!e.text && e.kind === "menu") return;
       const ctx = this.ctx;
@@ -41,7 +42,7 @@ export class RpgFeedbackAudio {
         frequencies[e.kind] * 1.25,
         ctx.currentTime + 0.09,
       );
-      gain.gain.setValueAtTime(0.018, ctx.currentTime);
+      gain.gain.setValueAtTime(0.018 * this.volume, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.15);
       osc.connect(gain).connect(ctx.destination);
       osc.start();
@@ -54,8 +55,8 @@ export class RpgFeedbackAudio {
   }
   public dispose(): void {
     this.off();
-    window.removeEventListener("pointerdown", this.unlock);
-    window.removeEventListener("keydown", this.unlock);
+    window.removeEventListener("pointerdown", this.unlock, true);
+    window.removeEventListener("keydown", this.unlock, true);
     void this.ctx?.close().catch(() => {});
   }
 }

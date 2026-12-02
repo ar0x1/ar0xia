@@ -1,0 +1,164 @@
+{
+  "name": "Anime Girl Kawaii",
+  "sourceGitBlobSha1": "0f98c4e4e38ae45ba674b4f010cd7c380732a167",
+  "inputs": [
+    {
+      "localFile": "assets/source/kawaii/anime-girl-kawaii.glb",
+      "bytes": 8202324,
+      "sha256": "f709e2bddeb8872ac60bd839c4be4107d927f6ced0ddd6c905553027a0a5f734",
+      "origin": "https://github.com/ar0x1/ar0x-assets/blob/563b945f6fa05674f1db212051ca86af6f36ce83/3D%20models/Anime%2BGirl%2BKawaii.glb"
+    }
+  ],
+  "runtime": {
+    "file": "public/assets/models/kawaii.glb",
+    "bytes": 11731284,
+    "sha256": "491f99d5dda5d06e2410116af262c3085996f200ed10505cca1eb47954bd8b67"
+  },
+  "animationSource": {
+    "author": "Quaternius",
+    "pack": "Universal Animation Library Standard",
+    "homepage": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "license": "CC0-1.0",
+    "licenseFile": "assets/source/kawaii/ANIMATIONS-CC0.txt",
+    "mirror": "https://github.com/opencodepers/FPS/blob/1ce9abfb8d44463e3ce70b8577839e001aaa9ddb/game-ready/quaternius_mannequin.glb",
+    "gitBlobSha1": "6368d3202b91c3c5b2f2a7afd935f2e3e5aff989",
+    "sha256": "edaea2b693bee711d48de108326cb199ff02ec2b28e26d7561c81a45a9ce9499"
+  },
+  "modifications": "Normalize height and floor origin, discard presentation planes, consolidate by original material, preserve embedded painted textures/unlit appearance; bake in-place CC0 animations onto an A-to-T-aligned reference while preserving actual inverse binds. Finger bind transforms retained; gameplay/runtime carry layer fits right hand. Attack variants share one source motion. Preserve facial morph targets and normalize their deltas; normalize right palm/finger joint frames (without moving bind vertices), fit hilt center to wrist-local (0,.072,-.015).",
+  "license": "User-selected model from ar0x1/ar0x-assets. No model/texture license verified; confirm redistribution rights before public/commercial use. CC0 applies only to the Quaternius animations.",
+  "conversion": {
+    "height": 1.72,
+    "locomotionReferenceMps": {
+      "crouch-walk": 0.6383788464724544,
+      "walk": 0.8168052556547057,
+      "run": 2.083905087676916,
+      "sprint": 2.6389388013578987
+    },
+    "scale": 0.8982701336180201,
+    "bones": 116,
+    "sourceMeshes": 12,
+    "meshes": 6,
+    "materials": [
+      "Body",
+      "Hair",
+      "Clothes"
+    ],
+    "animations": [
+      {
+        "name": "Idle",
+        "source": "Sword_Idle",
+        "duration": 1.6666666269302368,
+        "tracks": 23
+      },
+      {
+        "name": "CrouchIdle",
+        "source": "Crouch_Idle_Loop",
+        "duration": 2.9166667461395264,
+        "tracks": 23
+      },
+      {
+        "name": "CrouchWalk",
+        "source": "Crouch_Fwd_Loop",
+        "duration": 2,
+        "tracks": 23
+      },
+      {
+        "name": "Walk",
+        "source": "Walk_Loop",
+        "duration": 1.3333333730697632,
+        "tracks": 23
+      },
+      {
+        "name": "Run",
+        "source": "Jog_Fwd_Loop",
+        "duration": 0.9166666865348816,
+        "tracks": 23
+      },
+      {
+        "name": "Sprint",
+        "source": "Sprint_Loop",
+        "duration": 0.6666666865348816,
+        "tracks": 23
+      },
+      {
+        "name": "JumpStart",
+        "source": "Jump_Start",
+        "duration": 0.22,
+        "tracks": 23
+      },
+      {
+        "name": "Airborne",
+        "source": "Jump_Loop",
+        "duration": 2.5,
+        "tracks": 23
+      },
+      {
+        "name": "Land",
+        "source": "Jump_Land",
+        "duration": 0.18,
+        "tracks": 23
+      },
+      {
+        "name": "Dodge",
+        "source": "Roll",
+        "duration": 0.5,
+        "tracks": 23
+      },
+      {
+        "name": "Attack1",
+        "source": "Sword_Attack",
+        "duration": 0.4752,
+        "tracks": 23
+      },
+      {
+        "name": "Attack2",
+        "source": "Sword_Attack",
+        "duration": 0.4968000000000001,
+        "tracks": 23
+      },
+      {
+        "name": "Attack3",
+        "source": "Sword_Attack",
+        "duration": 0.6448,
+        "tracks": 23
+      },
+      {
+        "name": "HeavyAttack",
+        "source": "Sword_Attack",
+        "duration": 0.78,
+        "tracks": 23
+      },
+      {
+        "name": "HitReact",
+        "source": "Hit_Chest",
+        "duration": 0.38,
+        "tracks": 23
+      },
+      {
+        "name": "Defeat",
+        "source": "Death01",
+        "duration": 2.375,
+        "tracks": 23
+      },
+      {
+        "name": "Interact",
+        "source": "Interact",
+        "duration": 2,
+        "tracks": 23
+      },
+      {
+        "name": "Skill",
+        "source": "Spell_Simple_Shoot",
+        "duration": 0.5,
+        "tracks": 23
+      },
+      {
+        "name": "Swim",
+        "source": "Swim_Fwd_Loop",
+        "duration": 1.3333333730697632,
+        "tracks": 23
+      }
+    ]
+  },
+  "sourceCommit": "563b945f6fa05674f1db212051ca86af6f36ce83"
+}

@@ -1,0 +1,147 @@
+{
+  "renderer": {
+    "activeBackend": "webgl2",
+    "presetId": "low",
+    "drawCalls": 46,
+    "triangles": 165645,
+    "lines": 0,
+    "geometries": 70,
+    "textures": 17,
+    "programs": 47,
+    "gpuMemoryBytes": 94395090,
+    "viewport": {
+      "cssWidth": 960,
+      "cssHeight": 540,
+      "pixelRatio": 1,
+      "resolutionScale": 1,
+      "renderWidth": 960,
+      "renderHeight": 540,
+      "fovDeg": 55
+    }
+  },
+  "intervals": [
+    915.2999999970198,
+    25.900000002235174,
+    506.8999999985099,
+    1407.6000000014901,
+    465.69999999925494,
+    359.1000000014901,
+    98.5,
+    396.19999999925494,
+    458.19999999925494,
+    424.3999999985099,
+    442.5,
+    423,
+    413.6000000014901,
+    405.5,
+    43.80000000074506,
+    832.1999999992549,
+    414.6000000014901,
+    353.0999999977648,
+    88.30000000074506,
+    426.3999999985099,
+    446.70000000298023,
+    460,
+    441.0999999977648,
+    416.9000000022352,
+    46.5,
+    869.6999999992549,
+    403.3999999985099,
+    43.100000001490116,
+    849.8000000007451,
+    449.5999999977648
+  ],
+  "largest": [
+    {
+      "name": "Sasha_Outline",
+      "triangles": 32416,
+      "count": 1,
+      "draws": 1
+    },
+    {
+      "name": "Sasha_Body",
+      "triangles": 25467,
+      "count": 1,
+      "draws": 1
+    },
+    {
+      "name": "AureliaBasinTerrain_576m",
+      "triangles": 25088,
+      "count": 1,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_broadleafA_LOD",
+      "triangles": 12848,
+      "count": 44,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_autumn_LOD",
+      "triangles": 7375,
+      "count": 25,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_blossom_LOD",
+      "triangles": 7032,
+      "count": 24,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_coniferB_LOD",
+      "triangles": 6300,
+      "count": 21,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_broadleafB_LOD",
+      "triangles": 6279,
+      "count": 21,
+      "draws": 1
+    },
+    {
+      "name": "Sasha_Face",
+      "triangles": 5512,
+      "count": 1,
+      "draws": 1
+    },
+    {
+      "name": "CrystalRiverWaterSurface",
+      "triangles": 5040,
+      "count": 1,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_broadleafA",
+      "triangles": 4476,
+      "count": 3,
+      "draws": 1
+    },
+    {
+      "name": "ImportedScenery_blossom",
+      "triangles": 4326,
+      "count": 3,
+      "draws": 1
+    },
+    {
+      "name": "InstancedMeadowGrass",
+      "triangles": 4041,
+      "count": 449,
+      "draws": 1
+    },
+    {
+      "name": "Samurai_Mid",
+      "triangles": 2493,
+      "count": 1,
+      "draws": 1
+    },
+    {
+      "name": "DistantMountainAmphitheater",
+      "triangles": 2160,
+      "count": 1,
+      "draws": 1
+    }
+  ],
+  "weapon": "Dark Night Samurai"
+}

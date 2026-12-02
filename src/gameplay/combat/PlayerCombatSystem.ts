@@ -307,6 +307,9 @@ export class PlayerCombatSystem implements ISystem {
       return;
     }
 
+    // A low ceiling can keep the capsule crouched after C is released. Do not
+    // start standing attack/dodge poses until headroom permits standing.
+    if (st.crouched && this.phaseState === 'idle') return;
     const snap = this.input.state;
 
     // Buffer discrete presses (`0.28s` responsive buffer window!)

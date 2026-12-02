@@ -1,0 +1,172 @@
+{
+  "environment": "Chromium WebGL2 / SwiftShader, not a hardware benchmark",
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4173/assets/models/scenery-kit.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/assets/models/sasha.glb",
+      "status": 200
+    }
+  ],
+  "passed": true,
+  "scenery": {
+    "variants": {
+      "ImportedScenery_grassClump": 0,
+      "ImportedScenery_yellowFlower": 0,
+      "ImportedScenery_broadleafA": 2,
+      "ImportedScenery_broadleafA_LOD": 42,
+      "ImportedScenery_rockB": 0,
+      "ImportedScenery_rockB_LOD": 8,
+      "ImportedScenery_meadowFlower": 0,
+      "ImportedScenery_bushB": 2,
+      "ImportedScenery_bushA": 4,
+      "ImportedScenery_purpleFlower": 1,
+      "ImportedScenery_whiteFlower": 0,
+      "ImportedScenery_redFlower": 0,
+      "ImportedScenery_rockA": 0,
+      "ImportedScenery_rockA_LOD": 8,
+      "ImportedScenery_rockC": 1,
+      "ImportedScenery_rockC_LOD": 8,
+      "ImportedScenery_autumn": 0,
+      "ImportedScenery_autumn_LOD": 20,
+      "ImportedScenery_blossom": 0,
+      "ImportedScenery_blossom_LOD": 37,
+      "ImportedScenery_broadleafB": 4,
+      "ImportedScenery_broadleafB_LOD": 17,
+      "ImportedScenery_coniferB": 2,
+      "ImportedScenery_coniferB_LOD": 13,
+      "ImportedScenery_mushroom": 2,
+      "ImportedScenery_reeds": 0,
+      "ImportedScenery_log": 2,
+      "ImportedScenery_cactus": 0,
+      "ImportedScenery_coniferA": 0,
+      "ImportedScenery_coniferA_LOD": 2,
+      "ImportedScenery_deadwood": 0,
+      "ImportedScenery_deadwood_LOD": 1
+    },
+    "biomes": {
+      "sunbreeze-grasslands": 3759,
+      "crownpeak-highlands": 143,
+      "windchime-hamlet": 74,
+      "whisperwood-forest": 255,
+      "silverveil-waterways": 90,
+      "helios-relay-mesa": 89,
+      "astral-ruins": 55
+    },
+    "forbidden": [],
+    "trees": 140,
+    "other": 36,
+    "rootErrors": 0,
+    "ford": true
+  },
+  "crouch": {
+    "state": "crouch-idle",
+    "crouched": true,
+    "clip": "CrouchIdle",
+    "height": 1.2,
+    "walkToggle": false
+  },
+  "moving": {
+    "state": "crouch-walk",
+    "speed": 1.6,
+    "clip": "CrouchWalk"
+  },
+  "standing": {
+    "crouched": false,
+    "clip": "Idle",
+    "height": 1.7200000000000002
+  },
+  "headroom": {
+    "lowered": true,
+    "blocked": true,
+    "restored": false
+  },
+  "regions": [
+    {
+      "name": "nacre",
+      "cells": 28,
+      "variants": [
+        "grassClump",
+        "coniferA",
+        "bushA",
+        "rockB",
+        "whiteFlower",
+        "purpleFlower",
+        "bushB",
+        "coniferB",
+        "autumn",
+        "rockA",
+        "rockC"
+      ],
+      "stream": {
+        "activeRegion": "region-02-nacre-highlands",
+        "tiles": 33,
+        "terrainColliders": 320,
+        "mounted": 33,
+        "released": 0,
+        "lastMountMs": 0,
+        "maxMountMs": 448.1000000014901,
+        "maxBudgetedMountMs": 0.10000000149011612,
+        "maxRestoreMountMs": 448.1000000014901,
+        "encounters": 1,
+        "pendingEncounters": 0,
+        "errors": [],
+        "position": {
+          "x": -100.00016373968629,
+          "z": -460.0000075553444
+        }
+      }
+    },
+    {
+      "name": "tidemark",
+      "cells": 32,
+      "variants": [
+        "yellowFlower",
+        "grassClump",
+        "bushA",
+        "whiteFlower",
+        "bushB",
+        "rockB",
+        "rockA",
+        "broadleafA",
+        "coastal",
+        "rockC"
+      ],
+      "stream": {
+        "activeRegion": "region-03-tidemark-frontier",
+        "tiles": 32,
+        "terrainColliders": 192,
+        "mounted": 65,
+        "released": 33,
+        "lastMountMs": 0,
+        "maxMountMs": 448.1000000014901,
+        "maxBudgetedMountMs": 0.10000000149011612,
+        "maxRestoreMountMs": 448.1000000014901,
+        "encounters": 1,
+        "pendingEncounters": 0,
+        "errors": [],
+        "position": {
+          "x": 479.99999392111704,
+          "z": 39.999910856057795
+        }
+      }
+    }
+  ],
+  "quality": {
+    "ultra": {
+      "trees": 274,
+      "details": 112
+    },
+    "low": {
+      "trees": 147,
+      "details": 24
+    }
+  },
+  "shutdown": {
+    "assets": 0,
+    "entities": 0
+  }
+}
