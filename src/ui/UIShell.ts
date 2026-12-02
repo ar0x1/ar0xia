@@ -208,6 +208,7 @@ export class UIShell {
 
     this.interactPrompt = document.createElement("div");
     this.interactPrompt.className = "ar0-interact-prompt";
+    this.interactPrompt.setAttribute("role", "status");
     this.interactPrompt.hidden = true;
 
     explorationHud.append(this.loreToast, this.interactPrompt);

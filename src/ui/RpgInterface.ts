@@ -257,11 +257,7 @@ export class RpgInterface {
         el("div", "rpg-wordmark", "AR0XIA"),
         el("span", "rpg-region", "AURELIA BASIN"),
         this.button("Journal · Esc", () => this.open("menu")),
-        el("span", "rpg-level"),
       );
-    const level = this.hud.querySelector(".rpg-level")!;
-    const levelText = `Wayfarer / Lv. ${s.progression.level}`;
-    if (level.textContent !== levelText) level.textContent = levelText;
     if (!this.tracker.childElementCount) {
       const summary = this.button(
         "",

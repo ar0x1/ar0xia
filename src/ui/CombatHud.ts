@@ -27,7 +27,7 @@ interface EnemyBarSlot {
 /**
  * Lightweight Pooled Anime Action-RPG Combat HUD (§7 UI Feedback).
  *
- * Pre-allocates all DOM nodes once at boot (player HP + dodge pips, 5 enemy world-space
+ * Pre-allocates all DOM nodes once at boot (player status text, 5 enemy world-space
  * health/stagger bars, lock-on diamond reticle, combo counter, and 12 floating damage /
  * evade popups) so combat produces zero runtime DOM node creation/destruction churn.
  */
@@ -37,13 +37,11 @@ export class CombatHud {
 
   private readonly layerRoot: HTMLDivElement;
 
-  // Player vitality & dodge pips (bottom-center)
+  // Minimal text-only player status (bottom-center)
   private readonly playerPanel: HTMLDivElement;
   private readonly weaponLabel: HTMLSpanElement;
   private readonly hpText: HTMLSpanElement;
-  private readonly hpFill: HTMLDivElement;
-  private readonly hpLagFill: HTMLDivElement;
-  private readonly dodgePips: HTMLSpanElement[] = [];
+  private readonly dodgeText: HTMLSpanElement;
 
   // Rolling combo hit counter
   private readonly comboBadge: HTMLDivElement;
@@ -58,7 +56,6 @@ export class CombatHud {
   private readonly popups: FloatingPopupItem[] = [];
   private popupCursor = 0;
 
-  private displayedLagRatio = 1.0;
   private readonly projScratch = new THREE.Vector3();
   private readonly unsubscribers: Array<() => void> = [];
 
@@ -137,7 +134,7 @@ export class CombatHud {
     this.comboBadge.append(this.comboCountEl, this.comboLabelEl);
     this.layerRoot.append(this.comboBadge);
 
-    // 5. Player Vitality & Dodge Charge Bar
+    // 5. Text-only player status: no panel chrome, health track or charge diamonds.
     this.playerPanel = document.createElement("div");
     this.playerPanel.className = "ar0-player-vitality";
 
@@ -149,29 +146,17 @@ export class CombatHud {
 
     const rightMeta = document.createElement("div");
     rightMeta.className = "ar0-player-dodge-row";
-    for (let i = 0; i < 2; i += 1) {
-      const pip = document.createElement("span");
-      pip.className = "ar0-dodge-pip";
-      pip.dataset["ready"] = "true";
-      pip.title = "Directional Dodge Charge [Q / X]";
-      this.dodgePips.push(pip);
-      rightMeta.append(pip);
-    }
+    this.dodgeText = document.createElement("span");
+    this.dodgeText.className = "ar0-player-dodge-text";
+    rightMeta.append(this.dodgeText);
     this.hpText = document.createElement("span");
     this.hpText.className = "ar0-player-hp-text";
-    this.hpText.textContent = "120 / 120";
+    this.hpText.textContent = "HP —";
     rightMeta.append(this.hpText);
     metaRow.append(this.weaponLabel, rightMeta);
 
-    const barTrack = document.createElement("div");
-    barTrack.className = "ar0-player-hp-track";
-    this.hpLagFill = document.createElement("div");
-    this.hpLagFill.className = "ar0-player-hp-lag";
-    this.hpFill = document.createElement("div");
-    this.hpFill.className = "ar0-player-hp-fill";
-    barTrack.append(this.hpLagFill, this.hpFill);
-
-    this.playerPanel.append(metaRow, barTrack);
+    this.playerPanel.setAttribute("aria-label", "Player status");
+    this.playerPanel.append(metaRow);
     this.layerRoot.append(this.playerPanel);
 
     hostLayer.append(this.layerRoot);
@@ -225,37 +210,12 @@ export class CombatHud {
     if (this.weaponLabel.textContent !== weaponLabel)
       this.weaponLabel.textContent = weaponLabel;
 
-    // 1. Update player HP bar & smooth trailing damage bar
-    const hpRatio = Math.max(
-      0,
-      Math.min(
-        1,
-        playerTelemetry.currentHealth / Math.max(1, playerTelemetry.maxHealth),
-      ),
-    );
-    if (this.displayedLagRatio > hpRatio) {
-      this.displayedLagRatio = Math.max(
-        hpRatio,
-        this.displayedLagRatio - dtSec * 0.55,
-      );
-    } else {
-      this.displayedLagRatio = hpRatio;
-    }
-
-    this.hpFill.style.width = `${(hpRatio * 100).toFixed(1)}%`;
-    this.hpLagFill.style.width = `${(this.displayedLagRatio * 100).toFixed(1)}%`;
-    const hpStr = `${playerTelemetry.currentHealth} / ${playerTelemetry.maxHealth}`;
-    if (this.hpText.textContent !== hpStr) {
-      this.hpText.textContent = hpStr;
-    }
-
-    for (let i = 0; i < this.dodgePips.length; i += 1) {
-      const ready =
-        i < playerTelemetry.dodgeChargesAvailable ? "true" : "false";
-      if (this.dodgePips[i]!.dataset["ready"] !== ready) {
-        this.dodgePips[i]!.dataset["ready"] = ready;
-      }
-    }
+    // Real health and dodge information without bars, pips or decorative lines.
+    const hpStr = `HP ${playerTelemetry.currentHealth} / ${playerTelemetry.maxHealth}`;
+    if (this.hpText.textContent !== hpStr) this.hpText.textContent = hpStr;
+    const dodgeStr = `Dodge ${playerTelemetry.dodgeChargesAvailable}`;
+    if (this.dodgeText.textContent !== dodgeStr)
+      this.dodgeText.textContent = dodgeStr;
 
     // 2. Project active enemy health bars & lock-on diamond reticle
     let slotIdx = 0;
