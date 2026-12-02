@@ -1,218 +1,295 @@
-# AR0XIA
+<!--
+  AR0XIA — Animated Master README
+  Keep this document aligned with verified repository features and reports.
+-->
 
-An original stylized anime open-world action RPG built for the modern web (**PC-first; mobile preparation only**, hybrid streaming world).
+<div align="center">
 
----
+<img src="https://capsule-render.vercel.app/api?type=waving&height=250&color=0:070910,35:15172B,70:29234B,100:55428A&text=AR0XIA&fontColor=F7F5FF&fontSize=82&fontAlignY=38&desc=AN%20ORIGINAL%20ANIME%20OPEN-WORLD%20ACTION%20RPG&descAlignY=60&descSize=14&animation=fadeIn" width="100%" alt="AR0XIA animated banner" />
 
-## Current Milestone Status
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=16&duration=2800&pause=850&color=B9A8FF&center=true&vCenter=true&width=740&lines=A+world+waiting+to+be+discovered.;Explore.+Fight.+Uncover+the+resonance.;Built+with+Three.js%2C+TypeScript+and+imagination.;The+world+keeps+evolving." alt="Animated AR0XIA tagline" />
 
-| Milestone | Title | Status |
-| --- | --- | --- |
-| **M0** | Technical Research & Architecture | **Completed** |
-| **M1** | Project Foundation & Core Runtime | **Completed** |
-| **M2** | Advanced Rendering Foundation & Environment Pipeline | **Completed** |
-| **M3** | Playable Anime Character, Third-Person Camera & Movement System | **Completed** |
-| **M4** | First Playable Open-World Region (*Aurelia Resonance Basin*) | **Completed** |
-| **M5** | Combat Engine, Player Attacks & Enemy AI | **Completed** |
-| **M6** | Living World, NPCs, Wildlife, Weather & Simulation | **Implemented & verified; see remaining production limitations** |
-| **M7** | Quests, Story, Inventory, Progression & Game UI | **Implemented & verified; [report](docs/M7-completion-report.md)** |
-| **M8** | Performance Optimization & Visual Polish | Implemented/tested; [measured limitations](docs/M8-completion-report.md) |
-| **M9** | Connected World Expansion | Playable prototype content implemented/tested; [report](docs/M9-completion-report.md) |
-| **Interface upgrade** | Waterline Archive menus | [Functional implementation and verification](docs/menu-completion-report.md); production gates explicit |
-| **Next phase** | Further content/production work | **Not started — explicit approval required** |
+<br/>
 
----
+[![Version](https://img.shields.io/badge/version-0.9.0-8E79D6?style=for-the-badge)](https://github.com/ar0x1/ar0xia)
+[![Development](https://img.shields.io/badge/status-active%20development-24243A?style=for-the-badge)](https://github.com/ar0x1/ar0xia/commits/main)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Three.js](https://img.shields.io/badge/Three.js-0.187.0-black?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
+[![Vite](https://img.shields.io/badge/Vite-6.4.6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 
-## Current gameplay fixes
+<br/><br/>
 
-Journeys now start at full level/equipment-adjusted health. Rain is removed (old storm saves load as dry cloudy weather), distance-faded grass stays anchored to its ground roots, and fog/mist are substantially lighter. [Verification and screenshots](docs/world-presentation-verification/README.md): typecheck, **26 suites / 211 tests**, production build and focused browser checks pass. Historical milestone rain screenshots below describe earlier builds.
+**A connected anime world. A growing adventure. An evolving game.**
 
-Flowers now use the same root-anchored distance fading and have visible stems. The quest HUD is a compact two-line tracker; click it or press **L** for full quest details. [Flower/tracker evidence](docs/flowers-tracker-verification/README.md): **212 tests** and focused rendering/HUD interaction checks pass.
+AR0XIA is an original stylized third-person open-world action RPG being built for the modern web. Explore connected territories, discover strange landmarks, meet inhabitants, take on enemies and uncover the stories woven into the world.
 
-The playable avatar now uses the user-selected **Anime Girl Kawaii** GLB with its embedded Body/Hair/Clothes textures, preserved facial morph targets, normalized skinning and retargeted **Quaternius CC0** movement/combat animations. Sasha's runtime/source models and uploaded textures have been removed. The **Dark Night Samurai** sword is fitted to the new right-hand rig; combat, physics and saved item IDs are unchanged. [Source, verification, reproduction and rights limitations](docs/kawaii-verification/README.md).
+<br/>
 
-## Waterline Archive — Main Menu, Pause & Settings
+[Explore the repository](https://github.com/ar0x1/ar0xia) · [Read the documentation](docs/) · [Development changelog](CHANGELOG.md) · [Report an issue](https://github.com/ar0x1/ar0xia/issues)
 
-After loading, the game opens directly at the live-world **main menu**, with no press-any-key screen. Continue/New Journey, current/backup saves, a six-tab Settings page, discovery/defeat Codex and credits share an original gold/nacre interface. **Esc** opens the compact pause hub; existing RPG panels and canonical gameplay keys remain intact. Menus freeze gameplay ticks while rendering continues; the world clock runs only in the Title-origin flow, not Pause.
-
-Real preferences use a migrated/versioned IndexedDB store. Graphics changes preview with ten-second rollback; checkpoint export/import, thumbnails, backup load, keep-backup New Journey and typed journey reset are functional. **Prototype/limits:** no soundtrack or gallery artwork/residents-met history is invented; the live-world background uses a continuous scenic camera with no image transitions; hardware frame cost, full accessibility and physical controller certification remain open.
-
-[Completion report and screenshots](docs/menu-completion-report.md) · [Architecture](docs/architecture/menu-and-settings.md) · [Browser evidence/reproduction](docs/menu-verification/README.md) · [Every changed file](docs/menu-changed-files.md)
-
-| Menu controls | Action |
-| --- | --- |
-| First normal menu click / key interaction | Unlock browser audio; no separate ready screen |
-| Esc | Pause / close one layer / return |
-| ↑ ↓ or W S | Move menu selection |
-| Enter / Space | Confirm; native controls retain their standard behavior |
-| Tab / Shift+Tab | Cycle controls, trapped within the menu/dialog |
-| Q / E or [ / ] | Switch Settings tabs when navigating tab/page controls |
-| I / L / B / H / Y in gameplay | Inventory / quests / character / equipment / atlas |
-| Gamepad menu input | API path implemented; only simulated glyph/navigation fixture tested |
-
-Strict typecheck, **25 suites / 207 tests**, build and real browser keyboard/data/layout plus original/regional gameplay regressions passed. No new world-content phase or stretch goal was started.
+</div>
 
 ---
 
-## M9 — The Waterline Territories
+## ✦ The vision
 
-The world now has **three connected 576×576m territories** (~0.995km² total): the original Aurelia Basin, **Nacreveil Highlands** to the north, and **Tidemark Frontier** to the east. Both additions contain playable content, not scene-selection mockups: **Loomrest** and **Driftglass Anchorage**, six scheduled residents, eight interactions, two regional stories, three side quests, cache collectibles, mechanisms, three enemy archetypes, an elite and the **Flood Warden** boss.
+AR0XIA aims to create an atmospheric anime-inspired open world that feels cohesive and rewarding to explore. Its foundation combines a custom TypeScript game runtime, Three.js rendering, Rapier physics and data-driven gameplay systems.
 
-**How to explore:** follow the northern river road through **(24, −288)** to find Vesna at Loomrest **(−42, −428)**; follow the eastern relay road through **(288, −44)** to find Ilyan at Driftglass **(438, 34)**. Residents follow schedules, so positions vary slightly. **Y** opens the expanded map with region focus and bearings. **F** talks/inspects; Vesna's Warden briefing starts the boss side quest. The first region and Mira's original opening remain available.
+The project is **PC-first**, with mobile preparation as an architectural consideration rather than a claim of mobile release readiness. Development is ongoing; the current world is a playable prototype foundation that will continue to be improved and expanded.
 
-New terrain/props/collision/encounters actually unload, while persistent discoveries, quests, NPC records, caches and boss defeat survive transitions and reload. The approved basin shell stays resident. Schema-1 RPG/M6 saves remain readable. Low/Medium/High/Ultra, internal resolution and mute settings are real and persistent.
+## ◈ At a glance
 
-**Scope honesty:** two **playable prototype regions**, not final production art or the entire envisioned massive world. Architecture/flora, civilian/enemy variations and boss clips remain replaceable prototypes; shelters are small cut-and-cover rooms, not full underground dungeons. Hardware FPS/WebGPU/mobile certification is not claimed. Measured streaming cell spikes still need production optimization.
+| | Current project details |
+|---|---|
+| **Genre** | Anime-inspired open-world action RPG |
+| **Perspective** | Third-person |
+| **Target** | Desktop browsers / PC-first |
+| **Rendering** | Three.js WebGPU with WebGL2 fallback |
+| **Language** | TypeScript 5.9.3 |
+| **Physics** | Rapier 3D SIMD |
+| **Build system** | Vite 6.4.6 |
+| **Testing** | Vitest 5.1.2 + browser verification |
+| **World** | Three connected prototype territories |
+| **World footprint** | Approximately 0.995 km² across the current finite territories |
+| **Current version** | 0.9.0 |
+| **Development** | Active; no fixed release date |
 
-[20-section report](docs/M9-completion-report.md) · [World/content catalogue and asset provenance](docs/M9-world-content-catalogue.md) · [Region/content production architecture](docs/architecture/M9-connected-regions.md) · [Actual profiling/QA](docs/M9-performance-and-QA.md) · [Known issues](docs/known-issues.md)
+## 🌌 Enter the world
 
-**Verification:** strict typecheck, 24 suites/93 tests, production build, real browser quests/combat/dodge/boss/elite, on-foot boundary crossings, historical saves, reload and eight unload/re-entry cycles. Browser/profile scripts live in `scripts/verify-m9-*.cjs` and `scripts/profile-m9.cjs`; evidence/screenshots are in `docs/M9-verification/`. Software-browser timings are not a PC hardware benchmark.
+The current world consists of three connected 576 × 576 m territories, arranged as a connected L-shaped playable area. The two expansion territories add real terrain, collision, encounters and playable content to the original region.
 
----
+| Territory | Atmosphere | Discoveries |
+|---|---|---|
+| **Aurelia Resonance Basin** | Meadows, forests, highlands, rivers and ancient ruins | Sunbreeze Grasslands, Whisperwood Forest, Crownpeak Highlands, Silverveil Falls, Astral Waystone Citadel, Helios Aether Relay and Windchime Hamlet |
+| **Nacreveil Highlands** | Northern cedar valleys, rain channels and mist | Loomrest, the Inverted Bell, regional records, quests and the Flood Warden encounter |
+| **Tidemark Frontier** | Eastern coast, shoreline paths and broken relay structures | Driftglass Anchorage, the Lowtide Archive, coastal stories and environmental mechanisms |
 
-## M7 — The Unsent Season
+### A glimpse of the living basin
 
-Find **Mira in Windchime Hamlet** to begin the finished opening: accept her survey, reach the Sunbreeze crossing, defeat a construct, inspect the Helios terminal with **F**, and return with the Unsent Seed. Oren offers a short well survey. Exploration and a real evening gathering round out the chapter.
+<div align="center">
 
-**Esc** pause hub (journal sections remain available) · **I** inventory · **L** quests · **B** character · **H** equipment · **Y** regional map. Menus pause simulation and suppress gameplay input. Rewards, equipment and levels affect real combat; quests, items, equipment, XP, discoveries and story choices save locally. M6 world saves remain compatible in their original separate database.
+<img src="docs/M6-verification/06-moonhart-habitat.png" width="88%" alt="Moonharts gathering at Mirrorpool in the Aurelia Resonance Basin" />
 
-[17-section completion report](docs/M7-completion-report.md) · [RPG/input/save architecture](docs/architecture/M7-rpg-and-interface.md) · [Tests, screenshots and reproduction](docs/M7-verification/README.md)
+<sub>Moonharts at Mirrorpool · Aurelia Resonance Basin</sub>
 
----
+</div>
 
-## Technology Stack (M7 Delivered — `v0.7.0`)
+> **Prototype scope:** the two expansion territories are playable prototype regions, not final production-complete environments. The current finite world is not an infinite map, and the entire envisioned world is not complete.
 
-- **Language:** TypeScript `5.9.3` (`strict: true`, `noUncheckedIndexedAccess: true`, `verbatimModuleSyntax: true`)
-- **Build & Dev Server:** Vite `6.4.6` (esbuild dev transforms, Rollup ES2022 code-split `vendor-three` + `vendor-rapier` + app bundles)
-- **3D Rendering & Shader Pipeline:** Three.js `0.187.0` (`three/webgpu` + `three/tsl` — `WebGPURenderer` with automatic `WebGL2` fallback, TSL multi-biome & pathway splat terrain, stylized anime character/stone/alloy/settlement/water/waterfall shaders, player-tracked texel-snapped directional shadows, TSL atmospheric sky & fog)
-- **Open-World Region (`Region 01 — Aurelia Resonance Basin`):** `576 m × 576 m` continuous walkable landscape (`9 × 9 = 81` M0-standard `64 m` spatial chunks) uniting `7` distinct geographic zones, biome-separated imported GPU `InstancedMesh` scenery (277 basin trees plus shrubs, rocks, flowers and detail; lightweight meadow grass retained), `[F]` interactive resonance landmarks, and `5`-category spatial audio preparation (historical M4 baseline: `43` batches; imported scenery fixture bounded below 60 static batches—see `docs/scenery-crouch-verification/`)
-- **Living World:** Six schedule-driven residents, eight Moonharts and ten Skyfinches, centralized day/night and five-state gradual weather, three functional ambient events, real living-asset streaming and IndexedDB checkpoints. [M6 architecture](docs/architecture/M6-living-world.md).
-- **Combat & AI:** Data-driven three-stage light combo, heavy strike, directional two-charge dodge/i-frames, Rapier hurtbox cleaves, shared health/poise/shields, optional lock-on and target switching; five rigged Hollow Aether Constructs with nine-state AI. [M5 architecture and verification](docs/architecture/M5-combat-and-enemy-ai.md).
-- **Physics & Collision:** Rapier 3D SIMD WASM (`@dimforge/rapier3d-simd-compat@0.21.0` — `224×224` regional terrain trimesh, `904` world/enemy colliders in the M5 headless High fixture (player adds one collider) across bridges/ruins/cottages/spire/trees/deep-water boundaries, `KinematicCharacterController` capsule, and sphere-cast camera obstruction queries)
-- **Character & Animation Pipeline:** glTF 2.0 `SkinnedMesh` (`SkeletonUtils.clone`), `THREE.AnimationMixer` cross-fade state machine (`CharacterAnimationController`) with velocity-synced playback speed
-- **Environment & Asset Pipeline:** `GLTFLoader` + `MeshoptDecoder` + `KTX2Loader` (Basis Universal `.wasm` transcoder) integrated into AR0XIA's ref-counted `AssetManager` (`9` original `.glb` models)
-- **Core Architecture:** Custom generational sparse-set **ECS**, strongly typed **EventBus**, `60 Hz` **Fixed-Timestep Loop** with variable-rate render interpolation, and configurable **InputManager**
-- **UI & Diagnostics:** Hardware-accelerated **DOM/CSS + TypeScript** overlay (`UIShell` with Zone Discovery Banner, `[F]` Interaction Prompt & Lore Toast + `4 Hz` throttled `PerfDebugOverlay`)
-- **Automated Testing:** Vitest `5.1.2` (`22` suites / `73` tests)
+## ⚔️ Gameplay systems
 
----
+<details>
+<summary><strong>Movement and third-person camera</strong></summary>
 
-## Setup & Development Instructions
+- Camera-relative eight-direction character movement.
+- Walk, run and sprint movement states.
+- Jump buffering and coyote-time support.
+- Third-person spring-arm camera with orbit and zoom.
+- Camera obstruction handling and a separate free diagnostic camera.
+- Rigged glTF character with animation state transitions and cross-fades.
 
-### Prerequisites
-- **Node.js:** `v22.x+`
-- **npm:** `v10.x+`
+</details>
 
-### Install Dependencies
+<details>
+<summary><strong>Combat and enemy AI</strong></summary>
+
+- Buffered three-stage light-attack combo and heavy strike.
+- Directional dodge with two charges and temporary evasion frames.
+- Shared health, poise and shield systems.
+- Rapier-backed melee hit queries and targeting.
+- Enemy behaviour states for patrol, detection, approach, attack, recovery, stagger and defeat.
+- Multiple regional enemy archetypes, an elite encounter and the Flood Warden boss prototype.
+
+</details>
+
+<details>
+<summary><strong>Exploration and living world</strong></summary>
+
+- Discoverable regions, landmarks and environmental records.
+- Interactive resonance locations and regional mechanisms.
+- Scheduled residents and NPC interactions.
+- Moonhart and Skyfinch wildlife habitats.
+- Day/night progression and gradual weather transitions.
+- Regional stories, side quests, caches and persistent discoveries.
+
+</details>
+
+<details>
+<summary><strong>RPG progression and interface</strong></summary>
+
+- Quest journal, objectives, story records and rewards.
+- Inventory, item categories and equipment slots.
+- Character progression and experience levels.
+- Equipment and progression integrated with combat statistics.
+- Regional atlas, map markers and player bearings.
+- Pause, settings, save and continue flows.
+
+</details>
+
+## Current gameplay and interface updates
+
+- **Live-world menus:** load directly into the title menu with a continuous in-engine background, persistent six-tab Settings, checkpoint current/backup management and JSON import/export, searchable Codex, and manually scrollable Credits. No title background image or slideshow. [Current verification](docs/menu-live-verification/README.md) · [Architecture](docs/architecture/menu-and-settings.md).
+- **Playable character:** Anime Girl Kawaii with embedded Body/Hair/Clothes textures, preserved facial morphs, normalized skinning and 19 retargeted Quaternius CC0 animation clips. Sasha's source/runtime models and textures have been removed. The Dark Night Samurai sword is fitted to the new hand rig. [Sources, verification and rights limitations](docs/kawaii-verification/README.md).
+- **World presentation:** full startup health, dry weather (legacy storm saves become cloudy), grounded grass/flowers, lighter fog and textured biome-distributed scenery with geometry budgets and distance LOD. [World fixes](docs/world-presentation-verification/README.md) · [Scenery/rendering verification](docs/rendering-optimization-verification/README.md).
+- **Minimal HUD:** compact quest tracking and plain-text bottom status/interaction prompts, without the player health bar, framed panel, dodge diamonds or redundant level label. [Current HUD evidence](docs/clean-hud-verification/README.md).
+
+Current local checks: strict typecheck, **34 test files / 250 tests**, production build and focused Chromium WebGL2/SwiftShader browser checks pass. These are not hardware-FPS, WebGPU, physical-controller, physical-phone or full accessibility certifications. Combat, physics and saved item identities remain compatible. No new content phase was started.
+
+## 🎮 Controls
+
+The default playable mode uses keyboard and mouse. Some controls are context-sensitive.
+
+| Input | Action |
+|---|---|
+| `W` `A` `S` `D` / Arrow keys | Move |
+| Mouse movement / left-click drag | Orbit third-person camera |
+| Mouse wheel | Zoom camera |
+| Hold `Left Alt` / `Z` | Walk |
+| Hold `C` | Crouch (with headroom checks) |
+| Hold `Left Shift` | Sprint |
+| `Space` | Jump |
+| `F` | Interact / inspect / attune |
+| Left mouse / `J` | Light-attack combo |
+| `E` / `K` | Heavy strike |
+| `Q` / `X` | Directional dodge |
+| Short right-click / middle-click / `U` | Toggle lock-on |
+| `Tab` / `N` | Switch target |
+| `R` | Revive / respawn |
+| `M` | Switch playable and free diagnostic camera |
+| `V` | Cycle scenic views in free camera |
+| `T` | Cycle time-of-day lighting moods |
+| `P` | Cycle graphics presets |
+| `[` / `]` | Decrease / increase camera FOV |
+| `G` | Toggle developer coordinate grid |
+| `F3` or `` ` `` | Toggle diagnostics HUD |
+| `Esc` | Pause / close one menu layer / release pointer lock |
+| `I` | Inventory |
+| `L` | Quest journal |
+| `B` | Character screen |
+| `H` | Equipment |
+| `Y` | Regional map |
+
+## 🚀 Quick start
+
+### Requirements
+
+- **Node.js:** `v22.x` or newer
+- **npm:** `v10.x` or newer
+- A modern desktop browser with WebGL2 support
+- WebGPU-capable hardware/browser for the preferred rendering backend
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ar0x1/ar0xia.git
+cd ar0xia
+```
+
+### 2. Install dependencies
+
 ```bash
 npm install
 ```
 
-### Run Development Server
+### 3. Start the development server
+
 ```bash
 npm run dev
 ```
-Starts Vite bound to `0.0.0.0:5173` (configured for both local browser access and Arena.ai live preview hosts).
 
-### Type-Check, Test, Asset Generation & Production Build
+Vite starts on `0.0.0.0:5173` by default. Open the local address printed in your terminal. The server configuration also supports Arena.ai live-preview hosts.
+
+### 4. Run project checks
+
 ```bash
-# Strict TypeScript verification (zero emit)
+# Strict TypeScript verification
 npm run typecheck
 
-# Run automated unit & integration test suite (Vitest — 22 suites / 73 tests)
+# Automated unit and integration tests
 npm run test
 
-# Deterministically regenerate M2–M6 original .glb character & world assets
+# Deterministically regenerate original M2–M6 assets
 npm run generate:assets
 
-# Type-check + build production ES2022 bundle into dist/
+# Type-check and create the production bundle
 npm run build
 
-# Preview compiled production bundle on 0.0.0.0:4173
+# Preview the production bundle
 npm run preview
 ```
 
----
+## 🧬 Technology stack
 
-## Runtime Controls & Diagnostic Query Flags (M6)
+<div align="center">
 
-### Controls (Playable Third-Person Mode — Default)
-- **Click Viewport (or Left-Click Drag):** Orbit third-person camera (`Esc` releases pointer lock)
-- **Mouse Wheel:** Smooth spring-arm zoom in / out (`1.75 m – 9.50 m`)
-- **`W` `A` `S` `D` / Arrow Keys:** 8-way camera-relative character movement
-- **Hold `C`:** Crouch / crouch-walk (`1.6 m/s`); release to stand when headroom is clear.
-- **Hold `Left Alt` / `Z` (or press `Caps Lock` to toggle):** Leisure **Walk** gait (`2.4 m/s`)
-- **Hold `Left Shift`:** **Sprint** gait (`8.8 m/s`)
-- **`Space`:** **Jump** (with `120 ms` coyote time & jump buffer)
-- **`F`:** **Interact / Attune** nearby Resonance Steles, Shrines, Overlooks & Terminals (`7` across the basin)
-- **Left Mouse / `J`:** Buffered three-stage light combo (left click also requests pointer lock)
-- **`E` / `K`:** Heavy strike
-- **`Q` / `X`:** Directional dodge; two charges with chain recovery
-- **Short Right Click / Middle Click / `U`:** Toggle lock-on (unlocked right-drag orbits without toggling)
-- **`Tab` / `N`:** Switch target
-- **`R`:** Revive and respawn Wayfarer at the Ruin Training Courtyard pad
-- **`M`:** Toggle between **Playable Third-Person Camera** and **Free Diagnostic Camera** (`V` cycles `9` regional scenic vistas in Free Cam)
-- **`T`:** Cycle **Time-of-Day Lighting Moods** (*Morning* → *Midday* → *Golden Hour* → *Twilight*)
-- **`P`:** Cycle **Graphics Quality Presets** (`LOW → MEDIUM → HIGH → ULTRA`)
-- **`[` / `]`:** Decrease / increase camera vertical **FOV** (`38° – 85°`)
-- **`G`:** Toggle `576 m` (`64 m` chunk) developer coordinate grid & origin axes
-- **`F3` or `` ` ``:** Toggle Runtime, Region Zone/Chunk, Character & Physics Diagnostics HUD
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-0.187.0-black?style=flat-square&logo=threedotjs)
+![Vite](https://img.shields.io/badge/Vite-6.4.6-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Rapier](https://img.shields.io/badge/Rapier-3D%20SIMD-555555?style=flat-square)
+![Vitest](https://img.shields.io/badge/Vitest-5.1.2-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 
-### URL Query Overrides
-- `?camera=third-person|free-orbit` — Boot into Third-Person follow mode (default) or Free Diagnostic Camera
-- `?mood=morning|midday|golden-hour|twilight` — Boot into a specific lighting & atmospheric preset
-- `?preset=low|medium|high|ultra` — Boot into a specific graphics quality preset
-- `?fov=55` — Set initial camera vertical FOV (`38`–`85` degrees)
-- `?scene=environment|calibration` — Switch between the M2/M3 Anime Valley Scene (`environment`, default) and the preserved M1 Calibration Scene (`calibration`)
-- `?backend=auto|webgpu|webgl2` — Force WebGL2 fallback backend for parity testing
-- `?debug=0|1` — Hide or show the diagnostics overlay at startup
-- `?grid=0|1` — Hide or show the developer coordinate grid at startup
+</div>
 
----
+| Layer | Technology | Purpose |
+|---|---|---|
+| Language | TypeScript 5.9.3 | Strictly typed game systems |
+| Rendering | Three.js 0.187.0 | 3D scene and rendering pipeline |
+| Graphics backend | WebGPU + WebGL2 fallback | Modern rendering with compatibility fallback |
+| Shader pipeline | Three.js TSL | Procedural terrain, materials, water and atmosphere |
+| Physics | Rapier 3D SIMD 0.21.0 | Character movement, collision and combat queries |
+| Animation | glTF 2.0 + `AnimationMixer` | Skinned models and animation blending |
+| Asset pipeline | `GLTFLoader`, Meshopt, KTX2 | Model loading, decoding and texture transcoding |
+| Architecture | Custom ECS + EventBus | Modular simulation and typed communication |
+| Simulation | 60 Hz fixed-timestep loop | Consistent simulation updates |
+| Interface | DOM, CSS and TypeScript | HUD, menus, map and diagnostics |
+| Build | Vite 6.4.6 | Development server and production bundling |
+| Tests | Vitest 5.1.2 | Unit and integration verification |
+| Persistence | IndexedDB | Local world and gameplay save data |
 
-## Project Structure (M6)
+## 🏗️ Architecture
+
+AR0XIA uses a modular runtime to keep simulation, rendering and gameplay systems separated.
+
+- **Core runtime:** application lifecycle, fixed-step loop, ECS, EventBus and input management.
+- **Rendering:** renderer setup, TSL materials, lighting, atmosphere, terrain, water and vegetation.
+- **Character:** movement states, visual rig, animation controller, physics controller and third-person camera.
+- **Gameplay:** combat, health, targeting, enemy AI, quests, inventory, equipment and progression.
+- **World simulation:** regions, terrain cells, NPC routines, wildlife, weather, events and transitions.
+- **Assets:** reference-counted asset ownership, glTF loading, cloning and deterministic disposal.
+- **Persistence:** versioned local saves, migration and restoration.
+- **UI and diagnostics:** gameplay HUD, regional map, journal, settings and performance telemetry.
+
+### Repository structure
 
 ```text
 ar0xia/
 ├── docs/
-│   ├── M0-technical-research/                      # Approved M0 research & 20-system blueprint (Docs 01–08)
-│   └── architecture/
-│       ├── M1-runtime-architecture.md              # M1 core runtime design & module guide
-│       ├── M2-rendering-and-environment.md         # M2 TSL shaders, lighting, water, foliage & asset pipeline
-│       ├── M3-character-camera-and-physics.md      # M3 character controller, spring-arm camera, animation & Rapier physics
-│       └── M4-first-playable-region.md             # M4 Aurelia Resonance Basin (576m, 7 zones, flora, landmarks & audio prep)
+│   ├── architecture/          # System design and technical decisions
+│   ├── M0-technical-research/ # Original technical research
+│   ├── M6-verification/       # Living-world evidence
+│   ├── M7-verification/       # RPG verification
+│   ├── M9-verification/       # Connected-world verification
+│   └── *-completion-report.md
 ├── public/
 │   └── assets/
-│       ├── models/ancient-waystone-arch.glb        # Original M2 binary glTF 2.0 sanctuary arch asset
-│       ├── models/ar0xia-wayfarer-prototype.glb    # Original M3 rigged 20-bone anime humanoid + 7 clips
-│       ├── models/helios-aether-spire.glb          # Original M4 futuristic harmonic stabilizer spire .glb
-│       ├── models/windchime-cottage.glb            # Original M4 anime riverside village cottage .glb
-│       └── transcoders/basis/                      # Basis Universal KTX2 JS/WASM GPU texture transcoders
-├── scripts/
-│   ├── generate-m2-assets.mjs                      # Deterministic M2 sanctuary .glb & Basis transcoder setup
-│   ├── generate-m3-character.mjs                   # Deterministic M3 rigged anime Wayfarer .glb generator
-│   └── generate-m4-world-assets.mjs                # Deterministic M4 Helios Spire & Windchime Cottage .glb generator
+│       ├── models/            # Original generated glTF models
+│       └── transcoders/       # KTX2 / Basis support files
+├── scripts/                  # Asset generation and QA tools
 ├── src/
-│   ├── main.ts                                     # Browser bootstrap, HMR & unload cleanup
-│   ├── config/EngineConfig.ts                      # Presets, moods, camera modes, sensitivity & URL parser
-│   ├── core/                                       # EngineApp, EventBus, FixedStepLoop, ECS, configurable Input
-│   ├── physics/                                    # CollisionGroups & Rapier SIMD PhysicsWorld + KCC wrapper
-│   ├── animation/                                  # Reusable CharacterAnimationController (AnimationMixer)
-│   ├── character/                                  # States, ECS Components, VisualRig, Controller & ThirdPersonCamera
-│   ├── gameplay/combat/                            # Weapon data, health, hit windows, targeting, player combat
-│   ├── ai/enemy/                                   # Rigged constructs, nine-state AI, regional spawns
-│   ├── vfx/                                        # Pooled combat slash, ring & impact effects
-│   ├── audio/                                      # Gesture-unlocked procedural combat SFX
-│   ├── ui/CombatHud.ts                             # Player/enemy HP, poise, dodge, lock-on & damage pools
-│   ├── world/living/                               # Clock, weather, NPC/wildlife, streaming, events & coordinator
-│   ├── persistence/                                # Versioned IndexedDB current/backup checkpoints
-│   ├── world/                                      # M4 RegionConfig, RegionFlora, RegionLandmarks, Exploration & AudioPrep
-│   ├── assets/                                     # AssetManager & EnvironmentAssetPipeline (+ SkinnedMesh clone)
-│   ├── rendering/                                  # Renderer, Lighting, TSL Materials, Water/Waterfall, Foliage & Environment
-│   ├── ui/UIShell.ts                               # Boot bar, Zone Banner, [F] Prompt, Lore Toast & Controls Toolbar
-│   ├── debug/PerfDebugOverlay.ts                   # 4 Hz HUD (FPS, Draws, Zone/Chunk, Char State/Speed, Rapier ms)
-│   └── styles/main.css                             # Safe-area responsive viewport & HUD styling
-├── tests/                                          # 21 Vitest unit & integration test suites (58 tests)
+│   ├── core/
+│   ├── rendering/
+│   ├── character/
+│   ├── animation/
+│   ├── physics/
+│   ├── gameplay/
+│   ├── ai/
+│   ├── world/
+│   ├── assets/
+│   ├── persistence/
+│   ├── audio/
+│   ├── ui/
+│   └── debug/
+├── tests/
 ├── index.html
 ├── CHANGELOG.md
 ├── package.json
@@ -220,56 +297,98 @@ ar0xia/
 └── vite.config.ts
 ```
 
+This is a high-level guide; individual modules and documentation may evolve during development.
+
+## 🗺️ Development milestones
+
+| Milestone | Focus | Recorded status |
+|---|---|---|
+| **M0** | Technical research and architecture | Completed |
+| **M1** | Project foundation and core runtime | Completed |
+| **M2** | Advanced rendering and environment pipeline | Completed |
+| **M3** | Playable character, camera and movement | Completed |
+| **M4** | Aurelia Resonance Basin | Completed |
+| **M5** | Combat engine and enemy AI | Completed |
+| **M6** | Living world simulation | Implemented and verified; production limitations remain |
+| **M7** | Quests, story, inventory and progression | Implemented and verified |
+| **M8** | Performance optimization and visual polish | Implemented and tested; measured limitations remain |
+| **M9** | Connected world expansion | Playable prototype content implemented and tested |
+
+Development continues beyond these milestones. They document delivered foundations and are not a declaration that the game is finished or that future development has a fixed end date.
+
+## 📚 Documentation
+
+| Resource | What it covers |
+|---|---|
+| [M9 Completion Report](docs/M9-completion-report.md) | Connected-region implementation and verification summary |
+| [M9 World Content Catalogue](docs/M9-world-content-catalogue.md) | Locations, content, coordinates and asset provenance |
+| [M9 Performance & QA](docs/M9-performance-and-QA.md) | Profiling, measurements and QA evidence |
+| [M9 Verification](docs/M9-verification/README.md) | Browser checks and verification evidence index |
+| [Known Issues](docs/known-issues.md) | Current limitations and production gates |
+| [M8 Completion Report](docs/M8-completion-report.md) | Optimization and polish work |
+| [M7 Completion Report](docs/M7-completion-report.md) | RPG systems and opening story |
+| [M7 Verification](docs/M7-verification/README.md) | RPG tests and reproduction details |
+| [Architecture documents](docs/architecture/) | Runtime and system design |
+| [Development changelog](CHANGELOG.md) | Chronological project history |
+
+## 🧪 Verification and current limitations
+
+The historical M9 delivery records strict TypeScript verification, **24 test suites / 93 tests**, a production build, and browser-based checks covering quests, combat, encounters, boss defeat, map behaviour, historical save compatibility, region boundary traversal and repeated unload/re-entry cycles.
+
+AR0XIA is still an actively developing prototype. The following limitations are important:
+
+- The expanded territories are playable prototypes, not final production-complete environments.
+- Some architecture, flora, civilian and enemy assets use replaceable prototype models and shared animation sources.
+- Streaming has measured frame-time spikes; a worker-based terrain pipeline and advanced distant-world LOD are not complete.
+- The original basin shell remains resident. The current system should not be described as fully streamed infinite terrain.
+- Hardware WebGPU performance, broad browser coverage, real-device mobile performance, thermal behaviour and long-duration soak testing are not certified.
+- PC keyboard and mouse are the primary input target. Mobile preparation does not mean a native mobile build or finished touch-control experience.
+- Procedural audio is not a claim of final recorded soundtrack, ambience or voice acting.
+
+For precise details, see [Known Issues](docs/known-issues.md) and the [M9 Performance & QA report](docs/M9-performance-and-QA.md).
+
+## 🔭 What comes next
+
+AR0XIA is intended to remain in long-term active development. The direction is to keep improving the experience as the project evolves:
+
+- Improve frame-time consistency and regional streaming.
+- Refine world art, character models, animation and environmental detail.
+- Deepen combat readability, enemy variety and encounter design.
+- Make settlements, NPC routines and regional stories richer.
+- Improve traversal, exploration rewards and environmental interactions.
+- Continue expanding and refining the world without sacrificing performance or cohesion.
+
+The order and scope of future work can change as the game is tested and developed.
+
+## 🤝 Feedback and contributions
+
+Found a bug or have a focused technical suggestion?
+
+1. Check the [known issues](docs/known-issues.md).
+2. Search the existing [GitHub issues](https://github.com/ar0x1/ar0xia/issues).
+3. Open an issue with reproduction steps, browser details and relevant logs or screenshots.
+
+Please distinguish observed behaviour from assumptions so problems can be reproduced accurately.
+
+## 📄 Credits and licensing
+
+Project-authored gameplay, world content and generated prototype assets are developed for AR0XIA. Third-party libraries and tools retain their own licenses and notices. Review the relevant dependency licenses before redistributing builds or assets.
+
+User-selected character, sword and scenery model redistribution rights are not independently verified; confirm before public/commercial distribution. CC0 applies to the separately sourced Quaternius animations and Kenney icons, not automatically to the models. Local fonts/icons retain their licenses and provenance in `public/assets/ui/`. See the linked import reports for exact sources and limitations.
+
 ---
 
-## Documentation Links
+<div align="center">
 
-- [M6 Living World Completion Report](docs/M6-completion-report.md)
-- [M6 Living World Architecture](docs/architecture/M6-living-world.md)
-- [M6 Actual Verification, Screenshots & Measurements](docs/M6-verification/README.md)
+<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:6755A8,50:C4B4FF,100:6755A8" width="76%" alt="" />
 
-- [M5 Combat & Enemy AI Architecture / Verification](docs/architecture/M5-combat-and-enemy-ai.md)
-- [M5 Completion Report](docs/M5-completion-report.md)
+**AR0XIA — built by `ar0x1`**
 
-- [M4 First Playable Open-World Region Architecture](docs/architecture/M4-first-playable-region.md)
-- [M3 Character, Third-Person Camera & Physics Architecture](docs/architecture/M3-character-camera-and-physics.md)
-- [M2 Rendering & Environment Architecture](docs/architecture/M2-rendering-and-environment.md)
-- [M1 Runtime Architecture](docs/architecture/M1-runtime-architecture.md)
-- [M0 Technical Research Index](docs/M0-technical-research/index.md)
-- [Development Changelog](CHANGELOG.md)
+*An open world is never built in a single milestone.*
 
-## M5 Quick Combat Check
+[![GitHub](https://img.shields.io/badge/Follow%20the%20development-ar0x1-17152B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ar0x1)
+[![Repository](https://img.shields.io/badge/Explore-AR0XIA-55428A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ar0x1/ar0xia)
 
-Run `npm run dev` and use the live preview. Walk northeast from the starting courtyard to
-**Sunbreeze Proving Ring** (center `x=44, z=-16.5`, radius `15.5m`); three constructs patrol
-the clearing. Two more guard the Astral Citadel causeway and Helios ramp. In diagnostic
-camera mode, press `V` to cycle to the named ring vista, then return to playable mode
-(the diagnostic camera does not teleport the player).
+<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=130&color=0:55428A,55:19172F,100:070910" width="100%" alt="AR0XIA animated footer" />
 
-Check light combo buffering, heavy stagger, directional dodge against the readable enemy
-windup, target switching and defeat/revive. Combat HUD appears in playable environment
-mode. The original M5 weapon, humanoid and enemy fixtures are generated **prototype** assets; the current playable avatar/weapon use the separately credited user-selected Anime Girl Kawaii and Dark Night Samurai imports.
-combat SFX are procedural WebAudio, not recorded foley. Automated verification covers
-logic, real GLB parsing, physics and tracked-asset teardown, **not browser visual/audio
-quality, GPU timings or mobile combat controls**.
-
-
-## M6 — Explore the Living Basin
-
-- Find **Elio** near the starting courtyard, or travel to **Windchime Hamlet** (`76,104` X/Z) to meet five residents. Approach and press **F** to greet; this is readiness/greeting interaction, not a full dialogue or quest system.
-- Watch **eight Moonharts** in the western meadow (`-25,53`) gather along the dry riverbank in the morning. **Ten Skyfinches** range around `(33,23)` and flee nearby disturbances.
-- A default day lasts **24 minutes**. Weather holds for minutes and blends gradually across clear, cloudy, rain, heavy rain and fog. Existing **T** lighting presets now select clock hours; the toolbar shows live time/weather.
-- World state checkpoints to **IndexedDB** every 30 simulation seconds and at selected lifecycle/state changes. Reload restores time/weather/routines/wildlife/events; player/combat saves are outside M6.
-- In **development builds only**, expand **Living World · DEV** to set hour, speed and weather, checkpoint, or visit the hamlet. F3 includes living-world diagnostics.
-- Living actors use **65m full / 135m simplified / distant inactive** simulation (with hysteresis), **155m visual preparation / 185m release + 12s grace**, and shared ref-counted GLBs. **M4 terrain/static world stays resident**; this is not completed massive-world terrain streaming.
-- World/enemy models are generated prototypes; the playable Kawaii/sword imports have separate provenance and distribution-rights gates (see the latest import reports). Ambient audio is functional, bounded **procedural WebAudio**, not final recorded natural ambience. WebGL2 rendering was inspected with software Chromium; WebGPU/hardware GPU performance and subjective audio quality still need device review.
-
-![Moonharts gathering at Mirrorpool](docs/M6-verification/06-moonhart-habitat.png)
-
-### Imported biome scenery and crouching
-
-The selected `tree.fbx` replaces the old decorative trees, flower/shrub layers and scattered boulders in Aurelia and streamed regions. See [source, controls, architecture and verification](docs/scenery-crouch-verification/README.md). Imported asset distribution rights remain unverified.
-
-### Rendering-cost correction and Dark Night Samurai
-
-Gameplay now equips the textured **Dark Night Samurai** sword. Scenery uses an embedded bark/foliage detail atlas, offline simplified meshes and camera-distance LOD/instance compaction. The measured Low render fixture dropped from 5.17M to 166k submitted triangles; this is not a target-hardware FPS guarantee. See [source, before/after counters and verification](docs/rendering-optimization-verification/README.md).
+</div>
