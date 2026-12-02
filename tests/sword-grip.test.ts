@@ -26,7 +26,7 @@ function fixture() {
   return { hand, bones: bones.slice(1), grip, left };
 }
 
-describe("Sasha sword finger grip", () => {
+describe("Normalized sword finger grip", () => {
   it("distributes flexion toward the palm, opposes the thumb, and never moves the wrist or left fingers", () => {
     const f = fixture();
     for (let i = 0; i < 60; i++) {

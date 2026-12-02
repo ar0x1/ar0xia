@@ -1,4 +1,4 @@
-/** Real Sasha pose regression: player forward is +Z, not camera-forward -Z. */
+/** Real humanoid pose regression: player forward is +Z, not camera-forward -Z. */
 const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict"),

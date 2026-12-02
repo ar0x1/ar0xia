@@ -29,15 +29,13 @@ Journeys now start at full level/equipment-adjusted health. Rain is removed (old
 
 Flowers now use the same root-anchored distance fading and have visible stems. The quest HUD is a compact two-line tracker; click it or press **L** for full quest details. [Flower/tracker evidence](docs/flowers-tracker-verification/README.md): **212 tests** and focused rendering/HUD interaction checks pass.
 
-The playable avatar now uses **Sasha**, with all three user-uploaded textures, a repaired/normalized skeleton, smooth animation blending and retargeted **Quaternius CC0** movement/combat clips. The katana follows the new hand rig. **222 tests**, production build and real browser texture/movement/attack checks pass. [Source, screenshots, reproduction and rights limitations](docs/sasha-verification/README.md).
-
-The playable sword now uses the user-supplied **Azure Dragon Katana** GLB with its original blue/silver materials and an adjusted right-hand grip. Combat balance and saved item IDs are unchanged. [Source, verification and screenshots](docs/katana-verification/README.md): **216 tests** and real keyboard light/heavy attack checks pass.
+The playable avatar now uses the user-selected **Anime Girl Kawaii** GLB with its embedded Body/Hair/Clothes textures, preserved facial morph targets, normalized skinning and retargeted **Quaternius CC0** movement/combat animations. Sasha's runtime/source models and uploaded textures have been removed. The **Dark Night Samurai** sword is fitted to the new right-hand rig; combat, physics and saved item IDs are unchanged. [Source, verification, reproduction and rights limitations](docs/kawaii-verification/README.md).
 
 ## Waterline Archive — Main Menu, Pause & Settings
 
 After loading, the game opens directly at the live-world **main menu**, with no press-any-key screen. Continue/New Journey, current/backup saves, a six-tab Settings page, discovery/defeat Codex and credits share an original gold/nacre interface. **Esc** opens the compact pause hub; existing RPG panels and canonical gameplay keys remain intact. Menus freeze gameplay ticks while rendering continues; the world clock runs only in the Title-origin flow, not Pause.
 
-Real preferences use a migrated/versioned IndexedDB store. Graphics changes preview with ten-second rollback; checkpoint export/import, thumbnails, backup load, keep-backup New Journey and typed journey reset are functional. **Prototype/limits:** no soundtrack or gallery artwork/residents-met history is invented; vista transitions are single-camera fade-through; hardware frame cost, full accessibility and physical controller certification remain open.
+Real preferences use a migrated/versioned IndexedDB store. Graphics changes preview with ten-second rollback; checkpoint export/import, thumbnails, backup load, keep-backup New Journey and typed journey reset are functional. **Prototype/limits:** no soundtrack or gallery artwork/residents-met history is invented; the live-world background uses a continuous scenic camera with no image transitions; hardware frame cost, full accessibility and physical controller certification remain open.
 
 [Completion report and screenshots](docs/menu-completion-report.md) · [Architecture](docs/architecture/menu-and-settings.md) · [Browser evidence/reproduction](docs/menu-verification/README.md) · [Every changed file](docs/menu-changed-files.md)
 
@@ -250,7 +248,7 @@ camera mode, press `V` to cycle to the named ring vista, then return to playable
 
 Check light combo buffering, heavy stagger, directional dodge against the readable enemy
 windup, target switching and defeat/revive. Combat HUD appears in playable environment
-mode. The original M5 weapon, humanoid and enemy fixtures are generated **prototype** assets; the current playable avatar/weapon use the separately credited user-supplied Sasha and Azure Dragon Katana imports.
+mode. The original M5 weapon, humanoid and enemy fixtures are generated **prototype** assets; the current playable avatar/weapon use the separately credited user-selected Anime Girl Kawaii and Dark Night Samurai imports.
 combat SFX are procedural WebAudio, not recorded foley. Automated verification covers
 logic, real GLB parsing, physics and tracked-asset teardown, **not browser visual/audio
 quality, GPU timings or mobile combat controls**.
@@ -264,7 +262,7 @@ quality, GPU timings or mobile combat controls**.
 - World state checkpoints to **IndexedDB** every 30 simulation seconds and at selected lifecycle/state changes. Reload restores time/weather/routines/wildlife/events; player/combat saves are outside M6.
 - In **development builds only**, expand **Living World · DEV** to set hour, speed and weather, checkpoint, or visit the hamlet. F3 includes living-world diagnostics.
 - Living actors use **65m full / 135m simplified / distant inactive** simulation (with hysteresis), **155m visual preparation / 185m release + 12s grace**, and shared ref-counted GLBs. **M4 terrain/static world stays resident**; this is not completed massive-world terrain streaming.
-- World/enemy models are generated prototypes; the playable Sasha/katana imports have separate provenance and distribution-rights gates (see the latest import reports). Ambient audio is functional, bounded **procedural WebAudio**, not final recorded natural ambience. WebGL2 rendering was inspected with software Chromium; WebGPU/hardware GPU performance and subjective audio quality still need device review.
+- World/enemy models are generated prototypes; the playable Kawaii/sword imports have separate provenance and distribution-rights gates (see the latest import reports). Ambient audio is functional, bounded **procedural WebAudio**, not final recorded natural ambience. WebGL2 rendering was inspected with software Chromium; WebGPU/hardware GPU performance and subjective audio quality still need device review.
 
 ![Moonharts gathering at Mirrorpool](docs/M6-verification/06-moonhart-habitat.png)
 

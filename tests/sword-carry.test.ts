@@ -111,7 +111,7 @@ describe("Equipped sword carry pose", () => {
         f.grip.matrixWorld,
       );
       expect(direction.z).toBeGreaterThan(0.99);
-      // Straight synthetic bind: within seven degrees. Real Sasha uses
+      // Straight synthetic bind: within seven degrees. The previous rig used
       // its authored bind and is checked below .08 in the browser.
       expect(Math.abs(direction.y)).toBeLessThan(0.12);
       expect(f.fit.appliedForearmRollRad).toBe(0);

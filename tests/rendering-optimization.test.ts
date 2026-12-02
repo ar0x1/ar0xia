@@ -85,7 +85,7 @@ describe("Textured sword and scenery rendering budgets", () => {
     expect(
       new T.Vector3(0, 1, 0).transformDirection(model.matrix).z,
     ).toBeCloseTo(1);
-    // Real Sasha HandR transform, not an identity bone: model-only axis
+    // Legacy normalized HandR socket fixture, not an identity bone: model-only axis
     // checks previously missed a blade passing through the palm normal.
     hand.position.set(0, 0.105, -0.03);
     hand.rotation.set(-0.18, 0, 0);

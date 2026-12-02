@@ -35,7 +35,7 @@ fs.mkdirSync(out, { recursive: true });
       if (m.type() === "error") r.errors.push(m.text());
     });
     page.on("response", (response) => {
-      if (/(scenery-kit|sasha)\.glb/.test(response.url()))
+      if (/(scenery-kit|kawaii)\.glb/.test(response.url()))
         r.requests.push({ url: response.url(), status: response.status() });
     });
     await page.goto(
@@ -137,7 +137,7 @@ fs.mkdirSync(out, { recursive: true });
     assert.equal(r.scenery.rootErrors, 0);
     assert(r.scenery.ford);
     await teleport(-24, 52, true);
-    await capture("02-sasha-standing.png");
+    await capture("02-kawaii-standing.png");
     await page.keyboard.down("c");
     await step(18);
     r.crouch = await page.evaluate(() => {
@@ -157,7 +157,7 @@ fs.mkdirSync(out, { recursive: true });
     assert.equal(r.crouch.crouched, true);
     assert.equal(r.crouch.walkToggle, false);
     assert(Math.abs(r.crouch.height - 1.2) < 0.001);
-    await capture("03-sasha-crouching.png");
+    await capture("03-kawaii-crouching.png");
     await page.keyboard.down("w");
     await page.keyboard.down("Shift");
     await step(25);

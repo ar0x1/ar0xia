@@ -1,3 +1,5 @@
+> Historical evidence only. Sasha and its runtime/source files and textures were removed at the user’s request. The current avatar and reproduction steps are documented in [Kawaii verification](../kawaii-verification/README.md).
+
 # Sasha playable character — import and verification
 
 ## Shipped

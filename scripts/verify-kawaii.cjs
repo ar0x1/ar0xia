@@ -1,4 +1,4 @@
-/* Real textured Sasha rendering, input locomotion, combat and teardown checks. */
+/* Real textured Kawaii rendering, input locomotion, combat and teardown checks. */
 const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
@@ -9,7 +9,7 @@ const tools = createRequire(
     "package.json",
   ),
 );
-const out = process.env.SASHA_VERIFICATION_DIR || "docs/sasha-verification";
+const out = process.env.KAWAII_VERIFICATION_DIR || "docs/kawaii-verification";
 fs.mkdirSync(out, { recursive: true });
 (async () => {
   let browser;
@@ -35,11 +35,11 @@ fs.mkdirSync(out, { recursive: true });
       if (m.type() === "error") r.errors.push(m.text());
     });
     page.on("response", (response) => {
-      if (/(azure-dragon-katana|sasha)\.glb/.test(response.url()))
+      if (/(dark-night-samurai|kawaii)\.glb/.test(response.url()))
         r.requests.push({ url: response.url(), status: response.status() });
     });
     await page.goto(
-      process.env.SASHA_URL ||
+      process.env.KAWAII_URL ||
         "http://127.0.0.1:4173/?backend=webgl2&preset=low&debug=0",
       { timeout: 90000 },
     );
@@ -57,7 +57,7 @@ fs.mkdirSync(out, { recursive: true });
       let meshes = 0;
       const maps = {};
       rig.modelContainer.traverse((n) => {
-        if (n.isSkinnedMesh && n.name.startsWith("Sasha_")) {
+        if (n.isSkinnedMesh && n.name.startsWith("Kawaii_")) {
           meshes++;
           for (const m of [n.material].flat())
             if (m.map) {
@@ -86,15 +86,19 @@ fs.mkdirSync(out, { recursive: true });
         maps,
         clips: rig.animationController.getResolvedClipMap(),
         gaitSpeeds:
-          rig.modelContainer.getObjectByName("Sasha").userData
+          rig.modelContainer.getObjectByName("Kawaii").userData
             .locomotionReferenceMps,
       };
     });
+    console.log("Loaded", JSON.stringify(r.character));
     assert.equal(r.character.fallback, false);
-    assert.equal(r.character.meshes, 4);
-    assert.equal(r.character.bones, 140);
-    for (const name of ["Body", "Face", "Jacket"]) {
-      assert.equal(r.character.maps[name].width, 2048);
+    assert.equal(r.character.meshes, 6);
+    assert.equal(r.character.bones, 116);
+    for (const name of ["Body", "Hair", "Clothes"]) {
+      assert(
+        r.character.maps[name].width > 0 &&
+          r.character.maps[name].width <= 2048,
+      );
       assert(r.character.maps[name].uniqueSampleColors > 50);
     }
     assert(
@@ -137,11 +141,11 @@ fs.mkdirSync(out, { recursive: true });
       };
     });
     assert.equal(r.visual.socket, "HandR");
-    assert.equal(r.visual.model, "EquippedWeapon_wpn:azure-dragon-katana");
-    assert.equal(r.visual.meshes, 147);
-    assert.equal(r.visual.materials.length, 11);
+    assert.equal(r.visual.model, "EquippedWeapon_wpn:dark-night-samurai");
+    assert.equal(r.visual.meshes, 5);
+    assert.equal(r.visual.materials.length, 5);
     assert.equal(r.visual.fallback, false);
-    assert.equal(r.visual.weaponName, "Azure Dragon Katana");
+    assert.equal(r.visual.weaponName, "Dark Night Samurai");
     assert(r.requests.some((x) => x.status === 200));
     await page.waitForFunction(
       () =>
@@ -157,10 +161,10 @@ fs.mkdirSync(out, { recursive: true });
           hp.getBoundingClientRect().left - name.getBoundingClientRect().right,
       };
     });
-    assert.equal(r.hud.label, "Azure Dragon Katana");
+    assert.equal(r.hud.label, "Dark Night Samurai");
     assert(r.hud.gap >= 0);
     await page.screenshot({
-      path: path.join(out, "01-sasha-equipped.png"),
+      path: path.join(out, "01-kawaii-equipped.png"),
       animations: "disabled",
       timeout: 90000,
     });
@@ -178,18 +182,105 @@ fs.mkdirSync(out, { recursive: true });
         if (e.faction === "player") window._katanaAttacks.push(e.moveId);
       });
     });
+    // Paused deterministic pose fixtures; hide DOM HUD only for anatomy review.
+    const hud = await page.addStyleTag({
+      content:
+        "body > :not(canvas):not(script):not(style) { visibility: hidden !important; } canvas { visibility:visible !important; }",
+    });
+    for (const [state, speed] of [
+      ["idle", 0],
+      ["walk", 2.4],
+      ["run", 5.8],
+      ["sprint", 8.8],
+      ["crouch-idle", 0],
+      ["crouch-walk", 1.6],
+    ]) {
+      await page.evaluate(
+        ({ state, speed }) => {
+          const a = window.__AR0XIA_RUNTIME__.app,
+            r = a.characterVisualRig,
+            tf = a.characterController.getTransformSnapshot();
+          for (let i = 0; i < 60; i++)
+            r.syncTransformAndAnimation(
+              tf.currX,
+              tf.currY,
+              tf.currZ,
+              0,
+              state,
+              speed,
+              true,
+              1 / 60,
+            );
+          r.rootGroup.updateMatrixWorld(true);
+          const c = a.rendererService.camera;
+          c.position.set(tf.currX + 0.8, tf.currY + 1.0, tf.currZ + 3.0);
+          c.lookAt(tf.currX, tf.currY + 0.85, tf.currZ);
+        },
+        { state, speed },
+      );
+      await page.screenshot({
+        path: path.join(out, `pose-${state}.png`),
+        timeout: 120000,
+      });
+    }
     await page.evaluate(() => {
       const a = window.__AR0XIA_RUNTIME__.app,
-        g = a.characterVisualRig.rootGroup,
-        c = a.rendererService.camera;
-      c.position.copy(g.localToWorld(g.position.clone().set(0.35, 1.5, 1.25)));
-      c.lookAt(g.position.clone().add(g.position.clone().set(0, 1.3, 0)));
+        r = a.characterVisualRig,
+        tf = a.characterController.getTransformSnapshot();
+      for (let i = 0; i < 60; i++)
+        r.syncTransformAndAnimation(
+          tf.currX,
+          tf.currY,
+          tf.currZ,
+          0,
+          "idle",
+          0,
+          true,
+          1 / 60,
+        );
+      const c = a.rendererService.camera,
+        head = r
+          .findBoneByName("J_Bip_C_Head")
+          .getWorldPosition(c.position.clone());
+      c.position.copy(head).add(c.position.clone().set(0.25, 0.05, 0.75));
+      c.lookAt(head);
     });
     await page.screenshot({
-      path: path.join(out, "06-sasha-face-detail.png"),
-      animations: "disabled",
-      timeout: 90000,
+      path: path.join(out, "06-kawaii-face-detail.png"),
+      timeout: 120000,
     });
+    await page.evaluate(() => {
+      const a = window.__AR0XIA_RUNTIME__.app,
+        r = a.characterVisualRig,
+        c = a.rendererService.camera,
+        hand = r.findBoneByName("J_Bip_R_Hand"),
+        p = hand.getWorldPosition(c.position.clone()),
+        view = hand.localToWorld(c.position.clone().set(0.3, 0.14, -0.34));
+      c.position.copy(view);
+      c.lookAt(p);
+    });
+    await page.screenshot({
+      path: path.join(out, "07-kawaii-grip-detail.png"),
+      timeout: 120000,
+    });
+    r.grip = await page.evaluate(() => {
+      const a = window.__AR0XIA_RUNTIME__.app,
+        r = a.characterVisualRig,
+        h = r.findBoneByName("J_Bip_R_Hand"),
+        v = a.rendererService.camera.position.clone();
+      const point = (o) =>
+        h.worldToLocal(o.getWorldPosition(v.clone())).toArray();
+      return {
+        hilt: point(a.weaponAttachment.socketGroup),
+        fingers: Object.fromEntries(
+          ["Index", "Middle", "Ring", "Little", "Thumb"].map((f) => [
+            f,
+            [1, 2, 3].map((i) => point(r.findBoneByName(`J_Bip_R_${f}${i}`))),
+          ]),
+        ),
+      };
+    });
+    await hud.evaluate((e) => e.remove());
     const step = async (n) =>
       page.evaluate((n) => {
         const a = window.__AR0XIA_RUNTIME__.app;
@@ -209,7 +300,7 @@ fs.mkdirSync(out, { recursive: true });
       c.lookAt(g.position.clone().add(g.position.clone().set(0, 0.95, 0)));
     });
     await page.screenshot({
-      path: path.join(out, "03-sasha-textures.png"),
+      path: path.join(out, "03-kawaii-textures.png"),
       animations: "disabled",
       timeout: 90000,
     });
@@ -217,7 +308,7 @@ fs.mkdirSync(out, { recursive: true });
     await step(14);
     await page.keyboard.up("j");
     await page.screenshot({
-      path: path.join(out, "02-sasha-light-attack.png"),
+      path: path.join(out, "02-kawaii-light-attack.png"),
       animations: "disabled",
       timeout: 90000,
     });
@@ -280,7 +371,7 @@ fs.mkdirSync(out, { recursive: true });
     r.movement.push(await record("sprint"));
     await recenter();
     await page.screenshot({
-      path: path.join(out, "04-sasha-sprint.png"),
+      path: path.join(out, "04-kawaii-sprint.png"),
       animations: "disabled",
       timeout: 90000,
     });
@@ -292,7 +383,7 @@ fs.mkdirSync(out, { recursive: true });
     await page.keyboard.up("w");
     await recenter();
     await page.screenshot({
-      path: path.join(out, "05-sasha-jump.png"),
+      path: path.join(out, "05-kawaii-jump.png"),
       animations: "disabled",
       timeout: 90000,
     });
@@ -324,10 +415,15 @@ fs.mkdirSync(out, { recursive: true });
         anim = rig.animationController,
         result = [];
       const root = rig.modelContainer.children[0],
-        mesh = root.getObjectByName("Sasha_Body"),
-        v = mesh.position.clone();
+        meshes = [];
+      root.traverse((n) => {
+        if (n.isSkinnedMesh) meshes.push(n);
+      });
+      const v = root.position.clone();
       for (const name of [
         "Idle",
+        "CrouchIdle",
+        "CrouchWalk",
         "Walk",
         "Run",
         "Sprint",
@@ -341,6 +437,9 @@ fs.mkdirSync(out, { recursive: true });
         "HeavyAttack",
         "HitReact",
         "Defeat",
+        "Interact",
+        "Skill",
+        "Swim",
       ]) {
         anim.mixer.stopAllAction();
         const action = anim.mixer._actions.find(
@@ -354,16 +453,18 @@ fs.mkdirSync(out, { recursive: true });
           action.time = (action.getClip().duration * f) / 12;
           anim.mixer.update(0);
           root.updateMatrixWorld(true);
-          mesh.skeleton.update();
-          for (
-            let i = 0;
-            i < mesh.geometry.attributes.position.count;
-            i += 24
-          ) {
-            mesh.getVertexPosition(i, v);
-            if (!Number.isFinite(v.lengthSq())) nonfinite++;
-            lo = Math.min(lo, v.y);
-            hi = Math.max(hi, v.y);
+          for (const mesh of meshes) {
+            mesh.skeleton.update();
+            for (
+              let i = 0;
+              i < mesh.geometry.attributes.position.count;
+              i += 24
+            ) {
+              mesh.getVertexPosition(i, v);
+              if (!Number.isFinite(v.lengthSq())) nonfinite++;
+              lo = Math.min(lo, v.y);
+              hi = Math.max(hi, v.y);
+            }
           }
         }
         result.push({ name, minY: lo, maxY: hi, nonfinite });
@@ -378,11 +479,14 @@ fs.mkdirSync(out, { recursive: true });
         (p) =>
           p.nonfinite === 0 &&
           p.maxY < 3.5 &&
-          p.minY > (["JumpStart", "Airborne"].includes(p.name) ? -0.15 : -0.08),
+          p.minY >
+            (["JumpStart", "Airborne", "Swim"].includes(p.name)
+              ? -0.15
+              : -0.08),
       ),
     );
     r.checks.push(
-      "All three embedded textures decoded with nonblank sampled color pixels; 4 character surfaces / 140 bones",
+      "All three embedded textures decoded with nonblank sampled color pixels; 6 character surfaces / 116 bones",
       "Real keyboard walk/run/sprint/jump/dodge and light/heavy attacks select the imported animation clips",
       "Completed attacks fade to zero weight and return to Idle; all sampled skinned poses remain finite",
     );
@@ -405,7 +509,7 @@ fs.mkdirSync(out, { recursive: true });
     assert.equal(r.visibility.parent, "HandR");
     r.checks.push(
       "Vendored GLB loads locally with HTTP 200; no procedural fallback",
-      "Katana mounted to HandR with all 147 source meshes and 11 original PBR materials",
+      "Katana mounted to HandR with 5 source-material surfaces and 5 original PBR materials",
       "Real J/K keyboard light/heavy attacks use the unchanged sword move IDs",
       "Unequip/re-equip preserves the katana attachment and updates visibility",
     );

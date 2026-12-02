@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import * as T from "three/webgpu";
 import { CharacterVisualRig } from "../src/character/CharacterVisualRig";
@@ -8,16 +8,30 @@ import { AssetManager } from "../src/assets/AssetManager";
 import { EnvironmentAssetPipeline } from "../src/assets/EnvironmentAssetPipeline";
 import { MaterialLibrary } from "../src/rendering/MaterialLibrary";
 
-const bytes = () => readFileSync("public/assets/models/sasha.glb");
+const bytes = () => readFileSync("public/assets/models/kawaii.glb");
 const json = () => {
   const b = bytes();
   return JSON.parse(b.toString("utf8", 20, 20 + b.readUInt32LE(12)));
 };
 
-describe("Sasha textured animated character import", () => {
+describe("Kawaii textured animated character import", () => {
   afterEach(() => vi.unstubAllGlobals());
   it("ships self-contained textures, canonical skinning and all game animation aliases", () => {
     const j = json();
+    for (const file of [
+      "assets/source/sasha",
+      "public/assets/models/sasha.glb",
+      "public/assets/models/sasha.source.json",
+    ])
+      expect(existsSync(file)).toBe(false);
+    expect(
+      j.nodes.some((n: { name?: string }) => n.name?.startsWith("Plane")),
+    ).toBe(false);
+    expect(
+      j.meshes.some((m: { primitives: { targets?: unknown[] }[] }) =>
+        m.primitives.some((p) => p.targets && p.targets.length >= 12),
+      ),
+    ).toBe(true);
     expect(j.buffers.every((b: { uri?: string }) => !b.uri)).toBe(true);
     expect(j.images).toHaveLength(3);
     expect(
@@ -26,9 +40,9 @@ describe("Sasha textured animated character import", () => {
           i.bufferView !== undefined && !i.uri,
       ),
     ).toBe(true);
-    expect(j.meshes).toHaveLength(4);
+    expect(j.meshes).toHaveLength(6);
     expect(
-      j.skins.every((s: { joints: number[] }) => s.joints.length === 140),
+      j.skins.every((s: { joints: number[] }) => s.joints.length === 116),
     ).toBe(true);
     for (const n of ["HandR", "J_Bip_C_Hips", "J_Bip_R_Hand"])
       expect(
@@ -60,10 +74,10 @@ describe("Sasha textured animated character import", () => {
       (m: { name: string }) => m.name !== "Outline",
     )) {
       expect(m.pbrMetallicRoughness.baseColorTexture).toBeDefined();
-      expect(m.alphaMode).toBe("MASK");
+      expect(m.extensions.KHR_materials_unlit).toBeDefined();
     }
     const provenance = JSON.parse(
-      readFileSync("public/assets/models/sasha.source.json", "utf8"),
+      readFileSync("public/assets/models/kawaii.source.json", "utf8"),
     );
     expect(createHash("sha256").update(bytes()).digest("hex")).toBe(
       provenance.runtime.sha256,
@@ -101,7 +115,7 @@ describe("Sasha textured animated character import", () => {
       scene = new T.Scene();
     await rig.init(scene);
     expect(rig.isUsingFallbackPrototype).toBe(false);
-    expect(rig.skeletonBoneCount).toBe(140);
+    expect(rig.skeletonBoneCount).toBe(116);
     const hand = rig.findBoneByName("HandR")!,
       wrist = rig.findBoneByName("J_Bip_R_Hand")!;
     expect(hand.parent).toBe(wrist);
@@ -109,17 +123,69 @@ describe("Sasha textured animated character import", () => {
     const found = new Set<string>();
     rig.rootGroup.traverse((n) => {
       if (n instanceof T.SkinnedMesh) {
-        expect(n.skeleton.bones).toHaveLength(140);
-        const m = n.material as T.MeshStandardMaterial;
+        expect(n.skeleton.bones).toHaveLength(116);
+        const m = n.material as T.MeshBasicMaterial;
         found.add(m.name);
         if (m.name !== "Outline") {
           expect(m.map).toBeTruthy();
           expect(m.map!.colorSpace).toBe(T.SRGBColorSpace);
-          expect(m.alphaTest).toBeGreaterThan(0);
+          expect(m.isMeshBasicMaterial).toBe(true);
         }
       }
     });
-    expect([...found].sort()).toEqual(["Body", "Face", "Jacket", "Outline"]);
+    expect([...found].sort()).toEqual(["Body", "Clothes", "Hair"]);
+    // Actual imported-rig socket fit, not an identity-bone fixture.
+    const grip = new T.Group();
+    hand.add(grip);
+    grip.position.set(0.008, -0.013685, 0.002592);
+    grip.rotation.set(0.18, Math.PI / 2, 0);
+    rig.setSwordCarry(true, grip);
+    const upper = rig.findBoneByName("J_Bip_R_UpperArm")!,
+      lower = rig.findBoneByName("J_Bip_R_LowerArm")!,
+      jointLengths = [lower.position.length(), wrist.position.length()];
+    for (const [state, speed] of [
+      ["idle", 0],
+      ["walk", 2.4],
+      ["run", 5.8],
+      ["sprint", 8.8],
+      ["crouch-idle", 0],
+      ["crouch-walk", 1.6],
+    ] as const) {
+      for (let frame = 0; frame < 120; frame++) {
+        rig.syncTransformAndAnimation(0, 0, 0, 0, state, speed, true, 1 / 60);
+        rig.rootGroup.updateMatrixWorld(true);
+        const center = wrist.worldToLocal(
+          grip.getWorldPosition(new T.Vector3()),
+        );
+        expect(center.distanceTo(new T.Vector3(0, 0.072, -0.015))).toBeLessThan(
+          0.0001,
+        );
+        expect(lower.position.length()).toBeCloseTo(jointLengths[0]!, 6);
+        expect(wrist.position.length()).toBeCloseTo(jointLengths[1]!, 6);
+        expect(
+          upper.getWorldPosition(new T.Vector3()).y -
+            lower.getWorldPosition(new T.Vector3()).y,
+        ).toBeGreaterThan(0.15);
+        for (const name of ["Index", "Middle", "Ring", "Little"]) {
+          const knuckle = wrist.worldToLocal(
+            rig
+              .findBoneByName(`J_Bip_R_${name}1`)!
+              .getWorldPosition(new T.Vector3()),
+          );
+          const tip = wrist.worldToLocal(
+            rig
+              .findBoneByName(`J_Bip_R_${name}3`)!
+              .getWorldPosition(new T.Vector3()),
+          );
+          expect(tip.z).toBeLessThan(knuckle.z); // curl toward palm, not sideways
+          expect(tip.distanceTo(center)).toBeLessThan(0.06);
+        }
+      }
+    }
+    rig.setSwordCarry(false);
+    // Fully blend out the carry before the raw-clip checks below.
+    for (let i = 0; i < 60; i++)
+      rig.syncTransformAndAnimation(0, 0, 0, 0, "idle", 0, true, 1 / 60);
     const anim = rig.animationController!;
     const actionsForGaits = (
       anim.mixer as unknown as { _actions: T.AnimationAction[] }
