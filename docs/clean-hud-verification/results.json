@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "environment": "Chromium WebGL2 / SwiftShader; not hardware certification",
+  "errors": [],
+  "checks": [
+    "No health bar, trailing fill, dodge diamonds or redundant level label in DOM",
+    "Health, weapon and dodge remain accurate plain text without panel backgrounds, borders, shadows or blur",
+    "Real nearby stele prompt is plain text; F still attunes it",
+    "Real Q input changes availability; explicit paused-fixture HUD update reflects real telemetry",
+    "390px layout remains inside viewport without horizontal overflow"
+  ],
+  "status": {
+    "health": "HP 240 / 240",
+    "dodge": "Dodge 2",
+    "weapon": "Dark Night Samurai"
+  },
+  "styles": [
+    {
+      "selector": ".ar0-player-vitality",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "none",
+      "backdrop": "none"
+    },
+    {
+      "selector": ".ar0-interact-prompt",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "shadow": "none",
+      "backdrop": "none"
+    }
+  ],
+  "mobile": [
+    {
+      "selector": ".ar0-player-vitality",
+      "left": 62.0390625,
+      "right": 327.9609375,
+      "scroll": 266,
+      "client": 266
+    },
+    {
+      "selector": ".ar0-interact-prompt",
+      "left": 24.296875,
+      "right": 365.6875,
+      "scroll": 341,
+      "client": 341
+    }
+  ],
+  "dodge": {
+    "available": 1,
+    "text": "Dodge 1"
+  }
+}
