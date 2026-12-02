@@ -22,7 +22,7 @@ export function CreditsScreen(c: ScreenContext): Screen {
     [
       "gamepad-2",
       "Character & motion",
-      "Sasha · user-supplied FBX and textures\nar0x1/ar0x-assets\nQuaternius Universal Animation Library Standard · CC0 1.0",
+      "Anime Girl Kawaii · user-selected GLB and embedded textures\nar0x1/ar0x-assets\nQuaternius Universal Animation Library Standard · CC0 1.0",
     ],
     [
       "map-pin",

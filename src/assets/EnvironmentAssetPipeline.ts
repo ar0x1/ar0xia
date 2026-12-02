@@ -48,9 +48,9 @@ export const ENVIRONMENT_ASSET_MANIFEST = {
       id: "env:gltf:imported-scenery-kit",
       url: "./assets/models/scenery-kit.glb",
     },
-    sasha: {
-      id: "char:gltf:sasha",
-      url: "./assets/models/sasha.glb",
+    kawaii: {
+      id: "char:gltf:kawaii",
+      url: "./assets/models/kawaii.glb",
     },
     wayfarerPrototype: {
       id: "char:gltf:wayfarer-prototype",

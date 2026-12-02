@@ -214,7 +214,7 @@ export const AZURE_DRAGON_KATANA_WEAPON: WeaponDefinition = {
 export const DARK_NIGHT_SAMURAI_WEAPON: WeaponDefinition = {
   ...AETHER_ASTRAL_BLADE_WEAPON,
   id: 'wpn:dark-night-samurai',
-  // Sasha HandR is tilted -0.18rad around X. Cancel it, then point the
+  // Normalized HandR is tilted -0.18rad around X. Cancel it, then point the
   // socket's blade axis across the palm (hand +X), not through it (+Z).
   localRotationEuler: [0.18, Math.PI / 2, 0],
   // Palm-local hilt center (.008, .092, -.025), transformed through HandR.

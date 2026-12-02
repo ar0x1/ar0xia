@@ -11,7 +11,7 @@ const CARRY_STATES = new Set<CharacterActionStateId>([
   "land",
 ]);
 
-/** Visual-only anatomical carry for Sasha. Keep the shoulder lowered, apply a
+/** Visual-only anatomical carry for the normalized humanoid. Keep the shoulder lowered, apply a
  * modest elbow hinge bend, and preserve the neutral wrist and fitted grip.
  * Weapon clearance must not force the elbow up to shoulder height. */
 export class SwordCarryPose {

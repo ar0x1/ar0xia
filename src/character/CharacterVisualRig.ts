@@ -25,9 +25,9 @@ export interface CharacterVisualRigOptions {
 /**
  * Decoupled 3D Playable Character Visual & Skeletal Rig (§2 & §6).
  *
- * Loads a rigged/skinned glTF/GLB humanoid (`sasha.glb` by default,
+ * Loads a rigged/skinned glTF/GLB humanoid (`kawaii.glb` by default,
  * replaceable via `CharacterVisualRigOptions` without touching controller or physics),
- * preserves Sasha’s authored textures, aligns boot soles to Y = 0.000, and drives
+ * preserves the character’s authored textures, aligns boot soles to Y = 0.000, and drives
  * skeletal blending through `CharacterAnimationController`.
  */
 export class CharacterVisualRig {
@@ -86,7 +86,7 @@ export class CharacterVisualRig {
     options?: CharacterVisualRigOptions,
   ): Promise<void> {
     if (this.disposed) return;
-    const manifestModel = ENVIRONMENT_ASSET_MANIFEST.models.sasha;
+    const manifestModel = ENVIRONMENT_ASSET_MANIFEST.models.kawaii;
     const assetId = options?.assetId ?? manifestModel.id;
     const assetUrl = options?.assetUrl ?? manifestModel.url;
 
@@ -158,7 +158,7 @@ export class CharacterVisualRig {
       // Use its offline-measured gait speeds instead of letting feet slide at
       // the prototype’s reference speeds. Physics still owns all translation.
       const gaitSpeeds = preserveMaterials
-        ? clonedRig.getObjectByName("Sasha")?.userData.locomotionReferenceMps
+        ? clonedRig.getObjectByName("Kawaii")?.userData.locomotionReferenceMps
         : undefined;
       const descriptors = DEFAULT_ANIMATION_STATE_TABLE.map((descriptor) => {
         const speed: unknown = gaitSpeeds?.[descriptor.stateId];
@@ -170,7 +170,8 @@ export class CharacterVisualRig {
               ...descriptor,
               referenceSpeedMps: speed,
               minTimeScale: 0.5,
-              maxTimeScale: 2.0,
+              // Shorter imported legs require >2x playback at unchanged sprint speed.
+              maxTimeScale: 3.5,
             }
           : descriptor;
       });
@@ -201,7 +202,7 @@ export class CharacterVisualRig {
     parent.add(this.rootGroup);
   }
 
-  /** Optional equipped-weapon art fit; only affects Sasha's right arm. */
+  /** Optional equipped-weapon art fit; only affects the character's right arm. */
   public setSwordCarry(enabled: boolean, grip?: THREE.Object3D): void {
     this.swordCarryEnabled = enabled;
     if (this.swordCarry || !grip) return;

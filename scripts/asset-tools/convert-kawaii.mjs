@@ -1,8 +1,7 @@
-/** Offline browser-side FBX repair, texture embedding and world-space retarget bake.
- * Invoked by ../import-sasha.cjs; no FBX loader/conversion cost in the game.
+/** Offline GLB normalization, texture preservation and world-space retarget bake.
+ * Invoked by ../import-kawaii.cjs; no retarget/conversion cost in the game.
  */
 import * as T from "three";
-import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import {
   mergeGeometries,
@@ -10,29 +9,56 @@ import {
 } from "three/addons/utils/BufferGeometryUtils.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 
-export async function convertSasha() {
-  console.log("Starting conversion");
-  const base = "/assets/source/sasha/";
-  const manager = new T.LoadingManager();
-  manager.setURLModifier((url) =>
-    /\.(png|jpg)$/i.test(url) ? base + url.split(/[\\/]/).pop() : url,
-  );
-  const ready = new Promise((resolve, reject) => {
-    manager.onLoad = resolve;
-    manager.onError = (url) => reject(Error("Missing source image: " + url));
+export async function convertKawaii() {
+  const sourceModel = (
+    await new GLTFLoader().loadAsync(
+      "/assets/source/kawaii/anime-girl-kawaii.glb",
+    )
+  ).scene;
+  // Keep the weighted character only; source also contains three presentation planes.
+  const rename = {
+    spine: "J_Bip_C_Hips",
+    "spine.001": "J_Bip_C_Spine",
+    "spine.002": "J_Bip_C_Chest",
+    "spine.003": "J_Bip_C_UpperChest",
+    Neck: "J_Bip_C_Neck",
+    Head: "J_Bip_C_Head",
+  };
+  for (const side of ["L", "R"]) {
+    for (const [src, dst] of Object.entries({
+      thigh: "UpperLeg",
+      shin: "LowerLeg",
+      foot: "Foot",
+      toe: "ToeBase",
+      shoulder: "Shoulder",
+      upper_arm: "UpperArm",
+      forearm: "LowerArm",
+      hand: "Hand",
+    }))
+      rename[`${src}.${side}`] = `J_Bip_${side}_${dst}`;
+    for (const [src, dst] of Object.entries({
+      f_index: "Index",
+      f_middle: "Middle",
+      f_ring: "Ring",
+      f_pinky: "Little",
+      thumb: "Thumb",
+    }))
+      for (let i = 1; i <= 3; i++)
+        rename[`${src}.0${i}.${side}`] = `J_Bip_${side}_${dst}${i}`;
+  }
+  sourceModel.traverse((n) => {
+    if (n.isBone) n.name = rename[n.userData.name || n.name] || n.name;
   });
-  const fbx = await new FBXLoader(manager).loadAsync(base + "Sasha.fbx");
-  await ready;
-  fbx.updateMatrixWorld(true);
+  sourceModel.updateMatrixWorld(true);
   const meshes = [];
-  fbx.traverse((n) => {
+  sourceModel.traverse((n) => {
     if (n.isSkinnedMesh) meshes.push(n);
   });
-  // FBX repeats every bone as a zero-transform chain once per mesh. Rebuild one
-  // canonical hierarchy from inverse bind matrices, never from its posed nodes.
+  // Rebuild one normalized hierarchy from actual inverse binds. Geometry and
+  // bones undergo the same transform; never bake a posed skeleton into the bind.
   const firstByName = new Map(),
     restByName = new Map();
-  fbx.traverse((n) => {
+  sourceModel.traverse((n) => {
     if (n.isBone && !firstByName.has(n.name)) firstByName.set(n.name, n);
   });
   for (const mesh of meshes)
@@ -40,7 +66,7 @@ export async function convertSasha() {
       if (!restByName.has(b.name))
         restByName.set(b.name, mesh.skeleton.boneInverses[i].clone().invert());
     });
-  // FBX bind geometry is centimetres; normalize to the existing 1.72m visual.
+  // Preserve the existing playable visual height; physics/controller unchanged.
   const bounds = new T.Box3();
   for (const mesh of meshes) {
     mesh.geometry.computeBoundingBox();
@@ -56,7 +82,7 @@ export async function convertSasha() {
     0,
   );
   const rig = new T.Group();
-  rig.name = "Sasha";
+  rig.name = "Kawaii";
   const bones = new Map(),
     worldRest = new Map();
   for (const [name, matrix] of restByName) {
@@ -72,6 +98,34 @@ export async function convertSasha() {
       new T.Matrix4().compose(p, q.normalize(), new T.Vector3(1, 1, 1)),
     );
   }
+  // Normalize the new rig's palm frame: its original palm lies in YZ, not XY.
+  // Reorient joint FRAMES only, preserving every world-space bind position.
+  // Rebuilt inverse binds below preserve the authored mesh. This makes local
+  // -X flexion curl toward the palm rather than sideways through the fingers.
+  const wristRest = worldRest.get("J_Bip_R_Hand");
+  const wristQ = new T.Quaternion().setFromRotationMatrix(wristRest);
+  const dorsal = new T.Vector3(1, 0, 0).applyQuaternion(wristQ).normalize();
+  const fingerFrame = (name, direction) => {
+    const y = direction.normalize(),
+      x = new T.Vector3().crossVectors(y, dorsal).normalize(),
+      z = new T.Vector3().crossVectors(x, y).normalize(),
+      m = worldRest.get(name),
+      p = new T.Vector3().setFromMatrixPosition(m);
+    m.makeBasis(x, y, z).setPosition(p);
+  };
+  fingerFrame("J_Bip_R_Hand", new T.Vector3(0, 1, 0).applyQuaternion(wristQ));
+  for (const finger of ["Index", "Middle", "Ring", "Little", "Thumb"])
+    for (let i = 1; i <= 3; i++) {
+      const name = `J_Bip_R_${finger}${i}`,
+        m = worldRest.get(name),
+        next = worldRest.get(`J_Bip_R_${finger}${i + 1}`);
+      const direction = next
+        ? new T.Vector3()
+            .setFromMatrixPosition(next)
+            .sub(new T.Vector3().setFromMatrixPosition(m))
+        : new T.Vector3(0, 1, 0).transformDirection(m);
+      fingerFrame(name, direction);
+    }
   for (const [name, b] of bones) {
     let parent = firstByName.get(name).parent;
     while (parent && (!bones.has(parent.name) || parent.name === name))
@@ -90,20 +144,8 @@ export async function convertSasha() {
   for (const mesh of meshes) {
     const original = mesh.material;
     if (!materials.has(original.name)) {
-      const outline = original.name === "Outline";
-      const m = new T.MeshStandardMaterial({
-        name: original.name,
-        color: outline ? 0x080510 : 0xffffff,
-        map: original.map || null,
-        roughness: 0.85,
-        metalness: 0,
-        // Small texture-colored fill preserves painted facial details in hair shade.
-        emissiveMap: original.map || null,
-        emissive: original.map ? 0xffffff : 0x000000,
-        emissiveIntensity: 0.12,
-        alphaTest: original.map ? 0.45 : 0,
-        side: T.FrontSide,
-      });
+      const m = original.clone();
+      // Preserve the supplied unlit painted art, alpha and double-sided surfaces.
       if (m.map) {
         m.map.colorSpace = T.SRGBColorSpace;
         m.map.name = original.name + "_BaseColor";
@@ -111,7 +153,23 @@ export async function convertSasha() {
       materials.set(original.name, m);
     }
     const geo = mesh.geometry.clone();
-    geo.applyMatrix4(norm.clone().multiply(mesh.bindMatrix));
+    const transform = norm.clone().multiply(mesh.bindMatrix);
+    geo.applyMatrix4(transform);
+    // BufferGeometry.applyMatrix4 does not transform morph deltas.
+    for (const a of geo.morphAttributes.position || []) {
+      if (geo.morphTargetsRelative)
+        a.applyMatrix3(new T.Matrix3().setFromMatrix4(transform));
+      else a.applyMatrix4(transform);
+    }
+    for (const a of geo.morphAttributes.normal || []) {
+      if (geo.morphTargetsRelative)
+        a.applyMatrix3(
+          new T.Matrix3().setFromMatrix4(
+            new T.Matrix4().extractRotation(transform),
+          ),
+        );
+      else a.applyNormalMatrix(new T.Matrix3().getNormalMatrix(transform));
+    }
     const indices = geo.attributes.skinIndex;
     for (let i = 0; i < indices.count; i++)
       for (let c = 0; c < 4; c++) {
@@ -125,22 +183,21 @@ export async function convertSasha() {
       }
     const out = new T.SkinnedMesh(geo, materials.get(original.name));
     out.name = mesh.name;
+    out.morphTargetDictionary = { ...mesh.morphTargetDictionary };
+    out.morphTargetInfluences = mesh.morphTargetInfluences?.slice();
     rig.add(out);
     out.bind(skeleton, new T.Matrix4());
     out.normalizeSkinWeights();
     out.frustumCulled = false;
   }
   rig.updateMatrixWorld(true);
-  // Stable normalized hand socket: inherits wrist motion, not source FBX units.
+  // Stable normalized right-hand socket (fit after inspecting the actual palm).
   const hand = bones.get("J_Bip_R_Hand");
   const socket = new T.Bone();
   socket.name = "HandR";
   hand.add(socket);
-  // Palm center is about +0.07m along wrist-local +Y; compensate the existing
-  // weapon archetype's art/socket offset without changing its combat definition.
-  socket.position.set(0, 0.105, -0.03);
-  // Source wrist-local +Z points toward the thumb side of the curled fingers.
-  // Cancel the prototype socket's 0.18rad art tilt here, not in shared weapon data.
+  socket.position.set(-0.008, 0.085, -0.02);
+  // Retain the runtime weapon socket contract; the fit is baked offline.
   socket.rotation.set(-0.18, 0, 0);
   rig.updateMatrixWorld(true);
   skeleton.bones.push(socket);
@@ -148,7 +205,7 @@ export async function convertSasha() {
 
   console.log("Rig repaired", bones.size);
   const source = await new GLTFLoader().loadAsync(
-    "/.cache/sasha-import/quaternius.glb",
+    "/.cache/kawaii-import/quaternius.glb",
   );
   const sourceBones = new Map();
   source.scene.traverse((n) => {
@@ -203,7 +260,12 @@ export async function convertSasha() {
   }
   const mapped = [];
   rig.traverse((b) => {
-    if (b.isBone && map[b.name]) mapped.push(b);
+    if (
+      b.isBone &&
+      map[b.name] &&
+      !/(Index|Middle|Ring|Little|Thumb)/.test(b.name)
+    )
+      mapped.push(b);
   }); // parent-first
   const restLocal = new Map(
     boneList.map((b) => [
@@ -211,6 +273,42 @@ export async function convertSasha() {
       { p: b.position.clone(), q: b.quaternion.clone() },
     ]),
   );
+  // The supplied rig is A-posed, while the animation library reference is T-posed.
+  // Build a target T reference by swinging segment directions, preserving each
+  // bone's authored twist and the original inverse binds used for skinning.
+  const referenceChildren = {
+    J_Bip_C_Hips: "J_Bip_C_Spine",
+    J_Bip_C_Spine: "J_Bip_C_Chest",
+    J_Bip_C_Chest: "J_Bip_C_UpperChest",
+    J_Bip_C_Neck: "J_Bip_C_Head",
+  };
+  for (const side of ["L", "R"])
+    for (const [part, child] of Object.entries({
+      UpperArm: "LowerArm",
+      LowerArm: "Hand",
+      UpperLeg: "LowerLeg",
+      LowerLeg: "Foot",
+      Foot: "ToeBase",
+    }))
+      referenceChildren[`J_Bip_${side}_${part}`] = `J_Bip_${side}_${child}`;
+  for (const b of mapped) {
+    const child = bones.get(referenceChildren[b.name]);
+    if (!child) continue;
+    rig.updateMatrixWorld(true);
+    const from = child
+      .getWorldPosition(new T.Vector3())
+      .sub(b.getWorldPosition(new T.Vector3()))
+      .normalize();
+    const srcA = sourceRest.get(map[b.name]).p,
+      srcB = sourceRest.get(map[child.name]).p;
+    const to = srcB.clone().sub(srcA).normalize();
+    const swing = new T.Quaternion().setFromUnitVectors(from, to);
+    const world = swing.multiply(b.getWorldQuaternion(new T.Quaternion()));
+    b.quaternion.copy(
+      b.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(world),
+    );
+    b.updateMatrixWorld(true);
+  }
   const targetRestQ = new Map(
     boneList.map((b) => [b.name, b.getWorldQuaternion(new T.Quaternion())]),
   );
@@ -242,7 +340,7 @@ export async function convertSasha() {
     stats = [];
   const locomotionReferenceMps = {};
   const shoes = rig.children.filter(
-    (n) => n.isMesh && /^Shoe(Left|Right)$/.test(n.name),
+    (n) => n.isMesh && n.name.includes("Low-heeled"),
   );
   for (const [name, srcName, durationOverride] of specifications) {
     for (const b of boneList) {
@@ -321,16 +419,28 @@ export async function convertSasha() {
       }
     }
     // Exact seam for continuously looped gaits and idles.
-    if (["Idle", "Walk", "Run", "Sprint", "Airborne", "Swim", "CrouchIdle", "CrouchWalk"].includes(name)) {
+    if (
+      [
+        "Idle",
+        "Walk",
+        "Run",
+        "Sprint",
+        "Airborne",
+        "Swim",
+        "CrouchIdle",
+        "CrouchWalk",
+      ].includes(name)
+    ) {
       for (const values of quats.values())
         values.splice(values.length - 4, 4, ...values.slice(0, 4));
       positions.splice(positions.length - 3, 3, ...positions.slice(0, 3));
     }
     // A full left/right gait cycle covers approximately two heel-to-heel
     // excursions. Use this measured target-rig stride for playback scaling.
-    if (["Walk", "Run", "Sprint"].includes(name))
-      locomotionReferenceMps[name.toLowerCase()] =
-        (2 * (maxFootZ - minFootZ)) / duration;
+    if (["Walk", "Run", "Sprint", "CrouchWalk"].includes(name))
+      locomotionReferenceMps[
+        name === "CrouchWalk" ? "crouch-walk" : name.toLowerCase()
+      ] = (2 * (maxFootZ - minFootZ)) / duration;
     console.log("Baked", name);
     const tracks = mapped.map(
       (b) =>
@@ -353,23 +463,34 @@ export async function convertSasha() {
     b.quaternion.copy(restLocal.get(b.name).q);
   }
   rig.updateMatrixWorld(true);
-  // Consolidate skinned surfaces by source material (14 -> 4 draw submissions).
+  // Consolidate only compatible surfaces; retain all authored facial morphs.
   const outputMeshes = rig.children.filter((n) => n.isSkinnedMesh);
-  for (const [name, material] of materials) {
-    const originals = outputMeshes.filter((n) => n.material === material);
+  const batches = new Map();
+  for (const mesh of outputMeshes) {
+    const key =
+      mesh.material.name + JSON.stringify(mesh.morphTargetDictionary || {});
+    if (!batches.has(key)) batches.set(key, []);
+    batches.get(key).push(mesh);
+  }
+  let meshCount = 0;
+  for (const originals of batches.values()) {
     const geo = mergeVertices(
       mergeGeometries(originals.map((n) => n.geometry)),
       1e-5,
     );
-    const mesh = new T.SkinnedMesh(geo, material);
-    mesh.name = "Sasha_" + name;
+    const mesh = new T.SkinnedMesh(geo, originals[0].material);
+    mesh.name = "Kawaii_" + originals[0].name;
+    mesh.morphTargetDictionary = { ...originals[0].morphTargetDictionary };
+    mesh.morphTargetInfluences = originals[0].morphTargetInfluences?.slice();
     for (const original of originals) rig.remove(original);
     rig.add(mesh);
     mesh.bind(skeleton, new T.Matrix4());
     mesh.frustumCulled = false;
+    meshCount++;
   }
   rig.userData = {
-    source: "ar0x1/ar0x-assets Sasha.fbx + user-provided PNGs",
+    source:
+      "ar0x1/ar0x-assets Anime+Girl+Kawaii.glb (embedded Body/Hair/Clothes textures)",
     animations: "Quaternius Universal Animation Library Standard (CC0)",
     heightMeters: 1.72,
     locomotionReferenceMps,
@@ -390,7 +511,7 @@ export async function convertSasha() {
       scale,
       bones: boneList.length + 1,
       sourceMeshes: meshes.length,
-      meshes: materials.size,
+      meshes: meshCount,
       materials: [...materials.keys()],
       animations: stats,
     },

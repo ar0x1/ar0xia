@@ -1,6 +1,6 @@
 import * as T from "three/webgpu";
 
-/** Sasha-specific cylindrical grip. Retargeted world-space finger motion is not
+/** Normalized-rig cylindrical grip. Retargeted world-space finger motion is not
  * a reliable local grip after fitting the parent arm. Never aim the wrist here. */
 export class SwordGripPose {
   private readonly joints: Array<{

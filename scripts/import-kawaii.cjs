@@ -1,5 +1,5 @@
 /* Offline import tool. Requires local Playwright + Chromium (not a game dependency).
- * See docs/sasha-verification/README.md for pinned source download/reproduction.
+ * See docs/kawaii-verification/README.md for pinned source download/reproduction.
  */
 const fs = require("node:fs"),
   path = require("node:path"),
@@ -15,7 +15,7 @@ const tools = createRequire(
 );
 (async () => {
   const root = process.cwd();
-  const provenanceFile = "public/assets/models/sasha.source.json";
+  const provenanceFile = "public/assets/models/kawaii.source.json";
   const originalProvenance = JSON.parse(
     fs.readFileSync(provenanceFile, "utf8"),
   );
@@ -27,7 +27,7 @@ const tools = createRequire(
     )
       throw Error("Source input hash mismatch: " + input.localFile);
   }
-  const cache = ".cache/sasha-import";
+  const cache = ".cache/kawaii-import";
   fs.mkdirSync(cache, { recursive: true });
   const animationFile = path.join(cache, "quaternius.glb");
   if (!fs.existsSync(animationFile)) {
@@ -58,7 +58,7 @@ const tools = createRequire(
       req.on("data", (c) => chunks.push(c));
       req.on("end", () => {
         fs.writeFileSync(
-          "public/assets/models/sasha.glb",
+          "public/assets/models/kawaii.glb",
           Buffer.concat(chunks),
         );
         res.end("ok");
@@ -84,9 +84,9 @@ const tools = createRequire(
     if (
       ![
         "/node_modules/three/",
-        "/assets/source/sasha/",
+        "/assets/source/kawaii/",
         "/scripts/asset-tools/",
-        "/.cache/sasha-import/",
+        "/.cache/kawaii-import/",
       ].some((prefix) => req.url.startsWith(prefix))
     ) {
       res.writeHead(403);
@@ -124,19 +124,18 @@ const tools = createRequire(
     page.on("pageerror", console.error);
     await page.goto(`http://127.0.0.1:${server.address().port}/import.html`);
     const { report } = await page.evaluate(async () => {
-      const { convertSasha } = await import(
-        "/scripts/asset-tools/convert-sasha.mjs"
-      );
-      return convertSasha();
+      const { convertKawaii } =
+        await import("/scripts/asset-tools/convert-kawaii.mjs");
+      return convertKawaii();
     });
 
     fs.writeFileSync(
-      ".cache/sasha-import/conversion.json",
+      ".cache/kawaii-import/conversion.json",
       JSON.stringify(report, null, 2) + "\n",
     );
-    const provenanceFile = "public/assets/models/sasha.source.json";
+    const provenanceFile = "public/assets/models/kawaii.source.json";
     const provenance = JSON.parse(fs.readFileSync(provenanceFile, "utf8"));
-    const runtime = fs.readFileSync("public/assets/models/sasha.glb");
+    const runtime = fs.readFileSync("public/assets/models/kawaii.glb");
     provenance.runtime.bytes = runtime.length;
     provenance.runtime.sha256 = createHash("sha256")
       .update(runtime)
